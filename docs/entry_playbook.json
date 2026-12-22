@@ -1,0 +1,1346 @@
+{
+ "generated": "2026-11-11",
+ "caveats": [
+  "stage_est is the researcher's estimate from public knowledge plus page hints; it is not verified per company",
+  "the quoted person is who marketing put in the story, not necessarily the buyer or the signer; only Trilogy, Sourcegraph, Innovative Solutions and Hebbia (Sacra) describe who drove adoption",
+  "Fireworks job-post URLs on Greenhouse/Index were 404; current posts are on Ashby (jobs.ashbyhq.com/fireworks)"
+ ],
+ "tally_by_stage_all_vendors": {
+  "<=20": {
+   "founder/CEO/C-level non-CTO": 12,
+   "Head/VP/Director of AI-Eng": 2,
+   "CTO": 3,
+   "IC engineer / research / tech lead / PM": 2
+  },
+  "20-200": {
+   "IC engineer / research / tech lead / PM": 9,
+   "CTO": 5,
+   "founder/CEO/C-level non-CTO": 15,
+   "Head/VP/Director of AI-Eng": 6
+  },
+  "200-2000": {
+   "CTO": 7,
+   "IC engineer / research / tech lead / PM": 8,
+   "Head/VP/Director of AI-Eng": 8,
+   "founder/CEO/C-level non-CTO": 1
+  },
+  "enterprise": {
+   "Head/VP/Director of AI-Eng": 4,
+   "founder/CEO/C-level non-CTO": 2,
+   "IC engineer / research / tech lead / PM": 1
+  }
+ },
+ "stories": [
+  {
+   "vendor": "Fireworks",
+   "company": "Paper Instruments",
+   "stage_est": "<=20",
+   "quoted": [
+    [
+     "Daanish Khazi",
+     "Co-founder"
+    ]
+   ],
+   "url": "https://fireworks.ai/customers/paper-instruments-trains-a-frontier-level-model-for-knowledge-work-at-98-percent-lower-cost",
+   "note": "page says 5-person team"
+  },
+  {
+   "vendor": "Fireworks",
+   "company": "RADPAIR",
+   "stage_est": "<=20",
+   "quoted": [
+    [
+     "Avez Rizvi",
+     "CEO & Co-Founder"
+    ],
+    [
+     "Dr. Vikram Krishnasetty",
+     "Associate CMO, Radiology Partners (RADPAIR's customer)"
+    ]
+   ],
+   "url": "https://fireworks.ai/customers/radpair-radiology-ai-transcription",
+   "note": ""
+  },
+  {
+   "vendor": "Fireworks",
+   "company": "Phylo (Biomni Lab)",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Tianwei She",
+     "Founding Engineer"
+    ]
+   ],
+   "url": "https://fireworks.ai/customers/phylo-biomni-lab-open-models-case-study",
+   "note": "page: 'dozens of team members'"
+  },
+  {
+   "vendor": "Fireworks",
+   "company": "Genspark",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Kay Zhu",
+     "CTO"
+    ],
+    [
+     "Flame Zhou",
+     "Research Engineer"
+    ]
+   ],
+   "url": "https://fireworks.ai/customers/genspark-deep-research-agent-rft",
+   "note": "Flame Zhou ran the benchmarks"
+  },
+  {
+   "vendor": "Fireworks",
+   "company": "Gumloop",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Gonzalo Soto Mallqui",
+     "Chief Product Officer"
+    ]
+   ],
+   "url": "https://fireworks.ai/customers/gumloop-open-weight-models-case-study",
+   "note": ""
+  },
+  {
+   "vendor": "Fireworks",
+   "company": "Factory",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Leo Tchourakov",
+     "Member of Technical Staff / Research Engineer"
+    ]
+   ],
+   "url": "https://fireworks.ai/customers/factory-open-model-case-study",
+   "note": "IC who integrates and evaluates every new model; trialed several providers"
+  },
+  {
+   "vendor": "Fireworks",
+   "company": "Heidi Health",
+   "stage_est": "20-200 (could be 200+; unverified)",
+   "quoted": [
+    [
+     "Yu Liu",
+     "Co-Founder & CTO"
+    ]
+   ],
+   "url": "https://fireworks.ai/customers/heidi-trains-and-deploys-nvidia-nemotron-3-ultra-on-fireworks",
+   "note": "the ambient-scribe story has no named quote"
+  },
+  {
+   "vendor": "Fireworks",
+   "company": "Sentient",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Sandeep Nailwal",
+     "Cofounder"
+    ],
+    [
+     "Oleg Golev",
+     "Technical Product Manager"
+    ]
+   ],
+   "url": "https://fireworks.ai/customers/sentient-case-study-gpu-throughput",
+   "note": ""
+  },
+  {
+   "vendor": "Fireworks",
+   "company": "Sourcegraph",
+   "stage_est": "200-2000",
+   "quoted": [
+    [
+     "Beyang Liu",
+     "CTO"
+    ],
+    [
+     "Hitesh Sagtani",
+     "MLE"
+    ],
+    [
+     "Phillip Spies",
+     "product engineer (credited as a proponent)"
+    ]
+   ],
+   "url": "https://fireworks.ai/customers/sourcegraph-code-completion-case-study",
+   "note": "credits the CTO and a product engineer as 'strong proponents'"
+  },
+  {
+   "vendor": "Fireworks",
+   "company": "Cresta",
+   "stage_est": "200-2000",
+   "quoted": [
+    [
+     "Tim Shi",
+     "Co-Founder & CTO"
+    ],
+    [
+     "Chuan Wang",
+     "Technical Lead Manager"
+    ],
+    [
+     "Ping Wu",
+     "CEO (not about Fireworks)"
+    ]
+   ],
+   "url": "https://fireworks.ai/customers/cresta-knowledge-assist-multi-lora",
+   "note": ""
+  },
+  {
+   "vendor": "Fireworks",
+   "company": "Vercel",
+   "stage_est": "200-2000",
+   "quoted": [
+    [
+     "Malte Ubl",
+     "CTO"
+    ],
+    [
+     "Ido Pesok",
+     "Engineering"
+    ]
+   ],
+   "url": "https://fireworks.ai/customers/vercel-v0-code-fixing-case-study",
+   "note": ""
+  },
+  {
+   "vendor": "Fireworks",
+   "company": "Notion",
+   "stage_est": "200-2000",
+   "quoted": [
+    [
+     "Sarah Sachs",
+     "Head of AI Engineering (index page: AI Lead)"
+    ]
+   ],
+   "url": "https://fireworks.ai/customers/notion-ai-latency-case-study/",
+   "note": ""
+  },
+  {
+   "vendor": "Fireworks",
+   "company": "Cursor (Anysphere)",
+   "stage_est": "200-2000",
+   "quoted": [
+    [
+     "Federico Cassano",
+     "Research Lead"
+    ]
+   ],
+   "url": "https://fireworks.ai/customers/cursor-composer-2-reinforcement-learning/",
+   "note": "the fast-apply story has no named quote"
+  },
+  {
+   "vendor": "Fireworks",
+   "company": "Innovative Solutions",
+   "stage_est": "200-2000 (unverified)",
+   "quoted": [
+    [
+     "Travis Rehl",
+     "CTO"
+    ]
+   ],
+   "url": "https://fireworks.ai/customers/innovative-solutions-multi-agent-case-study",
+   "note": "the CTO led the shift and moved 90% of Anthropic spend in 1-2 weeks"
+  },
+  {
+   "vendor": "Fireworks",
+   "company": "Upwork",
+   "stage_est": "enterprise",
+   "quoted": [
+    [
+     "Andrew Rabinovich",
+     "Head of AI & Machine Learning"
+    ],
+    [
+     "Zhao Chen",
+     "Director of AI & Machine Learning"
+    ]
+   ],
+   "url": "https://fireworks.ai/customers/upwork-ai-proposal-drafts/",
+   "note": ""
+  },
+  {
+   "vendor": "Fireworks",
+   "company": "Zeta Global",
+   "stage_est": "enterprise",
+   "quoted": [
+    [
+     "Nate Yohannes",
+     "President of Data & AI Lab and Global Head of R&D"
+    ]
+   ],
+   "url": "https://fireworks.ai/customers/zeta-fine-tuned-nemotron-models-case-study",
+   "note": ""
+  },
+  {
+   "vendor": "Fireworks",
+   "company": "Trilogy",
+   "stage_est": "enterprise",
+   "quoted": [
+    [
+     "Leonardo Gonzalez",
+     "VP of Trilogy AI Center of Excellence"
+    ]
+   ],
+   "url": "https://fireworks.ai/customers/trilogy-open-weight-models-case-study",
+   "note": "he added a shim so internal agent harnesses could use Fireworks; rate limits elsewhere then spread adoption"
+  },
+  {
+   "vendor": "Fireworks",
+   "company": "Cursor fast apply",
+   "stage_est": "n/a",
+   "quoted": [],
+   "url": "https://fireworks.ai/customers/cursor-fast-apply-speculative-decoding",
+   "note": "no named person"
+  },
+  {
+   "vendor": "Fireworks",
+   "company": "Genspark slides",
+   "stage_est": "n/a",
+   "quoted": [],
+   "url": "https://fireworks.ai/customers/genspark-gen-1-slides-rl-post-training",
+   "note": "no named person"
+  },
+  {
+   "vendor": "Fireworks",
+   "company": "Heidi ambient scribe",
+   "stage_est": "n/a",
+   "quoted": [],
+   "url": "https://fireworks.ai/customers/heidi-health-ambient-ai-scribe-fine-tuning",
+   "note": "no named person"
+  },
+  {
+   "vendor": "Fireworks",
+   "company": "Trilogy Kimi K3 playbook",
+   "stage_est": "n/a",
+   "quoted": [],
+   "url": "https://fireworks.ai/customers/kimi-k3-cybersecurity-playbook",
+   "note": "no named person"
+  },
+  {
+   "vendor": "Fireworks",
+   "company": "Juicebox (video)",
+   "stage_est": "n/a",
+   "quoted": [],
+   "url": "https://fireworks.ai/customers",
+   "note": "video only; not opened"
+  },
+  {
+   "vendor": "Baseten",
+   "company": "Hebbia",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Aabhas Sharma",
+     "CTO"
+    ],
+    [
+     "George Sivulka",
+     "CEO"
+    ]
+   ],
+   "url": "https://www.baseten.co/resources/customers/hebbia",
+   "note": ""
+  },
+  {
+   "vendor": "Baseten",
+   "company": "Poolside",
+   "stage_est": "200-2000",
+   "quoted": [
+    [
+     "Varun Randery",
+     "PM, Models"
+    ]
+   ],
+   "url": "https://www.baseten.co/resources/customers/how-baseten-powered-poolsides-model-launch-in-record-time",
+   "note": ""
+  },
+  {
+   "vendor": "Baseten",
+   "company": "EliseAI",
+   "stage_est": "200-2000",
+   "quoted": [
+    [
+     "Mario Martone",
+     "Head of AI Research"
+    ]
+   ],
+   "url": "https://www.baseten.co/resources/customers/how-eliseai-trains-specialized-models",
+   "note": ""
+  },
+  {
+   "vendor": "Baseten",
+   "company": "Gamma",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Jon Noronha",
+     "Co-founder & CPO"
+    ]
+   ],
+   "url": "https://www.baseten.co/resources/customers/how-gamma-makes-building-presentations-criminally-fun",
+   "note": ""
+  },
+  {
+   "vendor": "Baseten",
+   "company": "Parallel Web Systems",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Matt Lee",
+     "Engineering Lead"
+    ]
+   ],
+   "url": "https://www.baseten.co/resources/customers/how-parallel-web-systems-pioneers-programmatic-web-with-high-throughput-agentic-i",
+   "note": ""
+  },
+  {
+   "vendor": "Baseten",
+   "company": "Speechify",
+   "stage_est": "200-2000",
+   "quoted": [
+    [
+     "Kai Krause",
+     "VP of Engineering and AI"
+    ],
+    [
+     "Rohan Pavuluri",
+     "Chief Business Officer"
+    ]
+   ],
+   "url": "https://www.baseten.co/resources/customers/speechify-real-time-text-to-speech",
+   "note": ""
+  },
+  {
+   "vendor": "Baseten",
+   "company": "LangChain",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Jake Broekhuizen",
+     "Applied Research Lead, LangChain Labs"
+    ]
+   ],
+   "url": "https://www.baseten.co/resources/customers/langchain",
+   "note": ""
+  },
+  {
+   "vendor": "Baseten",
+   "company": "Latent Health",
+   "stage_est": "<=20",
+   "quoted": [
+    [
+     "Allan Bishop",
+     "Head of Engineering"
+    ]
+   ],
+   "url": "https://www.baseten.co/resources/customers/latent-delivers-pharmaceutical-search-with-baseten",
+   "note": ""
+  },
+  {
+   "vendor": "Baseten",
+   "company": "Posit",
+   "stage_est": "200-2000",
+   "quoted": [
+    [
+     "Simon Couch",
+     "AI Core Team"
+    ]
+   ],
+   "url": "https://www.baseten.co/resources/customers/launching-positai-with-baseten",
+   "note": ""
+  },
+  {
+   "vendor": "Baseten",
+   "company": "MagiCare",
+   "stage_est": "<=20",
+   "quoted": [
+    [
+     "Adam Moisa",
+     "CTO"
+    ]
+   ],
+   "url": "https://www.baseten.co/resources/customers/magicare",
+   "note": ""
+  },
+  {
+   "vendor": "Baseten",
+   "company": "Mirendil",
+   "stage_est": "<=20",
+   "quoted": [
+    [
+     "Behnam Neyshabur",
+     "Co-Founder"
+    ]
+   ],
+   "url": "https://www.baseten.co/resources/customers/mirendil-runs-frontier-rl-on-baseten",
+   "note": ""
+  },
+  {
+   "vendor": "Baseten",
+   "company": "OpenCode",
+   "stage_est": "<=20",
+   "quoted": [
+    [
+     "Dax Raad",
+     "Co-founder"
+    ],
+    [
+     "Frank Wang",
+     "CTO"
+    ]
+   ],
+   "url": "https://www.baseten.co/resources/customers/opencode",
+   "note": ""
+  },
+  {
+   "vendor": "Baseten",
+   "company": "OpenEvidence",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Eric Lehman",
+     "Head of Clinical NLP"
+    ],
+    [
+     "Jagath Jai Kumar",
+     "Full Stack Engineer"
+    ],
+    [
+     "Zachary Ziegler",
+     "Co-founder"
+    ]
+   ],
+   "url": "https://www.baseten.co/resources/customers/openevidence-delivers-instant-medical-information-with-baseten",
+   "note": ""
+  },
+  {
+   "vendor": "Baseten",
+   "company": "Praktika",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Anton Marin",
+     "Co-founder"
+    ]
+   ],
+   "url": "https://www.baseten.co/resources/customers/praktika",
+   "note": ""
+  },
+  {
+   "vendor": "Baseten",
+   "company": "Rime",
+   "stage_est": "<=20",
+   "quoted": [
+    [
+     "Lily Clifford",
+     "Co-Founder & CEO"
+    ]
+   ],
+   "url": "https://www.baseten.co/resources/customers/rime",
+   "note": ""
+  },
+  {
+   "vendor": "Baseten",
+   "company": "Scaled Cognition",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Jordan DeLoach",
+     "VP of Engineering"
+    ]
+   ],
+   "url": "https://www.baseten.co/resources/customers/scaled-cognition-offers-ultra-fast-ai-agents-you-can-trust",
+   "note": ""
+  },
+  {
+   "vendor": "Baseten",
+   "company": "Sully.ai",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Ahmed Omar",
+     "Co-Founder & CEO"
+    ],
+    [
+     "Amit Kumthekar",
+     "Head of Research"
+    ]
+   ],
+   "url": "https://www.baseten.co/resources/customers/sully-ai-returns-30m-clinical-minutes-using-open-source",
+   "note": ""
+  },
+  {
+   "vendor": "Baseten",
+   "company": "Superhuman",
+   "stage_est": "200-2000",
+   "quoted": [
+    [
+     "Loic Houssier",
+     "CTO"
+    ],
+    [
+     "Agustin Bernardo",
+     "Senior AI Engineer"
+    ]
+   ],
+   "url": "https://www.baseten.co/resources/customers/superhuman",
+   "note": ""
+  },
+  {
+   "vendor": "Baseten",
+   "company": "Wispr Flow",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Sahaj Garg",
+     "Co-Founder & CTO"
+    ]
+   ],
+   "url": "https://www.baseten.co/resources/customers/wispr-flow",
+   "note": ""
+  },
+  {
+   "vendor": "Baseten",
+   "company": "Writer",
+   "stage_est": "200-2000",
+   "quoted": [
+    [
+     "Waseem Alshikh",
+     "CTO & Co-Founder"
+    ]
+   ],
+   "url": "https://www.baseten.co/resources/customers/writer",
+   "note": ""
+  },
+  {
+   "vendor": "Baseten",
+   "company": "Zed Industries",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Nathan Sobo",
+     "Co-founder"
+    ],
+    [
+     "Antonio Scandurra",
+     "Co-founder"
+    ]
+   ],
+   "url": "https://www.baseten.co/resources/customers/zed-industries-serves-2x-faster-code-completions-with-baseten",
+   "note": ""
+  },
+  {
+   "vendor": "Baseten",
+   "company": "Harvey",
+   "stage_est": "n/a",
+   "quoted": [],
+   "url": "https://www.baseten.co/resources/customers/how-harvey-works-with-baseten-applied-research",
+   "note": "no attribution found by HTML parse; unverified"
+  },
+  {
+   "vendor": "Baseten",
+   "company": "Notion",
+   "stage_est": "n/a",
+   "quoted": [],
+   "url": "https://www.baseten.co/resources/customers/how-notion-acheived-2-3x-lower-latency-with-ai-meeting-notes",
+   "note": "no attribution found by HTML parse; unverified"
+  },
+  {
+   "vendor": "Baseten",
+   "company": "Patreon",
+   "stage_est": "n/a",
+   "quoted": [],
+   "url": "https://www.baseten.co/resources/customers/patreon",
+   "note": "no attribution found by HTML parse; unverified"
+  },
+  {
+   "vendor": "Baseten",
+   "company": "World Labs",
+   "stage_est": "n/a",
+   "quoted": [],
+   "url": "https://www.baseten.co/resources/customers/world-labs",
+   "note": "no attribution found by HTML parse; unverified"
+  },
+  {
+   "vendor": "Baseten",
+   "company": "You.com",
+   "stage_est": "n/a",
+   "quoted": [],
+   "url": "https://www.baseten.co/resources/customers/youcom",
+   "note": "no attribution found by HTML parse; unverified"
+  },
+  {
+   "vendor": "Baseten",
+   "company": "Oxen.ai",
+   "stage_est": "n/a",
+   "quoted": [],
+   "url": "https://www.baseten.co/resources/customers/from-datasets-to-deployed-models-how-oxen-ai-builds-on-baseten",
+   "note": "no attribution found by HTML parse; unverified"
+  },
+  {
+   "vendor": "Modal",
+   "company": "Applied Compute",
+   "stage_est": "<=20",
+   "quoted": [
+    [
+     "Yash Patil",
+     "CEO"
+    ]
+   ],
+   "url": "https://modal.com/blog/applied-compute-reinforcement-learning",
+   "note": ""
+  },
+  {
+   "vendor": "Modal",
+   "company": "Ramp",
+   "stage_est": "200-2000",
+   "quoted": [
+    [
+     "Rahul Sengottuvelu",
+     "Head of Applied AI"
+    ],
+    [
+     "Zach Bruggeman",
+     "Engineer"
+    ]
+   ],
+   "url": "https://modal.com/blog/how-ramp-built-a-full-context-background-coding-agent-on-modal",
+   "note": ""
+  },
+  {
+   "vendor": "Modal",
+   "company": "Runway",
+   "stage_est": "200-2000",
+   "quoted": [
+    [
+     "Kamil Sindi",
+     "CTO"
+    ]
+   ],
+   "url": "https://modal.com/blog/runway-chooses-modal-to-power-real-time-inference-for-runway-characters",
+   "note": ""
+  },
+  {
+   "vendor": "Modal",
+   "company": "Lovable",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Anton Osika",
+     "Founder & CEO"
+    ],
+    [
+     "Erik Lindblad",
+     "Senior Infrastructure Engineer"
+    ]
+   ],
+   "url": "https://modal.com/blog/lovable-case-study",
+   "note": ""
+  },
+  {
+   "vendor": "Modal",
+   "company": "Quora",
+   "stage_est": "200-2000",
+   "quoted": [
+    [
+     "Hwan Seung Yeo",
+     "Director of Engineering"
+    ]
+   ],
+   "url": "https://modal.com/blog/quora-case-study",
+   "note": ""
+  },
+  {
+   "vendor": "Modal",
+   "company": "Suno",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Georg Kucsko",
+     "Co-founder & CTO"
+    ]
+   ],
+   "url": "https://modal.com/blog/suno-case-study",
+   "note": ""
+  },
+  {
+   "vendor": "Modal",
+   "company": "Reducto",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Raunak Chowdhuri",
+     "Founder"
+    ]
+   ],
+   "url": "https://modal.com/blog/reducto-case-study",
+   "note": ""
+  },
+  {
+   "vendor": "Modal",
+   "company": "Substack",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Mike Cohen",
+     "Head of AI & ML Engineering"
+    ]
+   ],
+   "url": "https://modal.com/blog/substack-case-study",
+   "note": ""
+  },
+  {
+   "vendor": "Modal",
+   "company": "Snorkel AI",
+   "stage_est": "200-2000",
+   "quoted": [
+    [
+     "Rustem Feyzkhanov",
+     "Sr. Manager AI Platform"
+    ]
+   ],
+   "url": "https://modal.com/blog/how-snorkel-runs-realistic-agent-simulations-with-modal",
+   "note": ""
+  },
+  {
+   "vendor": "Modal",
+   "company": "Sakana AI",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Masaya Ohagi",
+     "Applied Research Engineer"
+    ]
+   ],
+   "url": "https://modal.com/blog/sakana-case-study",
+   "note": ""
+  },
+  {
+   "vendor": "Modal",
+   "company": "Decagon",
+   "stage_est": "n/a",
+   "quoted": [],
+   "url": "https://modal.com/blog/decagon-case-study",
+   "note": "no named attribution found; unverified"
+  },
+  {
+   "vendor": "Modal",
+   "company": "Chai Discovery",
+   "stage_est": "n/a",
+   "quoted": [],
+   "url": "https://modal.com/blog/seamless-computational-bio-at-chai-discovery",
+   "note": "no named attribution found; unverified"
+  },
+  {
+   "vendor": "Modal",
+   "company": "Physical Intelligence",
+   "stage_est": "n/a",
+   "quoted": [],
+   "url": "https://modal.com/blog/physical-intelligence-runs-real-time-remote-inference-for-robotic-control-on-modal",
+   "note": "no named attribution found; unverified"
+  },
+  {
+   "vendor": "Together",
+   "company": "Decagon",
+   "stage_est": "200-2000",
+   "quoted": [
+    [
+     "Max Lu",
+     "Head of Research"
+    ]
+   ],
+   "url": "https://www.together.ai/customers/decagon",
+   "note": ""
+  },
+  {
+   "vendor": "Together",
+   "company": "Greptile",
+   "stage_est": "<=20",
+   "quoted": [
+    [
+     "Rohan",
+     "Research Engineer"
+    ]
+   ],
+   "url": "https://www.together.ai/customers/greptile",
+   "note": ""
+  },
+  {
+   "vendor": "Together",
+   "company": "Cartesia",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Kunal Shah",
+     "Head of Platform"
+    ]
+   ],
+   "url": "https://www.together.ai/customers/cartesia",
+   "note": ""
+  },
+  {
+   "vendor": "Together",
+   "company": "XY.AI Labs",
+   "stage_est": "<=20",
+   "quoted": [
+    [
+     "Lamara De Brouwer",
+     "Co-Founder & CTO"
+    ]
+   ],
+   "url": "https://www.together.ai/customers/xy-ai-labs",
+   "note": ""
+  },
+  {
+   "vendor": "Together",
+   "company": "Vercept",
+   "stage_est": "<=20",
+   "quoted": [
+    [
+     "Luca Weihs",
+     "Co-founder"
+    ]
+   ],
+   "url": "https://www.together.ai/customers/vercept",
+   "note": ""
+  },
+  {
+   "vendor": "Together",
+   "company": "Yutori",
+   "stage_est": "<=20",
+   "quoted": [
+    [
+     "Dhruv Batra",
+     "Co-founder & Chief Scientist"
+    ]
+   ],
+   "url": "https://www.together.ai/customers/yutori",
+   "note": ""
+  },
+  {
+   "vendor": "Together",
+   "company": "Arcee AI",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Mark McQuade",
+     "CEO"
+    ]
+   ],
+   "url": "https://www.together.ai/customers/arcee-ai",
+   "note": ""
+  },
+  {
+   "vendor": "Together",
+   "company": "The Washington Post",
+   "stage_est": "enterprise",
+   "quoted": [
+    [
+     "Sam Han",
+     "Chief AI Officer"
+    ]
+   ],
+   "url": "https://www.together.ai/customers/washington-post",
+   "note": ""
+  },
+  {
+   "vendor": "Together",
+   "company": "Zomato",
+   "stage_est": "enterprise",
+   "quoted": [
+    [
+     "Yuvraj Gagneja",
+     "AI Engineer (story adapted from his conference talk)"
+    ]
+   ],
+   "url": "https://www.together.ai/customers/zomato",
+   "note": ""
+  },
+  {
+   "vendor": "Together",
+   "company": "Hedra",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Michael Lingelbach",
+     "CEO & Founder"
+    ]
+   ],
+   "url": "https://www.together.ai/customers/hedra",
+   "note": ""
+  },
+  {
+   "vendor": "Together",
+   "company": "HeroUI",
+   "stage_est": "<=20",
+   "quoted": [
+    [
+     "Junior Garcia",
+     "Founder & CEO"
+    ]
+   ],
+   "url": "https://www.together.ai/customers/heroui",
+   "note": ""
+  },
+  {
+   "vendor": "Together",
+   "company": "Scaled Cognition",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Anthony Platanios",
+     "VP of Research"
+    ]
+   ],
+   "url": "https://www.together.ai/customers/scaled-cognition",
+   "note": ""
+  },
+  {
+   "vendor": "Together",
+   "company": "Slingshot AI",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Daniel Cahn",
+     "Co-founder & CEO"
+    ]
+   ],
+   "url": "https://www.together.ai/customers/slingshot-ai",
+   "note": ""
+  },
+  {
+   "vendor": "Together",
+   "company": "Dippy AI",
+   "stage_est": "<=20",
+   "quoted": [
+    [
+     "Akshat Jagga",
+     "CEO"
+    ],
+    [
+     "Manav Shah",
+     "Founding Engineer"
+    ]
+   ],
+   "url": "https://www.together.ai/customers/dippy-ai",
+   "note": ""
+  },
+  {
+   "vendor": "Together",
+   "company": "Runware",
+   "stage_est": "20-200",
+   "quoted": [
+    [
+     "Ioana Hreninciuc",
+     "Co-Founder"
+    ]
+   ],
+   "url": "https://www.together.ai/customers/runware",
+   "note": ""
+  },
+  {
+   "vendor": "Together",
+   "company": "Latent Health",
+   "stage_est": "<=20",
+   "quoted": [
+    [
+     "Allan Bishop",
+     "Head of Engineering"
+    ]
+   ],
+   "url": "https://www.together.ai/customers/latent-health",
+   "note": ""
+  },
+  {
+   "vendor": "Together",
+   "company": "Deep Cogito",
+   "stage_est": "<=20",
+   "quoted": [
+    [
+     "Dhruv Malrana",
+     "Co-founder"
+    ]
+   ],
+   "url": "https://www.together.ai/customers/deep-cogito",
+   "note": ""
+  },
+  {
+   "vendor": "Together",
+   "company": "Mozilla",
+   "stage_est": "enterprise",
+   "quoted": [
+    [
+     "Javaun Moradi",
+     "Sr. Manager, Innovation Studio"
+    ]
+   ],
+   "url": "https://www.together.ai/customers",
+   "note": ""
+  },
+  {
+   "vendor": "Together",
+   "company": "Adaption Labs",
+   "stage_est": "<=20",
+   "quoted": [
+    [
+     "Sara Hooker",
+     "Co-founder"
+    ]
+   ],
+   "url": "https://www.together.ai/customers",
+   "note": ""
+  },
+  {
+   "vendor": "Together",
+   "company": "Cursor",
+   "stage_est": "n/a",
+   "quoted": [],
+   "url": "https://www.together.ai/customers/cursor",
+   "note": "no named quote found; LegionEdge narrative names founder Sean Filimon"
+  },
+  {
+   "vendor": "Together",
+   "company": "SCB10X",
+   "stage_est": "n/a",
+   "quoted": [],
+   "url": "https://www.together.ai/customers/scb10x",
+   "note": "no named quote found; LegionEdge narrative names founder Sean Filimon"
+  },
+  {
+   "vendor": "Together",
+   "company": "LegionEdge",
+   "stage_est": "n/a",
+   "quoted": [],
+   "url": "https://www.together.ai/customers/legionedge",
+   "note": "no named quote found; LegionEdge narrative names founder Sean Filimon"
+  }
+ ],
+ "fireworks_title_tally_by_stage": {
+  "<=20": {
+   "founder/CEO": 2
+  },
+  "20-200": {
+   "IC engineer/research/PM": 4,
+   "CTO": 2,
+   "founder/CPO": 2
+  },
+  "200-2000": {
+   "CTO": 4,
+   "IC engineer/research/tech lead": 4,
+   "Head of AI Eng/Research Lead": 2
+  },
+  "enterprise": {
+   "Head/VP/Director of AI": 3,
+   "President Data&AI Lab (Zeta; really an AI head)": 1
+  }
+ },
+ "rulebook": [
+  {
+   "stage": "<=20 people",
+   "contact_first": "Founder/CEO, or the co-founder-CTO",
+   "signs": "the same founder (card or self-serve, then a small commit)",
+   "best_entry_signal": "VC/accelerator portfolio intro or startup credits; a founder's launch post or open-weights release; serverless signup",
+   "evidence": [
+    "https://fireworks.ai/customers/paper-instruments-trains-a-frontier-level-model-for-knowledge-work-at-98-percent-lower-cost",
+    "https://fireworks.ai/customers/radpair-radiology-ai-transcription",
+    "https://jobs.ashbyhq.com/fireworks/7414fe6a-f416-4dcc-9d81-85df43dc17ea"
+   ]
+  },
+  {
+   "stage": "20-200",
+   "contact_first": "the IC who evaluates models (research engineer, MTS, founding engineer); multithread to the CTO or co-founder",
+   "signs": "CTO/co-founder",
+   "best_entry_signal": "public eval or benchmark work on open models; day-0 model adoption; switching off a closed model for fine-tuning/RFT; rate limits",
+   "evidence": [
+    "https://fireworks.ai/customers/factory-open-model-case-study",
+    "https://fireworks.ai/customers/genspark-deep-research-agent-rft",
+    "https://fireworks.ai/customers/phylo-biomni-lab-open-models-case-study",
+    "https://jobs.ashbyhq.com/fireworks/1e8064d8-27ed-41b9-9d7a-1f9129e24ce0"
+   ]
+  },
+  {
+   "stage": "200-2000",
+   "contact_first": "the hands-on owner of the AI feature: Head of AI Eng, research lead, MLE, TLM, or platform/infra lead",
+   "signs": "CTO (quoted at Vercel, Sourcegraph, Cresta, Innovative Solutions); usually Head of AI where the role exists",
+   "best_entry_signal": "latency SLA pain on a live AI feature; closed-to-open migration; cost of tokens at scale; a multi-user cluster inside the account",
+   "evidence": [
+    "https://fireworks.ai/customers/sourcegraph-code-completion-case-study",
+    "https://fireworks.ai/customers/notion-ai-latency-case-study/",
+    "https://fireworks.ai/customers/cresta-knowledge-assist-multi-lora",
+    "https://fireworks.ai/customers/innovative-solutions-multi-agent-case-study",
+    "https://www.unusual.vc/field-guide/the-modern-gtm-user-buyer-journey/"
+   ]
+  },
+  {
+   "stage": "enterprise",
+   "contact_first": "Head/VP/Director of AI-ML, or the AI Center of Excellence lead, not the CTO",
+   "signs": "the AI/ML exec plus procurement; budgets have moved to central IT/BU",
+   "best_entry_signal": "an internal builder adding Fireworks as a provider in agent harnesses; channel/alliance (Azure Foundry, AWS); security and compliance certs",
+   "evidence": [
+    "https://fireworks.ai/customers/trilogy-open-weight-models-case-study",
+    "https://fireworks.ai/customers/upwork-ai-proposal-drafts/",
+    "https://fireworks.ai/customers/zeta-fine-tuned-nemotron-models-case-study",
+    "https://jobs.ashbyhq.com/fireworks/85e542b8-6349-48a7-b1b4-3818baf945aa",
+    "https://a16z.com/ai-enterprise-2025/"
+   ]
+  }
+ ],
+ "fireworks_gtm_evidence": [
+  {
+   "claim": "The AI Native AE engages 'technical founders, ML leads, and product teams' and leads conversations 'with founders, ML engineers, and infra leads', prospecting 'through warm outreach, events, and network-driven channels'",
+   "url": "https://jobs.ashbyhq.com/fireworks/1e8064d8-27ed-41b9-9d7a-1f9129e24ce0"
+  },
+  {
+   "claim": "The Strategic AE, AI Native role uses the same founder/ML engineer/infra lead personas and runs from POC to production with Applied AI",
+   "url": "https://jobs.ashbyhq.com/fireworks/a2a1cdd0-c79c-4023-b8ba-3c1349aedbdb"
+  },
+  {
+   "claim": "SDRs 'qualify inbound interest from developers and enterprises'; the team converts 'inbound and product-led signals (signups, usage, events)'",
+   "url": "https://jobs.ashbyhq.com/fireworks/4974022d-f61a-4a70-802e-a1610c3e54f0"
+  },
+  {
+   "claim": "Cursor, Vercel, Harvey and Genspark 'started building with us at seed or Series A'; the job owns VC/accelerator relationships and 'graduation paths from self-serve to committed contracts'",
+   "url": "https://jobs.ashbyhq.com/fireworks/7414fe6a-f416-4dcc-9d81-85df43dc17ea"
+  },
+  {
+   "claim": "Enterprise AE sells 'to technical stakeholders', six-figure deals, uses the Channel/Alliance partner community, 'prospecting to procurement'",
+   "url": "https://jobs.ashbyhq.com/fireworks/85e542b8-6349-48a7-b1b4-3818baf945aa"
+  },
+  {
+   "claim": "The AI Deployment Strategist builds relationships 'with engineering leaders, ML/platform teams, and power users'",
+   "url": "https://jobs.ashbyhq.com/fireworks/782b8fec-ec75-486d-a6fa-69f737f45e58"
+  },
+  {
+   "claim": "The GTM Engineer stack is HubSpot, Lemlist, Clay, Harmonic, Zapier and Salesforce",
+   "url": "https://jobs.ashbyhq.com/fireworks/04e5e023-d9cc-4785-b410-7364d4f4fe15"
+  },
+  {
+   "claim": "VP Sales Bardia: 'technical space selling to technical buyers'; closes large deals 'without just firesale discounting'",
+   "url": "https://www.gtmba.ai/p/mba-reject-to-serial-early-stage-scaler"
+  },
+  {
+   "claim": "CEO Lin Qiao names the target user as 'application engineers, product engineers'",
+   "url": "https://humanloop.com/blog/building-ai-infrastructure"
+  },
+  {
+   "claim": "Hebbia ex-PM: Fireworks adoption was 'entirely self-served'; side-by-side evaluation against Bedrock; Together showed a long latency tail; pricing was not the trigger",
+   "url": "https://sacra.com/research/fireworks-ai-customer-hebbia-unified-apis"
+  },
+  {
+   "claim": "UNVERIFIED (low-quality directory): Fireworks moved from bottoms-up to hybrid; economic buyer is VP Eng / Head of AI-ML Infra / Director Platform Eng",
+   "url": "https://komo.ai/directory/fireworks-ai-leadership"
+  }
+ ],
+ "practitioner_evidence": [
+  {
+   "claim": "Win the USER first, turn them into a champion, and only then engage the BUYER; above about $30K ACV a more senior person is almost always needed",
+   "url": "https://www.unusual.vc/field-guide/the-modern-gtm-user-buyer-journey/"
+  },
+  {
+   "claim": "Calling the CTO often doesn't help because they don't know what the team is evaluating; the relationship is with the developer",
+   "url": "https://www.heavybit.com/library/podcasts/generationship/ep-52-serendipity-as-a-service-with-piyush-agarwal"
+  },
+  {
+   "claim": "PQA = 'a group of connected users who, as a whole, show purchasing potential'; multithread to the buyer 'who's going to write the check'",
+   "url": "https://www.pocus.com/blog/product-led-sales-pls-ama-kyle-poyar-openview-pls-benchmarks"
+  },
+  {
+   "claim": "MongoDB: self-serve Atlas accounts grew into seven-figure accounts; often already in production across teams before enterprise sales begins",
+   "url": "https://saastr.com/5-interesting-learnings-from-mongodb-at-2-4-billion-in-arr/"
+  },
+  {
+   "claim": "Enterprise AI spend moved to central IT/BU budgets (innovation budgets down to 7%); agentic workflows raise switching cost; open source is chosen for cost-sensitive use cases and on-prem/compliance; 37% use 5+ models",
+   "url": "https://a16z.com/ai-enterprise-2025/"
+  },
+  {
+   "claim": "Only 11% switched vendors; performance beats price; open-source share 13% (mid-2025)",
+   "url": "https://menlovc.com/perspective/2025-mid-year-llm-market-update/"
+  }
+ ],
+ "switch_triggers_from_stories": {
+  "latency": [
+   "notion",
+   "sourcegraph",
+   "upwork",
+   "radpair",
+   "cursor fast-apply",
+   "heidi"
+  ],
+  "fine_tuning_or_RFT_closed_model_limits": [
+   "vercel",
+   "genspark",
+   "notion",
+   "cresta (multi-LoRA)"
+  ],
+  "cost_of_closed_tokens": [
+   "factory",
+   "genspark",
+   "innovative solutions",
+   "sentient"
+  ],
+  "rate_limits": [
+   "trilogy"
+  ],
+  "reliability": [
+   "gumloop",
+   "innovative solutions",
+   "hebbia"
+  ],
+  "day0_open_model_access": [
+   "factory",
+   "hebbia"
+  ],
+  "dont_want_to_run_infra": [
+   "cursor composer",
+   "upwork",
+   "radpair"
+  ]
+ },
+ "warm_entry_tactics": [
+  {
+   "tactic": "An engineer who added Fireworks as a provider or shim in an internal or OSS harness (strongest documented path)",
+   "url": "https://fireworks.ai/customers/trilogy-open-weight-models-case-study",
+   "verified": true
+  },
+  {
+   "tactic": "GitHub issues, PRs, stars or forks on your repos and alternative repos (vLLM/SGLang-type); qualify by ICP, then look for multiple users per org and multithread",
+   "url": "https://www.commonroom.io/blog/github-listening/",
+   "verified": true
+  },
+  {
+   "tactic": "A champion's job change is a 'High Intent' signal (no conversion stats published)",
+   "url": "https://www.commonroom.io/resources/signals/customer-champion-job-change/",
+   "verified": true
+  },
+  {
+   "tactic": "VC and accelerator portfolio programs and credits",
+   "url": "https://jobs.ashbyhq.com/fireworks/7414fe6a-f416-4dcc-9d81-85df43dc17ea",
+   "verified": true
+  },
+  {
+   "tactic": "Warm outreach, events and network channels (stated AE prospecting channels)",
+   "url": "https://jobs.ashbyhq.com/fireworks/1e8064d8-27ed-41b9-9d7a-1f9129e24ce0",
+   "verified": true
+  },
+  {
+   "tactic": "Public talk or blog post about the inference stack (Zomato's Together story was adapted from an engineer's conference talk)",
+   "url": "https://www.together.ai/customers/zomato",
+   "verified": true
+  },
+  {
+   "tactic": "Social buzz reaching the CEO or marketing, then engineers try it self-serve",
+   "url": "https://sacra.com/research/fireworks-ai-customer-hebbia-unified-apis",
+   "verified": true
+  },
+  {
+   "tactic": "Discord/community presence as a sales signal",
+   "url": "",
+   "verified": false,
+   "note": "no first-party Fireworks evidence found"
+  }
+ ]
+}

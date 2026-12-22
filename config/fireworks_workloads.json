@@ -1,0 +1,728 @@
+{
+ "_sources": [
+  "https://docs.fireworks.ai/accounts/zero-data-retention",
+  "https://docs.fireworks.ai/deployments/speculative-decoding",
+  "https://docs.fireworks.ai/ecosystem/integrations/byoc/overview",
+  "https://docs.fireworks.ai/fine-tuning/deploying-loras",
+  "https://docs.fireworks.ai/fine-tuning/finetuning-intro",
+  "https://docs.fireworks.ai/fine-tuning/models",
+  "https://docs.fireworks.ai/guides/batch-inference",
+  "https://docs.fireworks.ai/guides/function-calling",
+  "https://docs.fireworks.ai/guides/querying-embeddings-models",
+  "https://docs.fireworks.ai/guides/querying-vision-language-models",
+  "https://docs.fireworks.ai/guides/security_compliance/data_security",
+  "https://docs.fireworks.ai/guides/video-audio-inputs",
+  "https://docs.fireworks.ai/llms.txt",
+  "https://docs.fireworks.ai/serverless/serverless-modes",
+  "https://docs.fireworks.ai/serverless/specialized-model-inference/overview",
+  "https://docs.fireworks.ai/structured-responses/structured-response-formatting",
+  "https://fireworks.ai/",
+  "https://fireworks.ai/blog",
+  "https://fireworks.ai/blog/fireworks-series-d-funding/",
+  "https://fireworks.ai/blog/fireworks-unveils-new-products-at-forge-to-help-companies-build-specialized-intelligence/",
+  "https://fireworks.ai/blog/page/2",
+  "https://fireworks.ai/blog/page/3",
+  "https://fireworks.ai/blog/page/4",
+  "https://fireworks.ai/blog/page/5",
+  "https://fireworks.ai/customers",
+  "https://fireworks.ai/customers/cresta-knowledge-assist-multi-lora",
+  "https://fireworks.ai/customers/cursor-composer-2-reinforcement-learning",
+  "https://fireworks.ai/customers/cursor-fast-apply-speculative-decoding",
+  "https://fireworks.ai/customers/factory-open-model-case-study",
+  "https://fireworks.ai/customers/genspark-deep-research-agent-rft",
+  "https://fireworks.ai/customers/genspark-gen-1-slides-rl-post-training",
+  "https://fireworks.ai/customers/gumloop-open-weight-models-case-study",
+  "https://fireworks.ai/customers/harvey-tenet-kimi-k3-post-training",
+  "https://fireworks.ai/customers/heidi-health-ambient-ai-scribe-fine-tuning",
+  "https://fireworks.ai/customers/heidi-trains-and-deploys-nvidia-nemotron-3-ultra-on-fireworks",
+  "https://fireworks.ai/customers/innovative-solutions-multi-agent-case-study",
+  "https://fireworks.ai/customers/kimi-k3-cybersecurity-playbook",
+  "https://fireworks.ai/customers/notion-ai-latency-case-study",
+  "https://fireworks.ai/customers/open-source-ai-agents-harvey-legal-benchmark",
+  "https://fireworks.ai/customers/page/2",
+  "https://fireworks.ai/customers/paper-instruments-trains-a-frontier-level-model-for-knowledge-work-at-98-percent-lower-cost",
+  "https://fireworks.ai/customers/phylo-biomni-lab-open-models-case-study",
+  "https://fireworks.ai/customers/radpair-radiology-ai-transcription",
+  "https://fireworks.ai/customers/sentient-case-study-gpu-throughput",
+  "https://fireworks.ai/customers/sourcegraph-code-completion-case-study",
+  "https://fireworks.ai/customers/trilogy-open-weight-models-case-study",
+  "https://fireworks.ai/customers/upwork-ai-proposal-drafts",
+  "https://fireworks.ai/customers/vercel-v0-code-fixing-case-study",
+  "https://fireworks.ai/customers/zeta-fine-tuned-nemotron-models-case-study",
+  "https://fireworks.ai/platform/voice-agent-platform",
+  "https://fireworks.ai/pricing",
+  "https://fireworks.ai/solutions/agentic-systems",
+  "https://fireworks.ai/solutions/code-assistance",
+  "https://fireworks.ai/solutions/conversational-ai",
+  "https://fireworks.ai/solutions/enterprise-rag",
+  "https://fireworks.ai/solutions/for-enterprise",
+  "https://fireworks.ai/solutions/for-startups",
+  "https://fireworks.ai/solutions/multimodal",
+  "https://fireworks.ai/solutions/search"
+ ],
+ "_as_of": "2026-11-09",
+ "workloads": [
+  {
+   "id": "coding_agents",
+   "name": "Coding agents and dev tools",
+   "tier": "core",
+   "why_fireworks": "Speculative decoding and custom deployments for fast apply and completion, plus RL on open models for in-house coding models.",
+   "capabilities": [
+    "speculative decoding",
+    "dedicated deployments",
+    "reinforcement fine-tuning (RFT)",
+    "Training API RL",
+    "prompt caching",
+    "open coding models day-zero (Kimi, GLM, DeepSeek)"
+   ],
+   "proof": [
+    {
+     "customer": "Cursor",
+     "url": "https://fireworks.ai/customers/cursor-fast-apply-speculative-decoding",
+     "result": "Fast Apply hits about 1,000 tokens/sec, roughly 13x faster than vanilla inference"
+    },
+    {
+     "customer": "Cursor",
+     "url": "https://fireworks.ai/customers/cursor-composer-2-reinforcement-learning",
+     "result": "Composer 2 RL-trained on Fireworks rollouts; 73.7 on SWE-bench Multilingual"
+    },
+    {
+     "customer": "Sourcegraph",
+     "url": "https://fireworks.ai/customers/sourcegraph-code-completion-case-study",
+     "result": "Latency cut 30%; code completion acceptance rose from 15% to 40%"
+    },
+    {
+     "customer": "Vercel",
+     "url": "https://fireworks.ai/customers/vercel-v0-code-fixing-case-study",
+     "result": "v0 code fixer reached 93% error-free generation, 40x faster end-to-end"
+    },
+    {
+     "customer": "Factory AI",
+     "url": "https://fireworks.ai/customers/factory-open-model-case-study",
+     "result": "Open-model share of usage grew 2-3x in six months"
+    },
+    {
+     "customer": "StackBlitz (Bolt)",
+     "url": "https://fireworks.ai/solutions/for-enterprise",
+     "result": "Says Fireworks on Azure gives optimization matched to their traffic patterns"
+    }
+   ],
+   "detect": {
+    "keywords": [
+     "code completion",
+     "coding agent",
+     "AI IDE",
+     "code review",
+     "app builder",
+     "vibe coding",
+     "autocomplete",
+     "fast apply",
+     "SWE-bench",
+     "terminal agent",
+     "code generation"
+    ],
+    "signals": "Ships an IDE, coding agent, app builder or code-review bot; job posts for inference or RL engineers; publishes SWE-bench or acceptance-rate numbers."
+   },
+   "opener": "Cursor runs Fast Apply on Fireworks at about 1,000 tokens/sec with speculative decoding; how fast are your edit and completion paths today?"
+  },
+  {
+   "id": "rl_post_training",
+   "name": "RL / RFT post-training of open models",
+   "tier": "core",
+   "why_fireworks": "Managed RFT and Training API with RL rollouts on production inference, so the trained model is served from the same stack.",
+   "capabilities": [
+    "reinforcement fine-tuning (RFT)",
+    "Training API (SFT, DPO, RL)",
+    "multi-region RL rollouts",
+    "full-parameter and LoRA training",
+    "Fireworks Lab embedded researchers",
+    "Eval Protocol"
+   ],
+   "proof": [
+    {
+     "customer": "Cursor",
+     "url": "https://fireworks.ai/customers/cursor-composer-2-reinforcement-learning",
+     "result": "Fireworks runs RL rollouts across 3-4 clusters for Composer 2 training"
+    },
+    {
+     "customer": "Genspark",
+     "url": "https://fireworks.ai/customers/genspark-gen-1-slides-rl-post-training",
+     "result": "RL-trained Gen-1 Slides matched Opus 5 in production; low-rated decks fell to 3.6%"
+    },
+    {
+     "customer": "Genspark",
+     "url": "https://fireworks.ai/customers/genspark-deep-research-agent-rft",
+     "result": "RFT on Kimi K2 beat a frontier closed model on quality and tool calls"
+    },
+    {
+     "customer": "Paper Instruments",
+     "url": "https://fireworks.ai/customers/paper-instruments-trains-a-frontier-level-model-for-knowledge-work-at-98-percent-lower-cost",
+     "result": "RL-trained Ultramarine 1 Flash beat Claude Fable 5 on internal knowledge-work benchmark"
+    },
+    {
+     "customer": "Harvey",
+     "url": "https://fireworks.ai/customers/harvey-tenet-kimi-k3-post-training",
+     "result": "Post-trained Kimi K3 nearly doubled all-pass on its legal agent benchmark"
+    },
+    {
+     "customer": "Vercel",
+     "url": "https://fireworks.ai/customers/vercel-v0-code-fixing-case-study",
+     "result": "RFT-tuned code fixer reached 93% error-free generation"
+    }
+   ],
+   "detect": {
+    "keywords": [
+     "reinforcement learning",
+     "RFT",
+     "RLHF",
+     "post-training",
+     "fine-tuning",
+     "reward model",
+     "GRPO",
+     "DPO",
+     "our own model",
+     "open-weight model"
+    ],
+    "signals": "Announces an in-house model built on an open base (Kimi, GLM, Qwen, Nemotron); hires RL/post-training researchers; publishes eval or reward-design work."
+   },
+   "opener": "Genspark RL-trained Gen-1 Slides on Fireworks and matched Opus 5 in production; is training your own open model on the roadmap?"
+  },
+  {
+   "id": "per_customer_lora",
+   "name": "Per-customer or per-task fine-tunes served with multi-LoRA",
+   "tier": "core",
+   "why_fireworks": "Multi-LoRA serves many adapters on one base deployment, and serverless LoRA inference charges per token with no deployment.",
+   "capabilities": [
+    "multi-LoRA serving",
+    "live merge",
+    "Specialized Model Inference (serverless LoRA)",
+    "LoRA SFT",
+    "dedicated deployments"
+   ],
+   "proof": [
+    {
+     "customer": "Cresta",
+     "url": "https://fireworks.ai/customers/cresta-knowledge-assist-multi-lora",
+     "result": "Thousands of LoRA adapters on one base model for real-time knowledge assist"
+    },
+    {
+     "customer": "Upwork",
+     "url": "https://fireworks.ai/customers/upwork-ai-proposal-drafts",
+     "result": "Custom LoRA fine-tunes draft freelancer proposals with fast time-to-first-token"
+    },
+    {
+     "customer": "AlliumAI",
+     "url": "https://fireworks.ai/solutions/multimodal",
+     "result": "Runs dozens of fine-tuned LoRA models, paying only for usage"
+    }
+   ],
+   "detect": {
+    "keywords": [
+     "per-customer model",
+     "custom model per tenant",
+     "LoRA",
+     "adapters",
+     "personalized model",
+     "fine-tuned for each client",
+     "white-label AI"
+    ],
+    "signals": "Multi-tenant B2B product promising models tuned to each customer, brand or task; mentions LoRA or many fine-tuned variants."
+   },
+   "opener": "Cresta serves thousands of per-customer LoRA adapters on one Fireworks base model; how are you serving your customer-specific fine-tunes?"
+  },
+  {
+   "id": "research_agents",
+   "name": "Search, RAG and deep-research agents",
+   "tier": "core",
+   "why_fireworks": "RFT for tool-calling research agents, fast serverless open models with day-zero releases, and embeddings/rerank on one API.",
+   "capabilities": [
+    "reinforcement fine-tuning (RFT)",
+    "function calling",
+    "Fast serverless mode",
+    "day-zero open models",
+    "embeddings and rerank",
+    "prompt caching"
+   ],
+   "proof": [
+    {
+     "customer": "Genspark",
+     "url": "https://fireworks.ai/customers/genspark-deep-research-agent-rft",
+     "result": "Deep Research agent made more tool calls with better quality than a closed model"
+    },
+    {
+     "customer": "Phylo",
+     "url": "https://fireworks.ai/customers/phylo-biomni-lab-open-models-case-study",
+     "result": "Biomni Lab biology agents: time to first token roughly halved, users doubled monthly"
+    },
+    {
+     "customer": "Juicebox",
+     "url": "https://fireworks.ai/solutions/for-startups",
+     "result": "Talent-search agents run faster on Fireworks"
+    },
+    {
+     "customer": "Notion",
+     "url": "https://fireworks.ai/customers/notion-ai-latency-case-study",
+     "result": "Fine-tuned smaller model cut latency from about 2s to 350ms"
+    }
+   ],
+   "detect": {
+    "keywords": [
+     "deep research",
+     "AI search",
+     "research agent",
+     "RAG",
+     "semantic search",
+     "answer engine",
+     "literature review",
+     "talent search",
+     "agentic search"
+    ],
+    "signals": "Product runs multi-step search or research agents with many tool calls per task; long-running agent sessions; publishes research-agent benchmarks."
+   },
+   "opener": "Genspark's deep-research agent on RFT-tuned Kimi K2 beat a closed frontier model on quality; how many tool calls does your agent make per task?"
+  },
+  {
+   "id": "workflow_agents",
+   "name": "Enterprise workflow and multi-agent automation",
+   "tier": "core",
+   "why_fireworks": "Open frontier models with reliable tool calling and structured outputs, with prompt caching and SFT for cheap high-volume agent steps.",
+   "capabilities": [
+    "function calling",
+    "structured outputs (JSON/grammar)",
+    "prompt caching",
+    "managed SFT",
+    "Nexus model routing",
+    "dedicated deployments"
+   ],
+   "proof": [
+    {
+     "customer": "Gumloop",
+     "url": "https://fireworks.ai/customers/gumloop-open-weight-models-case-study",
+     "result": "Open-weight model usage grew 7x in three weeks"
+    },
+    {
+     "customer": "Innovative Solutions",
+     "url": "https://fireworks.ai/customers/innovative-solutions-multi-agent-case-study",
+     "result": "Multi-agent delivery cut contract cycles from 30-45 days to about 3"
+    },
+    {
+     "customer": "Zeta",
+     "url": "https://fireworks.ai/customers/zeta-fine-tuned-nemotron-models-case-study",
+     "result": "Fine-tuned Nemotron router picked correct tools 94.74% of requests, at 0.33s median"
+    },
+    {
+     "customer": "UiPath",
+     "url": "https://fireworks.ai/solutions/for-enterprise",
+     "result": "Open models on Azure Foundry faster and cheaper for computer use"
+    }
+   ],
+   "detect": {
+    "keywords": [
+     "AI agents",
+     "workflow automation",
+     "multi-agent",
+     "no-code agents",
+     "computer use",
+     "tool routing",
+     "agent builder",
+     "RPA",
+     "agentic workflow"
+    ],
+    "signals": "Sells agent builders or automation; product runs many tool-calling steps per task; talks about frontier-model bills or switching to open models."
+   },
+   "opener": "Gumloop grew open-weight usage 7x in three weeks on Fireworks for agent workflows; which of your agent steps still run on frontier closed models?"
+  },
+  {
+   "id": "saas_ai_features",
+   "name": "In-product AI features at SaaS scale",
+   "tier": "core",
+   "why_fireworks": "Fine-tuned smaller open models on dedicated deployments give low, steady latency for features used by millions.",
+   "capabilities": [
+    "managed SFT",
+    "dedicated deployments",
+    "Reserved Throughput with SLA",
+    "prompt caching",
+    "multi-region deployments"
+   ],
+   "proof": [
+    {
+     "customer": "Notion",
+     "url": "https://fireworks.ai/customers/notion-ai-latency-case-study",
+     "result": "AI responses 4x faster for 100M+ users after fine-tuning"
+    },
+    {
+     "customer": "Zeta",
+     "url": "https://fireworks.ai/customers/zeta-fine-tuned-nemotron-models-case-study",
+     "result": "Fine-tuned router lifted end-to-end answer correctness 12.3% for marketing analytics"
+    },
+    {
+     "customer": "Upwork",
+     "url": "https://fireworks.ai/customers/upwork-ai-proposal-drafts",
+     "result": "Proposal drafting for freelancers with fast TTFT and inter-token latency"
+    },
+    {
+     "customer": "Figma",
+     "url": "https://fireworks.ai/solutions/for-enterprise",
+     "result": "Self-serve API sped experimentation and cut infrastructure debugging time"
+    }
+   ],
+   "detect": {
+    "keywords": [
+     "AI assistant",
+     "copilot",
+     "AI features",
+     "AI writing",
+     "summarize",
+     "Q&A",
+     "in-app AI",
+     "AI-powered workspace"
+    ],
+    "signals": "Established SaaS with large user base launching AI features; AI latency or cost complaints; head of AI engineering hiring for inference."
+   },
+   "opener": "Notion fine-tuned a smaller model on Fireworks and cut AI latency from about 2s to 350ms; is latency limiting your AI feature adoption?"
+  },
+  {
+   "id": "healthcare_clinical",
+   "name": "Healthcare: clinical scribes, radiology, clinical AI",
+   "tier": "core",
+   "why_fireworks": "HIPAA with BAA, zero data retention, and fine-tuning open models to beat frontier models on clinical tasks.",
+   "capabilities": [
+    "HIPAA with BAA",
+    "zero data retention",
+    "SOC 2 Type II and ISO 27001/27701/42001",
+    "SFT and DPO/RFT",
+    "hosting customer fine-tuned STT",
+    "dedicated deployments"
+   ],
+   "proof": [
+    {
+     "customer": "Heidi Health",
+     "url": "https://fireworks.ai/customers/heidi-health-ambient-ai-scribe-fine-tuning",
+     "result": "Ambient scribe latency fell from 25s to 7s; production in 4 weeks"
+    },
+    {
+     "customer": "Heidi Health",
+     "url": "https://fireworks.ai/customers/heidi-trains-and-deploys-nvidia-nemotron-3-ultra-on-fireworks",
+     "result": "Fine-tuned Nemotron 3 Ultra won about 54% vs production frontier model"
+    },
+    {
+     "customer": "RADPAIR",
+     "url": "https://fireworks.ai/customers/radpair-radiology-ai-transcription",
+     "result": "Radiology report turnaround cut from 15-20 seconds to 2-5 seconds"
+    },
+    {
+     "customer": "Doximity",
+     "url": "https://fireworks.ai/solutions/for-enterprise",
+     "result": "Partners with Fireworks on the Bedside Bench clinical AI benchmark"
+    }
+   ],
+   "detect": {
+    "keywords": [
+     "ambient scribe",
+     "clinical documentation",
+     "radiology",
+     "EHR",
+     "medical dictation",
+     "HIPAA",
+     "clinical AI",
+     "patient notes"
+    ],
+    "signals": "Health-tech selling to clinicians; HIPAA/BAA language; ambient scribe or dictation product; hires ML engineers for clinical models."
+   },
+   "opener": "Heidi moved its clinical scribe to open models fine-tuned on Fireworks and cut latency from 25s to 7s; what runs your notes today?"
+  },
+  {
+   "id": "legal_knowledge_work",
+   "name": "Legal, finance and professional knowledge work",
+   "tier": "core",
+   "why_fireworks": "SFT and RFT on open frontier models for long-horizon document tasks, plus open-worker/closed-advisor hybrids.",
+   "capabilities": [
+    "reinforcement fine-tuning (RFT)",
+    "SFT (LoRA and full-parameter)",
+    "Training API",
+    "long-context open models",
+    "serverless inference"
+   ],
+   "proof": [
+    {
+     "customer": "Harvey",
+     "url": "https://fireworks.ai/customers/harvey-tenet-kimi-k3-post-training",
+     "result": "Tenet nearly doubled all-pass on legal agent benchmark versus base Kimi K3"
+    },
+    {
+     "customer": "Harvey",
+     "url": "https://fireworks.ai/customers/open-source-ai-agents-harvey-legal-benchmark",
+     "result": "GLM worker plus Opus advisor beat Opus alone on legal benchmark"
+    },
+    {
+     "customer": "Paper Instruments",
+     "url": "https://fireworks.ai/customers/paper-instruments-trains-a-frontier-level-model-for-knowledge-work-at-98-percent-lower-cost",
+     "result": "Knowledge-work model for finance, law and accounting beat Fable 5 internally"
+    }
+   ],
+   "detect": {
+    "keywords": [
+     "legal AI",
+     "contract review",
+     "due diligence",
+     "financial analysis",
+     "knowledge work",
+     "document drafting",
+     "accounting automation",
+     "memo drafting"
+    ],
+    "signals": "Vertical AI for law, finance or accounting; long multi-document agent tasks; publishes domain benchmarks; mentions training its own model."
+   },
+   "opener": "Harvey post-trained Kimi K3 on Fireworks and nearly doubled all-pass on its legal agent benchmark; are you evaluating your own domain model?"
+  },
+  {
+   "id": "realtime_voice",
+   "name": "Real-time voice and contact-center AI",
+   "tier": "strong",
+   "why_fireworks": "Low-latency streaming inference and multi-LoRA for real-time agent assist; voice agent platform targets sub-500ms responses.",
+   "capabilities": [
+    "voice agent platform (ASR + TTS + LLM)",
+    "streaming inference",
+    "multi-LoRA serving",
+    "speculative decoding",
+    "session affinity"
+   ],
+   "proof": [
+    {
+     "customer": "Cresta",
+     "url": "https://fireworks.ai/customers/cresta-knowledge-assist-multi-lora",
+     "result": "Real-time AI for millions of contact-center interactions"
+    },
+    {
+     "customer": "Cresta",
+     "url": "https://fireworks.ai/solutions/for-startups",
+     "result": "Real-time knowledge assist on thousands of LoRAs at 6x lower cost"
+    }
+   ],
+   "detect": {
+    "keywords": [
+     "voice agent",
+     "contact center",
+     "call center",
+     "agent assist",
+     "IVR",
+     "conversational AI",
+     "phone agent",
+     "drive-thru",
+     "real-time"
+    ],
+    "signals": "Sells voice or contact-center AI; cites latency SLAs in milliseconds; runs per-enterprise customization."
+   },
+   "opener": "Cresta runs real-time contact-center assist on Fireworks with thousands of per-customer adapters; what is your latency budget per turn?"
+  },
+  {
+   "id": "asr_transcription",
+   "name": "Speech-to-text and transcription",
+   "tier": "strong",
+   "why_fireworks": "Hosts customer fine-tuned STT models with streaming, sub-second transcription and multi-model orchestration.",
+   "capabilities": [
+    "hosting custom STT models",
+    "streaming inference",
+    "audio input models (Qwen3 Omni)",
+    "dedicated deployments"
+   ],
+   "proof": [
+    {
+     "customer": "RADPAIR",
+     "url": "https://fireworks.ai/customers/radpair-radiology-ai-transcription",
+     "result": "Fine-tuned radiology STT on Fireworks: intermediate transcripts under 200ms"
+    },
+    {
+     "customer": "Heidi Health",
+     "url": "https://fireworks.ai/customers/heidi-health-ambient-ai-scribe-fine-tuning",
+     "result": "Ambient scribe transcribes encounters and drafts notes on fine-tuned open models"
+    }
+   ],
+   "detect": {
+    "keywords": [
+     "transcription",
+     "speech-to-text",
+     "STT",
+     "ASR",
+     "dictation",
+     "Whisper",
+     "diarization",
+     "meeting notes"
+    ],
+    "signals": "Product turns audio into text or actions; trains its own STT model; needs streaming transcription under latency SLA."
+   },
+   "opener": "RADPAIR serves its fine-tuned radiology speech model on Fireworks with intermediate transcripts under 200ms; who hosts your STT today?"
+  },
+  {
+   "id": "consumer_chat_scale",
+   "name": "Consumer chat and companions at high volume",
+   "tier": "strong",
+   "why_fireworks": "High throughput per GPU and autoscaling on dedicated deployments for spiky consumer traffic on fine-tuned open models.",
+   "capabilities": [
+    "dedicated deployments",
+    "autoscaling",
+    "throughput optimization",
+    "prompt caching",
+    "Priority serverless tier"
+   ],
+   "proof": [
+    {
+     "customer": "Sentient",
+     "url": "https://fireworks.ai/customers/sentient-case-study-gpu-throughput",
+     "result": "25-50% more concurrent users per GPU; sub-2s responses at peak"
+    },
+    {
+     "customer": "Sentient",
+     "url": "https://fireworks.ai/solutions/for-startups",
+     "result": "Served 5.6M+ queries in one week with no degradation"
+    }
+   ],
+   "detect": {
+    "keywords": [
+     "AI companion",
+     "consumer chatbot",
+     "character",
+     "viral launch",
+     "chat app",
+     "personal AI",
+     "consumer AI"
+    ],
+    "signals": "Consumer AI app with viral or spiky traffic; runs its own fine-tuned open model; outages or waitlists at launch."
+   },
+   "opener": "Sentient served 5.6M+ queries in a week on Fireworks without degradation; how did your last traffic spike go?"
+  },
+  {
+   "id": "security_agents",
+   "name": "Cybersecurity agents",
+   "tier": "strong",
+   "why_fireworks": "Open frontier models via OpenAI-compatible API with prompts and tools kept in customer app, with dedicated capacity for isolation.",
+   "capabilities": [
+    "OpenAI-compatible serverless",
+    "dedicated deployments",
+    "zero data retention",
+    "function calling",
+    "prompt caching"
+   ],
+   "proof": [
+    {
+     "customer": "Trilogy",
+     "url": "https://fireworks.ai/customers/kimi-k3-cybersecurity-playbook",
+     "result": "Kimi K3 audits repos, triages scanner output and reviews PRs"
+    },
+    {
+     "customer": "Trilogy",
+     "url": "https://fireworks.ai/customers/trilogy-open-weight-models-case-study",
+     "result": "Open-weight inference at about one-fifth the cost of proprietary systems"
+    }
+   ],
+   "detect": {
+    "keywords": [
+     "security agent",
+     "vulnerability scanning",
+     "SOC automation",
+     "alert triage",
+     "pentest",
+     "AppSec",
+     "code security"
+    ],
+    "signals": "Security product using LLMs for triage or code audit; sensitive code that cannot be retained by vendors."
+   },
+   "opener": "Trilogy built an open-weight cybersecurity playbook on Kimi K3 via Fireworks; which security workflows are you running through LLMs?"
+  },
+  {
+   "id": "multimodal_vision",
+   "name": "Vision, document understanding and multimodal agents",
+   "tier": "strong",
+   "why_fireworks": "Serverless vision-language models plus VLM fine-tuning and RL on multimodal open bases.",
+   "capabilities": [
+    "vision-language models",
+    "VLM SFT",
+    "video and audio inputs",
+    "multi-LoRA serving",
+    "RL on multimodal bases"
+   ],
+   "proof": [
+    {
+     "customer": "AlliumAI",
+     "url": "https://fireworks.ai/solutions/multimodal",
+     "result": "Runs dozens of fine-tuned LoRA models on Fireworks"
+    },
+    {
+     "customer": "Genspark",
+     "url": "https://fireworks.ai/customers/genspark-gen-1-slides-rl-post-training",
+     "result": "Post-trained multimodal MiniMax M3 into Gen-1 Slides that renders and reviews decks"
+    }
+   ],
+   "detect": {
+    "keywords": [
+     "document understanding",
+     "OCR",
+     "vision model",
+     "PDF extraction",
+     "screenshots",
+     "video understanding",
+     "slides generation",
+     "VLM"
+    ],
+    "signals": "Product extracts from documents or images at volume, or generates visual artifacts with render-and-review loops."
+   },
+   "opener": "Genspark post-trained a multimodal open model on Fireworks for slide generation; are you running document or image understanding at volume?"
+  },
+  {
+   "id": "embeddings_rerank",
+   "name": "Embeddings and reranking for retrieval",
+   "tier": "supported",
+   "why_fireworks": "Qwen3 and Voyage embeddings plus rerank on the same API as generation, with low-cost embedding fine-tuning.",
+   "capabilities": [
+    "embeddings API",
+    "rerank API",
+    "Voyage AI models",
+    "embedding fine-tuning",
+    "zero data retention"
+   ],
+   "proof": [],
+   "detect": {
+    "keywords": [
+     "embeddings",
+     "vector search",
+     "reranker",
+     "semantic search",
+     "RAG pipeline",
+     "retrieval"
+    ],
+    "signals": "Runs its own retrieval stack at scale; uses hosted embedding APIs; mentions vector DB such as MongoDB."
+   },
+   "opener": "Fireworks serves Qwen3 and Voyage embeddings and rerank on the same API as your generation models; where does retrieval run today?"
+  }
+ ],
+ "weak_fit": [
+  {
+   "pattern": "Closed-model-only frontier use with no open-model path",
+   "why": "Fireworks wins by serving or training open models; teams locked to one closed API with no intent to switch get little beyond Nexus routing."
+  },
+  {
+   "pattern": "Pure model-training labs building pretraining infrastructure",
+   "why": "Fireworks sells post-training and inference on open bases, not pretraining clusters; labs with their own stacks buy raw GPUs."
+  },
+  {
+   "pattern": "Tiny hobby or prototype usage",
+   "why": "Self-serve with prepaid billing; proof stories are high-volume production workloads where latency, cost per token or fine-tuning matter."
+  },
+  {
+   "pattern": "Image or video generation as the core product",
+   "why": "Current pricing page and docs list no image-generation models or pricing; proof is vision understanding, not generation."
+  },
+  {
+   "pattern": "Standalone TTS or voice cloning",
+   "why": "No TTS pricing or docs page; voice proof is ASR hosting and real-time LLM latency, not speech synthesis."
+  },
+  {
+   "pattern": "Low-volume internal chat or occasional copilots",
+   "why": "Gains from fine-tuning, speculative decoding and dedicated capacity only pay off at volume or tight latency budgets."
+  },
+  {
+   "pattern": "Accounts requiring full on-prem today",
+   "why": "BYOC and Sovereign are private preview; regulated buyers needing air-gapped deployment now may not be served yet."
+  }
+ ]
+}

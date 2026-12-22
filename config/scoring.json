@@ -1,0 +1,433 @@
+{
+ "_owner": "Marketing GTM Eng. One model, three scores, one routing rule. Computed outside both CRMs and written to both as fw_* fields. Change a number here, run `python3 pipeline/run_all.py --rescore`, and diff the routes before shipping.",
+ "_version": "2026-11-09.scoring.v4 / v13 size is the prize / v13.1 audit fixes",
+ "fit": {
+  "_what": "Does this company look like the 84 companies that already bought inference from Fireworks or a competitor? (see ICP)",
+  "ai_product": {
+   "points": [
+    0,
+    8,
+    17,
+    25
+   ],
+   "label": "Runs a workload Fireworks wins",
+   "evidence": "The account's main production AI workload, from its own pages (quote checked on the page), matched to config/fireworks_workloads.json: core workload 25 (several named Fireworks customers and a capability built for it), strong 17 (at least one named customer), any other AI product 8."
+  },
+  "pays_inference": {
+   "points": 25,
+   "label": "Already pays for inference",
+   "evidence": "Pays its own OpenRouter bill, named competitor customer, or code calls a paid provider"
+  },
+  "open_models": {
+   "points": 15,
+   "label": "Runs open-weight models",
+   "evidence": ">=50% open-weight tokens, self-hosts vLLM, or files serving issues"
+  },
+  "scale": {
+   "points": [
+    0,
+    15,
+    25,
+    35
+   ],
+   "label": "Workload scale",
+   "evidence": "Tokens a month, measured: OpenRouter (every token the app pays for when OpenRouter bills the app, else its open-model tokens), or a usage figure the company itself published in the last 24 months (agent finds it, code checks the quote and the number; requests or AI tasks count at 500 tokens each, a floor). 10B / 100B / 500B+. Audience is context only.",
+   "tokens_per_request_floor": 500
+  },
+  "_v13": "Fit is two questions: is it the kind of company that buys inference (workload 25, pays 25, open models 15 = 65) and how big is the prize (scale 35). The cut stays 80, so no account clears it on type alone: it needs evidence of volume."
+ },
+ "intent": {
+  "_what": "Did the account do something new? Only dated events count, halved every 30 days. Standing facts (model mix, competitor case studies, regulation, outages, open roles) are Fit or context, never Intent.",
+  "half_life_days": 30,
+  "hiring_weight": 0,
+  "context_only": [
+   "or_open_heavy",
+   "or_byok_volume",
+   "app_pays_bill",
+   "comp_customer",
+   "rule_cn_exposed",
+   "rule_companion_exposed",
+   "incumbent_incident",
+   "jobs_name_stack",
+   "open_writeup"
+  ],
+  "families": {
+   "openrouter_change": [
+    "or_surge",
+    "or_model_switch",
+    "or_model_drop"
+   ]
+  },
+  "_families": "Signals in one family describe the same change (a switch and a drop are one reallocation). Only the strongest in each family counts.",
+  "product_only": [
+   "fw_code",
+   "fw_repo_engaged",
+   "hn_fireworks_user"
+  ],
+  "_product_only": "Signs of using Fireworks itself score in Product, never also in Intent.",
+  "window_days": 90,
+  "_window": "Hard 90-day window on the latest valid date. Undated or future-dated events earn no Intent."
+ },
+ "product": {
+  "_what": "What they've done inside Fireworks, in Fireworks' own product terms (docs.fireworks.ai rate limits, fireworks.ai/pricing). Live billing and usage events replace the public proxies once wired.",
+  "events": {
+   "signed_up": {
+    "points": 5,
+    "label": "Signed up",
+    "stage": "signup"
+   },
+   "payment_method": {
+    "points": 10,
+    "label": "Added a payment method or bought credits (higher limits)",
+    "stage": "commit"
+   },
+   "first_call": {
+    "points": 10,
+    "label": "First successful production API call",
+    "stage": "activation"
+   },
+   "tier3": {
+    "points": 15,
+    "label": "Reached Tier 3 (spend or prepaid credits)",
+    "stage": "activation"
+   },
+   "tier4": {
+    "points": 25,
+    "label": "Reached Tier 4 (higher spend; sales-assisted)",
+    "stage": "sales"
+   },
+   "teammates": {
+    "points": 10,
+    "label": "Invited 2+ teammates",
+    "stage": "activation"
+   },
+   "dedicated_deployment": {
+    "points": 30,
+    "label": "Moved to an on-demand (dedicated) deployment",
+    "stage": "sales"
+   },
+   "fine_tune_job": {
+    "points": 30,
+    "label": "Ran a fine-tune or Training API job",
+    "stage": "sales"
+   }
+  },
+  "proxies": {
+   "fw_code": {
+    "points": 40,
+    "label": "Public code calls Fireworks (model IDs, API host or SDK)"
+   },
+   "fw_repo_engaged": {
+    "points": 10,
+    "label": "Starred/forked a Fireworks repo (public proxy for signup)"
+   },
+   "social_user": {
+    "points": 10,
+    "label": "Says publicly they use Fireworks"
+   },
+   "fw_builder": {
+    "points": 25,
+    "label": "Opened an issue or PR on a Fireworks repo (public proxy for active use)"
+   }
+  },
+  "activation_threshold": 50,
+  "hand_raise": [
+   "Contact sales form",
+   "Hit a quota wall (on-demand or training GPU quota, or a self-serve spend limit)",
+   "Asked for reserved throughput, BYO cloud or data residency",
+   "Asked about a HIPAA BAA, zero data retention or SSO",
+   "Asked to buy through Azure (MACC)",
+   "Asked about prepaid, volume pricing or postpaid invoicing"
+  ],
+  "_stages": "Proposed, not calibrated. signup = has an account; commit = payment or credits (commitment, not activation); activation = real production use; sales = a capacity or customization step where sales/Field Eng help (dedicated deployment, fine-tune, Tier 4). A hand-raise always gets an owner, even from an unknown company."
+ },
+ "routes": [
+  {
+   "id": "sales_now",
+   "name": "Sales takes over",
+   "owner": "AE + SE",
+   "rule": "Fit >= 80 and (a sales-stage event, Product >= 50, or a hand-raise)",
+   "action": "AE gets the account with the evidence, activation events and every marketing touch. SLA: same day.",
+   "crm": "Salesforce task + handoff for the AE to accept; opportunity only after the AE accepts"
+  },
+  {
+   "id": "hand_raise",
+   "name": "Hand-raise, qualify today",
+   "owner": "SDR",
+   "rule": "Hand-raise from a company below the Fit cut or not yet enriched",
+   "action": "SDR enriches and replies the same day; routes to an AE if it qualifies, to self-serve with a helpful answer if not.",
+   "crm": "HubSpot task for the SDR; no opportunity until qualified"
+  },
+  {
+   "id": "white_glove_pre",
+   "name": "White glove before signup",
+   "owner": "ABM (+ named AE shadow)",
+   "rule": "Fit >= 80, not signed up, Intent >= the white-glove cut",
+   "action": "1:1 to the champion persona with a brief built on their own model mix, plus a reserved dedicated-trial slot. Sales motion before they ever sign up.",
+   "crm": "HubSpot lifecycle = MQA; SFDC account owner = shadow AE (no opp)"
+  },
+  {
+   "id": "activate",
+   "name": "Activation concierge",
+   "owner": "Lifecycle + Solutions Eng",
+   "rule": "Fit >= 80, signed up, no sales-stage event yet",
+   "action": "Shared Slack channel, a solutions-engineer session on their exact model, credits tied to the activation event. Goal: hit the threshold in 14 days.",
+   "crm": "HubSpot lifecycle = PQL-in-progress; SFDC task to shadow AE"
+  },
+  {
+   "id": "whale_watch",
+   "name": "Self-serve whale",
+   "owner": "Lifecycle (AE alert)",
+   "rule": "Fit < 80 and Product >= 50",
+   "action": "Usage is ahead of what we know about them. Enrich, then alert the AE if spend keeps growing for 2 weeks.",
+   "crm": "HubSpot lifecycle = PQL; Slack alert to #sales-signals"
+  },
+  {
+   "id": "expansion",
+   "name": "Existing customer",
+   "owner": "Account manager",
+   "rule": "Already a Fireworks customer (fireworks.ai/customers)",
+   "action": "Signal goes to the AM as an expansion note (new model, new team, competitor code). Never cold outbound.",
+   "crm": "SFDC account activity; HubSpot suppressed from acquisition plays"
+  },
+  {
+   "id": "partner",
+   "name": "Partnership",
+   "owner": "Partnerships",
+   "rule": "BYOK tool or gateway with open-model volume",
+   "action": "Default-provider PR + co-marketing. Their users are the audience, not their bill.",
+   "crm": "HubSpot partner company; not in SFDC"
+  },
+  {
+   "id": "nurture",
+   "name": "Marketing nurture",
+   "owner": "DevRel / PMM (by play)",
+   "rule": "Fit >= 40 or Intent >= 40 (incl. high-fit accounts with no fresh signal: always-on ABM ads)",
+   "action": "Runs the matching play: office hours for serving pain, benchmarks for competitor users, segment pages for regulatory exposure.",
+   "crm": "HubSpot list by play; not in SFDC"
+  },
+  {
+   "id": "self_serve",
+   "name": "Self-serve",
+   "owner": "Product-led",
+   "rule": "Everything else",
+   "action": "Docs, quickstarts, newsletter. Re-scored nightly; moves up the moment a signal fires.",
+   "crm": "HubSpot only"
+  }
+ ],
+ "fit_cut": 80,
+ "nurture_fit": 40,
+ "nurture_intent": 40,
+ "personas": {
+  "_what": "Title buckets, ranked by how often each bucket was the quoted champion in the 84 customer stories. Matched by regex on title/bio.",
+  "founder_cto": {
+   "label": "Founder / CTO",
+   "rx": "\\b(co-?founder|founder|cto|chief technology|ceo|chief executive)\\b",
+   "points": 30
+  },
+  "ai_leader": {
+   "label": "Head / VP / Director of AI, ML or Eng",
+   "rx": "\\b(head of|head,|vp|vice president|director|chief ai|chief scientist|chief data|caio|president|svp|senior manager|sr\\.? manager|team lead|engineering lead|tech lead|technical lead)\\b",
+   "points": 30
+  },
+  "infra_eng": {
+   "label": "ML / infra / founding engineer",
+   "rx": "\\b(ml|machine learning|infra|infrastructure|platform|inference|founding|mts|member of technical staff|ai engineer|llm|research engineer|applied ai|swe|software engineer|engineer|developer)\\b",
+   "points": 20
+  },
+  "product": {
+   "label": "Product",
+   "rx": "\\b(cpo|product manager|head of product|chief product|pm)\\b",
+   "points": 15
+  },
+  "student_academic": {
+   "label": "Student / academic",
+   "rx": "\\b(student|phd|ph\\.d|undergrad|university|professor|postdoc|cs @|ms cs|research assistant)\\b",
+   "points": 0
+  },
+  "vendor": {
+   "label": "Works at a vendor / big tech",
+   "rx": "\\b(fireworks|fireworksai|fw-ai|nvidia|microsoft|azure|google|aws|amazon|meta|openai|anthropic|together|baseten|groq|deepinfra|modal)\\b",
+   "points": 0
+  }
+ },
+ "crm_contract": {
+  "_what": "The score service is the only writer of these fields. Both CRMs read them; neither computes them. Keyed by root domain (accounts) and lowercased email (people), so the two systems can't disagree about who an account is.",
+  "fields": [
+   [
+    "fw_fit",
+    "number",
+    "Fit score 0-100",
+    "Company / Account"
+   ],
+   [
+    "fw_intent",
+    "number",
+    "Intent score 0-100, decayed",
+    "Company / Account"
+   ],
+   [
+    "fw_product",
+    "number",
+    "Product score 0-100",
+    "Company / Account"
+   ],
+   [
+    "fw_route",
+    "enum",
+    "Route id (white_glove_pre, activate, sales_now, ...)",
+    "Company / Account"
+   ],
+   [
+    "fw_route_reason",
+    "text",
+    "One line: which rule fired and on what evidence",
+    "Company / Account"
+   ],
+   [
+    "fw_agent_verdict",
+    "enum",
+    "Agent verdict: pursue | nurture | partner | skip",
+    "Company / Account"
+   ],
+   [
+    "fw_agent_reason",
+    "text",
+    "One line from the brief: the deciding fact",
+    "Company / Account"
+   ],
+   [
+    "fw_play",
+    "enum",
+    "Primary marketing play",
+    "Company / Account"
+   ],
+   [
+    "fw_owner",
+    "enum",
+    "Owning team for this route",
+    "Company / Account"
+   ],
+   [
+    "fw_persona",
+    "enum",
+    "Persona bucket",
+    "Contact / Lead"
+   ],
+   [
+    "fw_contact_role",
+    "enum",
+    "champion | economic | other",
+    "Contact / Lead"
+   ],
+   [
+    "fw_evidence_url",
+    "url",
+    "Link to the strongest signal",
+    "Company / Account"
+   ],
+   [
+    "fw_model_version",
+    "text",
+    "scoring.json version that produced this row",
+    "both"
+   ],
+   [
+    "fw_scored_at",
+    "datetime",
+    "When this row was written",
+    "both"
+   ]
+  ],
+  "rules": [
+   "One writer. The score service pushes fw_* to HubSpot (companies, contacts) and Salesforce (accounts, leads, contacts) on the same run. No HubSpot workflow or SFDC flow edits them.",
+   "No two-way sync of lifecycle stage. The router sets stage from fw_route; sales-owned fields (opportunity stage, closed won/lost) flow back one way into the scoring data to re-weight the model.",
+   "One key. Accounts resolve on root domain, people on lowercased email, before either CRM sees them. That removes the lead-vs-contact-vs-company duplicate problem at the source.",
+   "Every run is a diff. Each change in fw_route is logged with model version and reason, so 'why did this lead go to sales' has an answer, and a bad weight change can be rolled back.",
+   "Nightly reconcile. Read fw_* back from both CRMs; any row that differs from the source is a sync failure and goes to #gtm-alerts with the record link."
+  ]
+ },
+ "white_glove_intent": 40,
+ "capacity": {
+  "_what": "Pilot limits, not a company-wide capacity model: NEW accounts each team takes on per week, held for the week (finishing one doesn't pull in another). Hand-raises are never capped. Team names follow the Fireworks job board; AEs qualify, and bring in a Field Engineer when the workload needs one.",
+  "lanes": [
+   {
+    "id": "white_glove",
+    "label": "AE (Field Engineer on request)",
+    "cap": 10,
+    "owner": "new accounts/week, before signup"
+   },
+   {
+    "id": "sdr_ai_native",
+    "label": "SDR, AI Native",
+    "cap": 15,
+    "owner": "new accounts/rep/week"
+   },
+   {
+    "id": "sdr_enterprise",
+    "label": "SDR, Enterprise",
+    "cap": 10,
+    "owner": "new accounts/rep/week"
+   },
+   {
+    "id": "partnerships",
+    "label": "Partnerships",
+    "cap": 5,
+    "owner": "Gateways and platforms"
+   },
+   {
+    "id": "devrel",
+    "label": "DevRel",
+    "cap": 10,
+    "owner": "Public replies"
+   },
+   {
+    "id": "lifecycle",
+    "label": "Lifecycle",
+    "cap": 10,
+    "owner": "Inbound builders"
+   },
+   {
+    "id": "review",
+    "label": "GTM Eng",
+    "cap": 10,
+    "owner": "Rule review"
+   },
+   {
+    "id": "marketing",
+    "label": "Marketing nurture",
+    "cap": null,
+    "owner": "Fit below the sales cut: ads, content, lifecycle email"
+   },
+   {
+    "id": "identity",
+    "label": "Identity review",
+    "cap": 25,
+    "owner": "RevOps: confirm the domain and CRM record before anyone works it"
+   },
+   {
+    "id": "activation",
+    "label": "AE (Field Engineer on request)",
+    "cap": 10,
+    "owner": "new accounts/week, before signup",
+    "name": "AI Field Engineer, activation"
+   }
+  ]
+ },
+ "launches": [
+  {
+   "date": "2026-11-04",
+   "model_rx": "kimi",
+   "title": "Kimi K3.1 Pro live on Fireworks",
+   "url": "https://fireworks.ai/blog/kimi-k3-1-pro-fireworks"
+  }
+ ],
+ "weights": {
+  "fit": 0.5,
+  "intent": 0.3,
+  "product": 0.2,
+  "product_measured": false,
+  "_what": "Score = 0.5 Fit + 0.3 Intent + 0.2 Product. Until Fireworks' first-party events are wired, Product reads public footprint (code that calls Fireworks, issues and PRs on its repos) and most accounts have none, so the score is divided by 0.8 instead of capping everyone at 80. Set product_measured true when real events land."
+ },
+ "_v13_1": "Audience is context, not volume. Signup and activation are first-party states only: public code, PRs and issues still earn Product points but never mark an account as signed up. Intent has a hard 90-day window."
+}

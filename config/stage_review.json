@@ -1,0 +1,15 @@
+{
+ "reject_orgs": [
+  "hud",
+  "pi-labs"
+ ],
+ "_why": {
+  "pi-labs": "Pi Labs (output-quality evals) is not pi.dev (terminal coding agent): same short name, different company",
+  "hud": "Hud (runtime code sensor, hud.io) is not HUD (RL environments, hud.ai)",
+  "moonshot": "Moonshot AI (Kimi) is not moonshot.computer (agents app)"
+ },
+ "reject_sched_companies": [
+  "hud",
+  "moonshot"
+ ]
+}

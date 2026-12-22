@@ -1,0 +1,68 @@
+{
+  "reviewed_at": "2026-11-08",
+  "review_method": "Primary pages opened and excerpts checked; editorial hypotheses, not buyer intent.",
+  "accounts": [
+    {
+      "domain": "all-hands.dev", "name": "OpenHands", "old_lane": "partnerships",
+      "sources": ["oh_byok", "oh_training", "oh_team", "fw_training"],
+      "person": {"name": "Graham Neubig", "title": "Chief Scientist", "source": "oh_team", "role_excerpt": "Graham Neubig Chief Scientist"},
+      "workload": "agent-post-training", "workload_name": "Post-training the coding agent",
+      "training_evidence": "oh_training", "partner_evidence": "oh_byok",
+      "fact": "OpenHands published a harness-specific post-training workflow with Snowflake on November 3.",
+      "implication": "A separate technical discovery conversation is justified. Partnership status should not suppress it.",
+      "caveat": "Snowflake supplies training infrastructure in the published workflow. That is an incumbent to understand, not evidence of dissatisfaction or intent to switch.",
+      "product": "Training API: agentic RL",
+      "product_source": "fw_training",
+      "product_reason": "Evaluate whether Fireworks can run this harness and its reward function. An SA must confirm model and rollout compatibility before proposing a pilot.",
+      "question": "Which constraint in the current training loop would justify testing another backend?",
+      "draft": "Graham — your OpenHands/Snowflake post-training workflow caught my attention. Is there a constraint in that training loop that would justify evaluating another backend? An SA could first check harness and reward-function compatibility with Fireworks' Training API. If the current setup covers it, I would keep this as a partner conversation.",
+      "draft_sources": ["oh_training", "oh_team", "fw_training"]
+    },
+    {
+      "domain": "zed.dev", "name": "Zed", "old_lane": "partnerships",
+      "sources": ["zed_model", "zed_modes", "zed_team"],
+      "person": {"name": "Nathan Sobo", "title": "CEO & Co-founder", "source": "zed_team", "role_excerpt": "Nathan Sobo CEO & Co-founder"},
+      "workload": "edit-prediction", "workload_name": "Serving its own edit predictor",
+      "training_evidence": "zed_model", "partner_evidence": "zed_modes",
+      "fact": "Zed offers BYOK and hosted models, and publishes its own Zeta2 edit-prediction model.",
+      "implication": "Model-provider distribution and serving Zed's own model are separate workloads with different qualification questions.",
+      "caveat": "No current serving provider, buyer or Fireworks relationship is established by these pages. Model support and latency requirements remain unknown.",
+      "product": "Dedicated inference: compatibility discovery",
+      "product_source": "fw_deploy",
+      "product_reason": "Ask an SA to check whether Zeta2 can be imported and served before discussing capacity. Public model ownership alone does not prove a fit.",
+      "question": "Who owns Zeta2 serving, and what would make a backend evaluation worthwhile?",
+      "draft": "Nathan — Zed's own Zeta2 model creates a different infrastructure question from adding providers to the editor. Who owns its serving path, and is there a constraint worth evaluating? I'd start with an SA compatibility check, then agree on an edit-prediction evaluation before suggesting a deployment.",
+      "draft_sources": ["zed_model", "zed_modes", "zed_team"]
+    },
+    {
+      "domain": "kilocode.ai", "name": "Kilo", "old_lane": "partnerships",
+      "sources": ["kilo_byok", "kilo_provider", "kilo_team"],
+      "person": {"name": "Scott Breitenother", "title": "Co-founder & CEO", "source": "kilo_team", "role_excerpt": "Scott Breitenother , Co-founder & CEO"},
+      "workload": "provider-distribution", "workload_name": "Existing provider distribution",
+      "training_evidence": null, "partner_evidence": "kilo_byok",
+      "fact": "Kilo supports Fireworks through BYOK and already documents the provider setup.",
+      "implication": "Review adoption with Partnerships. A request to add the existing integration would waste the conversation.",
+      "caveat": "These sources do not establish a company-owned training workload or attribute token volume to a payer. Neither is scored as absent.",
+      "product": "Serverless: provider adoption",
+      "product_source": "kilo_provider",
+      "product_reason": "Check the existing Fireworks setup path with the partner owner. Referral attribution needs first-party signup and usage data.",
+      "question": "Can the partner team measure completion of the existing Fireworks setup path?",
+      "draft": "Scott — Kilo already documents Fireworks and supports it through BYOK. Could we compare notes on where users stall in that setup path? I'd like to agree on a referral tag and an activation definition with your partner owner before proposing a co-marketing test.",
+      "draft_sources": ["kilo_byok", "kilo_provider", "kilo_team"]
+    },
+    {
+      "domain": "cline.bot", "name": "Cline", "old_lane": "partnerships",
+      "sources": ["cline_provider"], "person": null,
+      "workload": "provider-distribution", "workload_name": "Existing provider distribution",
+      "training_evidence": null, "partner_evidence": "cline_provider",
+      "fact": "Cline's provider guide already lists Fireworks.",
+      "implication": "Research the current partner owner before preparing outreach.",
+      "caveat": "No current named contact was verified for this packet. A provider listing is not proof that Cline buys inference for this workload.",
+      "product": "Serverless: provider adoption",
+      "product_source": "cline_provider",
+      "product_reason": "The integration exists. A partner conversation needs a current owner and an agreed activation event.",
+      "question": "Who currently owns provider partnerships?",
+      "draft": null, "draft_sources": []
+    }
+  ]
+}

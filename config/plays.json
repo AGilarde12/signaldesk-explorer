@@ -1,0 +1,447 @@
+{
+  "_owner": "Marketing GTM Eng. Each play is a marketing campaign: audience, channel, message, asset, KPI, and the exact point where sales takes over. Edit weights, then run `python3 pipeline/plays.py`.",
+  "_version": "2026-11-07.v3",
+  "_thesis": "Marketing should own signal → campaign, not a points total. A lead's value is which play it belongs to and how many independent sources agree.",
+  "plays": {
+    "go_direct": {
+      "name": "Go direct",
+      "owner": "ABM",
+      "trigger": "App pays its own bill and runs most of its OpenRouter traffic on open-weight models",
+      "action": "Account-targeted ads plus a 1:1 email to the engineer or founder, built on their own model mix. Offer a free dedicated-deployment trial on that exact model.",
+      "channel": "LinkedIn company-list ads · 1:1 email · X",
+      "message": "{open_share} of your OpenRouter tokens this month were open-weight models, led by {top_model}. Same weights on a dedicated Fireworks deployment, plus fine-tuning on your own traffic.",
+      "asset": "Dedicated-deployment trial on their top model",
+      "kpi": "Trial deployments started",
+      "handoff": "AE takes over once a dedicated trial is running",
+      "weight_bands": [
+        [
+          10000000000,
+          8
+        ],
+        [
+          100000000000,
+          16
+        ],
+        [
+          500000000000,
+          24
+        ],
+        [
+          2000000000000,
+          32
+        ]
+      ],
+      "sequence": "Dedicated trial offer · 3 steps",
+      "goal": "New logos",
+      "criteria": [
+        [
+          "or_open_heavy"
+        ],
+        [
+          "app_pays_bill"
+        ]
+      ]
+    },
+    "byok_partner": {
+      "name": "Default provider in OSS tools",
+      "owner": "Developer marketing",
+      "trigger": "Open-source agent/IDE/chat tool where users bring their own key and push big open-model volume",
+      "action": "Open the PR that adds Fireworks as a first-class provider, co-announce it, and give the tool's users launch credits.",
+      "channel": "GitHub PR · co-marketing post · tool's Discord",
+      "message": "{name} users pushed {tokens} tokens of open models this month. One-click Fireworks in the provider list, with launch credits for your users.",
+      "asset": "Provider PR + co-branded launch post",
+      "kpi": "Signups with that tool as referrer",
+      "handoff": "None. Self-serve, then lifecycle",
+      "weight": 22,
+      "sequence": "OSS default-provider partnership · 2 steps",
+      "goal": "Developer adoption",
+      "criteria": [
+        [
+          "or_byok_volume"
+        ]
+      ]
+    },
+    "displace": {
+      "name": "Competitor displacement",
+      "owner": "Product marketing",
+      "trigger": "Named customer of Together / Baseten / Groq / DeepInfra / Modal, or their code calls one",
+      "action": "Publish a benchmark of the exact workload the competitor bragged about, then target those accounts with it.",
+      "channel": "Comparison page · targeted ads · email to the integration author",
+      "message": "{competitor} published your {workload} numbers. Here is the same workload on Fireworks.",
+      "asset": "Workload-specific benchmark + migration guide",
+      "kpi": "Benchmark page visits from target accounts → POC requests",
+      "handoff": "AE takes over on a POC request",
+      "weight_customer": 18,
+      "weight_code": 10,
+      "sequence": "Workload benchmark vs competitor · 3 steps",
+      "goal": "New logos",
+      "criteria": [
+        [
+          "comp_customer",
+          "comp_code"
+        ]
+      ]
+    },
+    "upsell": {
+      "name": "Already on Fireworks",
+      "owner": "Lifecycle marketing",
+      "trigger": "Org's production code already calls api.fireworks.ai",
+      "action": "Activation nurture toward the AQL events (first fine-tune job, first dedicated deployment), with credits.",
+      "channel": "In-product + email nurture",
+      "message": "You're already serving on Fireworks. Here's how {name} would fine-tune on its own traffic.",
+      "asset": "Fine-tuning quickstart on their model",
+      "kpi": "AQL: fine-tune job or dedicated deployment created",
+      "handoff": "AE takes over at the AQL",
+      "weight": 14,
+      "sequence": "Fine-tune activation · 4 steps",
+      "goal": "Expansion",
+      "criteria": [
+        [
+          "fw_code"
+        ]
+      ]
+    },
+    "serving_pain": {
+      "name": "Self-hosting pain",
+      "owner": "DevRel + content",
+      "trigger": "Engineer at a non-vendor company filed a production issue on vLLM / SGLang / TensorRT-LLM, or their org self-hosts vLLM",
+      "action": "Answer the exact issue in public first. Then invite them to serving office hours. Their company goes on the ABM list.",
+      "channel": "GitHub reply · office-hours invite · content engine",
+      "message": "Saw your {repo} issue ({pain}). We're running serving office hours on exactly that this month. Bring the repro. If you'd rather stop running it yourself, the same model is one API call on Fireworks.",
+      "asset": "Fix-it post for the top pain cluster (see Content engine)",
+      "kpi": "Office-hours attendees from target companies",
+      "handoff": "AE takes over if they ask about dedicated capacity",
+      "weight_per_person": 10,
+      "cap": 25,
+      "sequence": "Serving office hours invite · 2 steps",
+      "goal": "Developer adoption",
+      "criteria": [
+        [
+          "serving_issue",
+          "vllm_selfhost"
+        ]
+      ]
+    },
+    "warm": {
+      "name": "Warm: engaged with Fireworks",
+      "owner": "Lifecycle marketing",
+      "trigger": "Starred or forked a Fireworks repo, or says 'we use Fireworks' publicly",
+      "action": "Credits + an advocacy or case-study ask. Escalate if the company shows up in another play.",
+      "channel": "Email · community",
+      "message": "Saw you forked {repo}. Credits on us. What are you building?",
+      "asset": "Credits + case-study template",
+      "kpi": "Case studies / quotes sourced",
+      "handoff": "Escalate to ABM if the account is in another play",
+      "weight_per_person": 6,
+      "cap": 18,
+      "sequence": "Credits + case study · 2 steps",
+      "goal": "Expansion",
+      "criteria": [
+        [
+          "fw_repo_engaged",
+          "hn_fireworks_user"
+        ]
+      ]
+    },
+    "voices": {
+      "name": "Voices",
+      "owner": "Community / events",
+      "trigger": "Operator on HN describing their own inference stack (provider, self-hosting, costs)",
+      "action": "Invite to a practitioner roundtable or podcast. Opinionated operators become speakers and advocates.",
+      "channel": "Direct invite",
+      "message": "Your HN take on {topic} was the sharpest in the thread. Want to argue it on a panel?",
+      "asset": "Monthly inference-ops roundtable",
+      "kpi": "Speakers / attendees booked",
+      "handoff": "None",
+      "weight": 8,
+      "sequence": "Practitioner roundtable invite · 1 step",
+      "goal": "Developer adoption",
+      "criteria": [
+        [
+          "hn_operator"
+        ]
+      ]
+    },
+    "regulatory": {
+      "name": "Regulatory trigger",
+      "owner": "Product marketing",
+      "trigger": "Account is exposed to a live rule (Chinese-lab model restrictions, companion-chatbot laws)",
+      "action": "Run a compliance-angle campaign to the exposed segment, timed to the rule's dates.",
+      "channel": "Segment landing page · ads · email",
+      "message": "{cn_share} of your OpenRouter tokens run on Chinese-lab models ({top_model}). Same weights, US-hosted, zero data retention. Keep the model and lose the exposure.",
+      "asset": "\"US-hosted DeepSeek / Kimi / Qwen\" landing page; companion-safety classifier guide",
+      "kpi": "Segment conversion to trial",
+      "handoff": "AE takes over for regulated or enterprise accounts",
+      "weight": 10,
+      "cn_share_threshold": 0.5,
+      "companion_categories": [
+        "roleplay"
+      ],
+      "sequence": "US-hosted open models · 3 steps",
+      "goal": "New logos",
+      "criteria": [
+        [
+          "rule_cn_exposed",
+          "rule_companion_exposed"
+        ],
+        [
+          "or_open_heavy"
+        ]
+      ]
+    },
+    "closed_to_open": {
+      "name": "Closed to open",
+      "owner": "ABM",
+      "trigger": "App pays its own OpenRouter bill and runs most of its traffic on closed frontier models",
+      "action": "Lead with Fireworks' post-training stories: a team that owns an open model tuned on its own traffic matches or beats the closed model on its task. Offer an eval on their workload.",
+      "channel": "1:1 email · LinkedIn company-list ads",
+      "message": "Most of {name}'s OpenRouter traffic runs on closed models, led by {top_model}. Teams like Gumloop and Harvey moved that workload to open models they tuned on Fireworks.",
+      "asset": "Eval of an open model fine-tuned on their task vs their current closed model",
+      "kpi": "Evals started",
+      "handoff": "AE takes over once an eval is running",
+      "weight_bands": [
+        [
+          10000000000,
+          6
+        ],
+        [
+          100000000000,
+          12
+        ],
+        [
+          500000000000,
+          18
+        ],
+        [
+          2000000000000,
+          24
+        ]
+      ],
+      "sequence": "Eval offer · 3 steps",
+      "goal": "New logos",
+      "criteria": [
+        [
+          "app_pays_bill"
+        ]
+      ]
+    },
+    "workload_match": {
+      "name": "Workload match (net-new)",
+      "owner": "Marketing",
+      "trigger": "A 2024-2026 YC company whose own description says it runs a workload where Fireworks has named customer wins, or a production case study / its own engineering blog quotes it running open models",
+      "action": "Add to the ABM list for that workload's campaign (e.g. coding agents: the Cursor fast-apply story). Enrich payer and model evidence before any rep touch.",
+      "channel": "LinkedIn company-list ads · workload newsletter · founder email once Fit clears the cut",
+      "message": "{name} is building in a workload where Fireworks already powers named customers.",
+      "asset": "Workload case study + eval offer",
+      "kpi": "Accounts enriched to Fit 80",
+      "handoff": "SDR once Fit clears the cut",
+      "weight": 6,
+      "sequence": "Workload nurture · 4 steps",
+      "goal": "Pipeline coverage",
+      "criteria": []
+    }
+  },
+  "convergence_bonus_per_extra_play": 12,
+  "tiers": [
+    {
+      "tier": "A",
+      "min": 36,
+      "label": "Run now"
+    },
+    {
+      "tier": "B",
+      "min": 22,
+      "label": "In campaign"
+    },
+    {
+      "tier": "C",
+      "min": 0,
+      "label": "Monitor"
+    }
+  ],
+  "goals": {
+    "New logos": "Net-new accounts already buying inference elsewhere",
+    "Developer adoption": "Engineers and tools that drive self-serve usage",
+    "Expansion": "Accounts already touching Fireworks"
+  },
+  "signals": {
+    "or_open_heavy": {
+      "name": "Open-model heavy on OpenRouter",
+      "type": "Intent",
+      "source": "openrouter",
+      "desc": "≥50% of an app's OpenRouter tokens this month on open-weight models",
+      "weight": 30
+    },
+    "app_pays_bill": {
+      "name": "Pays its own inference bill",
+      "type": "Fit",
+      "source": "openrouter",
+      "desc": "Product calls models on its own account (not a BYOK tool or gateway)",
+      "weight": 0
+    },
+    "or_byok_volume": {
+      "name": "BYOK tool with open-model volume",
+      "type": "Fit",
+      "source": "openrouter",
+      "desc": "Open-source tool whose users push open-model traffic",
+      "weight": 20
+    },
+    "comp_customer": {
+      "name": "Named competitor customer",
+      "type": "Fit",
+      "source": "competitor_site",
+      "desc": "Listed in a Together / Baseten / Groq / DeepInfra / Modal / Cerebras / FriendliAI / CoreWeave / SambaNova customer story",
+      "weight": 25
+    },
+    "comp_code": {
+      "name": "Code calls a competitor API",
+      "type": "Intent",
+      "source": "github_code",
+      "desc": "Production code calls Together, Groq, DeepInfra or Baseten",
+      "weight": 20
+    },
+    "fw_code": {
+      "name": "Code calls Fireworks API",
+      "type": "Engagement",
+      "source": "github_code",
+      "desc": "Production code already calls api.fireworks.ai",
+      "weight": 20
+    },
+    "vllm_selfhost": {
+      "name": "Self-hosts vLLM",
+      "type": "Intent",
+      "source": "github_code",
+      "desc": "Deploys the vllm/vllm-openai image",
+      "weight": 15
+    },
+    "serving_issue": {
+      "name": "Filed a serving issue",
+      "type": "Intent",
+      "source": "github_issues",
+      "desc": "Engineer filed a production issue on vLLM, SGLang or TensorRT-LLM",
+      "weight": 25
+    },
+    "fw_repo_engaged": {
+      "name": "Engaged with a Fireworks repo",
+      "type": "Engagement",
+      "source": "github_stars",
+      "desc": "Starred or forked a fw-ai-external repo",
+      "weight": 10
+    },
+    "hn_fireworks_user": {
+      "name": "Says they use Fireworks",
+      "type": "Engagement",
+      "source": "hn",
+      "desc": "Public HN comment about using Fireworks",
+      "weight": 15
+    },
+    "hn_operator": {
+      "name": "Operator discussing their stack",
+      "type": "Intent",
+      "source": "hn",
+      "desc": "HN comment describing their own inference provider, costs or self-hosting",
+      "weight": 10
+    },
+    "rule_cn_exposed": {
+      "name": "Exposed to DeepSeek / Chinese-lab rules",
+      "type": "Intent",
+      "source": "regulation",
+      "desc": "≥50% of tokens on Chinese-lab models while removal orders and state bans are live",
+      "weight": 15
+    },
+    "rule_companion_exposed": {
+      "name": "Exposed to companion-chatbot laws",
+      "type": "Intent",
+      "source": "regulation",
+      "desc": "Roleplay / companion app under 2026 WA, OR, TN, RI laws",
+      "weight": 15
+    },
+    "or_surge": {
+      "name": "Usage surging on OpenRouter",
+      "type": "Intent",
+      "source": "openrouter",
+      "desc": "Tokens up 50%+ in the last 7 days vs the 7 before (OpenRouter daily series)",
+      "weight": 20
+    },
+    "or_model_switch": {
+      "name": "Just moved to a new model",
+      "type": "Intent",
+      "source": "openrouter",
+      "desc": "A model went from under 5% to 15%+ of its tokens in the last 7 days",
+      "weight": 25
+    },
+    "or_model_drop": {
+      "name": "Just left a model",
+      "type": "Intent",
+      "source": "openrouter",
+      "desc": "A model that was 15%+ of its tokens fell under 5% in the last 7 days",
+      "weight": 15
+    },
+    "incumbent_incident": {
+      "name": "Incumbent had a major incident",
+      "type": "Intent",
+      "source": "status",
+      "desc": "A provider it's known to use had a major incident on its own status page in the last 30 days. Fireworks has incidents too: context for the rep, never a pitch",
+      "weight": 10
+    },
+    "jobs_name_stack": {
+      "name": "Job posts name its inference stack",
+      "type": "Fit",
+      "source": "jobs",
+      "desc": "Open roles ask for vLLM/SGLang/TensorRT-LLM, an inference provider, open models or fine-tuning",
+      "weight": 0
+    },
+    "hf_upload": {
+      "name": "Published an open-model fine-tune",
+      "type": "Intent",
+      "source": "huggingface",
+      "desc": "Its Hugging Face org published a model built on an open base model in the last 90 days",
+      "weight": 20
+    },
+    "gh_repo_activity": {
+      "name": "Building on open models in public",
+      "type": "Intent",
+      "source": "github",
+      "desc": "Its own GitHub org created or pushed a repo about open models or inference in the last 90 days",
+      "weight": 15
+    },
+    "blog_ai_post": {
+      "name": "Wrote about inference or open models",
+      "type": "Intent",
+      "source": "company blog",
+      "desc": "Its own blog or changelog feed posted about inference, fine-tuning or open models in the last 90 days",
+      "weight": 15
+    },
+    "new_ai_role": {
+      "name": "Opened an AI-infra role",
+      "type": "Intent",
+      "source": "ATS",
+      "desc": "First posted an inference, ML-platform or applied-AI role in the last 90 days (posting date from the ATS)",
+      "weight": 10
+    },
+    "hn_launch": {
+      "name": "Launched on Hacker News",
+      "type": "Intent",
+      "source": "hacker news",
+      "desc": "A Show HN / Launch HN linking its own domain in the last 90 days",
+      "weight": 10
+    },
+    "open_writeup": {
+      "name": "Production write-up names an open model",
+      "type": "Fit",
+      "source": "writeups",
+      "desc": "A production case study (ZenML LLMOps Database) or its own engineering blog quotes it running, fine-tuning or self-hosting an open model",
+      "weight": 15
+    }
+  },
+  "workload_policy": {
+    "version": "workloads-v1",
+    "owner": "Marketing GTM engineering",
+    "max_event_age_hours": 168,
+    "sa_review_cap": 2,
+    "target_speed_minutes": 15,
+    "activation": "training.completed + inference.succeeded for the same org, workload and model",
+    "qualification": "Public evidence earns discovery, not a qualified opportunity",
+    "account_owner": "Salesforce"
+  }
+}

@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.DS_Store
+data/
+deploy/.credentials
+deploy/htpasswd
+site/app.json
+site/data.json
+site/desk.json
+site/scores.json
+site/launch.json
+site/workloads.json
+site/evidence.json
+site/exports/
+site/d/

@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<title>SignalDesk: which companies run open models, and how to reach them</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23280016'/%3E%3Crect x='4' y='9' width='2' height='4' fill='%23FFC0E7'/%3E%3Crect x='7' y='6' width='2' height='7' fill='%23E94BB4'/%3E%3Crect x='10' y='3' width='2' height='10' fill='%23FFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F8F6F4;--panel:#fff;--ink:#280016;--ink2:#574950;--mute:#706666;--rule:#E2DDD8;--soft:#F4F0EC;--v:#A71E7E;--v2:#E94BB4;--v3:#FFC0E7;--vs:#FFF1F8;--warn:#9A3412;--f:Inter,system-ui,-apple-system,sans-serif;--serif:Newsreader,Georgia,serif}
+*{box-sizing:border-box}
+html{color-scheme:light}
+[hidden]{display:none!important}
+button,select,label,.r{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+h2{scroll-margin-top:16px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:10px;z-index:9;background:var(--panel);padding:6px 10px;border-radius:6px}
+html,body{overflow-x:hidden}
+body{margin:0;font:14px/1.5 var(--f);font-feature-settings:"cv11","ss01";color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:var(--v);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--v);outline-offset:2px}
+button,select{font:inherit}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:32px 32px 96px}
+.top{background:var(--panel);border-bottom:1px solid var(--rule)}
+.top>div{max-width:1240px;margin:0 auto;padding:0 32px;height:52px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink2)}
+.top b{color:var(--ink);font-weight:600;font-size:14px}
+.top .sep{width:1px;height:16px;background:var(--rule)}
+.top .r8{margin-left:auto;color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.live{display:flex;height:32px;border:1px solid var(--rule);border-radius:999px;overflow:hidden;background:var(--panel)}
+.live:focus-within{border-color:var(--v)}
+.live input{border:0;outline:0;padding:0 14px;width:240px;font:inherit;font-size:13px;color:var(--ink);background:none}
+.live button{border:0;border-left:1px solid var(--rule);background:var(--soft);padding:0 14px;font:inherit;font-size:13px;font-weight:500;color:var(--ink);cursor:pointer}
+.live button:hover{background:var(--rule)}
+.ask{height:32px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:0 16px;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.ask:hover{background:#451234}
+.chat{display:flex;flex-direction:column;min-height:calc(100vh - 86px)}
+.msgs{flex:1;padding:8px 0 16px}
+.msg{padding:12px 0;border-top:1px solid var(--soft);font-size:14px;line-height:1.55}
+.msg:first-child{border-top:0}
+.msg .who{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:3px;padding:0;border:0}
+.msg.user .who{color:var(--ink2)}
+.msg ul{margin:6px 0 0;padding-left:18px}.msg li{margin:3px 0}
+.msg .trace{margin-top:8px;font-size:12px;color:var(--mute)}
+.msg .trace summary{cursor:pointer;list-style:none}.msg .trace summary::-webkit-details-marker{display:none}
+.msg .trace div{padding:2px 0 0 10px;border-left:2px solid var(--soft);margin-top:4px}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 12px}
+.sugg button{border:1px solid var(--rule);background:var(--panel);border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;color:var(--ink);cursor:pointer}
+.sugg button:hover{border-color:#C9C2C2}
+.cin{position:sticky;bottom:0;background:var(--panel);padding:10px 0 16px;border-top:1px solid var(--rule);display:flex;gap:8px}
+.cin input{flex:1;height:38px;border:1px solid var(--rule);border-radius:999px;padding:0 16px;font:inherit;font-size:14px;outline:0}
+.cin input:focus{border-color:var(--v)}
+.cin button{height:38px;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:0 18px;font:inherit;font-size:13px;font-weight:500;cursor:pointer}
+.cin button:disabled{opacity:.5;cursor:default}
+.cc{margin:10px 0 0;padding:10px 12px;border:1px solid var(--rule);border-radius:8px}
+.cc h5{margin:0 0 8px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.cb{display:grid;grid-template-columns:minmax(90px,38%) 1fr 44px;gap:4px 8px;align-items:center;font-size:12.5px;margin:3px 0}
+.cb .lb{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink2)}.cb.hl .lb{color:var(--ink);font-weight:600}
+.cb .tr{height:8px;background:var(--soft);border-radius:2px;overflow:hidden}.cb .tr i{display:block;height:100%;border-radius:2px;background:#C9C2C2}
+.cb.hl .tr i,.cb .tr i.yes{background:var(--v)}.cb .tr i.pending{background:#e0b84a}
+.cb .tr.unknown{background:repeating-linear-gradient(135deg,var(--soft) 0 4px,#fff 4px 8px);outline:1px dashed #C9C2C2}
+.cb .vl{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stk2{display:flex;height:12px;border-radius:3px;overflow:hidden;gap:2px}.stk2 i{display:block;height:100%}
+.lg2{display:flex;gap:12px;font-size:12px;color:var(--ink2);margin-top:6px}.lg2 b{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.cutb{position:relative;height:14px;background:var(--soft);border-radius:3px;margin:16px 0 6px}
+.cutb i{position:absolute;top:0;bottom:0;border-radius:3px}
+.cutb .ln{position:absolute;top:-14px;bottom:-4px;width:0;border-left:2px dashed var(--ink)}
+.cutb .ln span{position:absolute;top:-2px;left:4px;font-size:11px;color:var(--ink);white-space:nowrap}
+.ev{display:grid;grid-template-columns:62px 1fr 40px;gap:6px;font-size:12.5px;padding:4px 0;border-top:1px solid var(--soft)}.ev:first-of-type{border-top:0}
+.ev .d{color:var(--v);font-weight:600}.ev .p{text-align:right;font-variant-numeric:tabular-nums}
+.lcard{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center}
+.lcard .nm{font-weight:600;font-size:14px}.lcard .sc{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;grid-row:span 2}
+.lcard .mt{font-size:12.5px;color:var(--ink2)}
+.ctab{width:100%;border-collapse:collapse;font-size:12.5px}.ctab th{text-align:left;font-weight:500;color:var(--mute);padding:3px 6px 3px 0;border-bottom:1px solid var(--rule)}
+.ctab td{padding:4px 6px 4px 0;border-bottom:1px solid var(--soft)}.ctab td.n{text-align:right;font-variant-numeric:tabular-nums}
+.cmp{display:grid;gap:4px 8px;font-size:12.5px;align-items:center}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.acts button{border:1px solid var(--ink);background:var(--panel);border-radius:999px;padding:4px 12px;font:inherit;font-size:12.5px;color:var(--ink);cursor:pointer}
+.acts button:hover{background:var(--soft)}
+.fu{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fu button{border:1px solid var(--v3);background:var(--vs);border-radius:999px;padding:4px 11px;font:inherit;font-size:12.5px;color:var(--v);cursor:pointer}
+.backchat{border:0;background:none;color:var(--v);font:inherit;font-size:13px;cursor:pointer;padding:0 0 4px}
+.k.run{background:var(--vs);color:var(--v);border:1px solid var(--v3)}
+.k.run::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--v);margin-left:5px;vertical-align:1px;animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.k.run::after{animation:none}}
+.lg .e.rej{color:var(--warn)}
+.lrun{display:flex;gap:10px;align-items:baseline;padding:8px 0;border-top:1px solid var(--soft);font-size:13.5px}
+.lrun:first-of-type{border-top:0}
+.lrun button{margin-left:auto;border:1px solid var(--rule);background:var(--panel);border-radius:999px;height:26px;padding:0 12px;font:inherit;font-size:12.5px;cursor:pointer}
+.lrun .m{color:var(--mute);font-size:12.5px}
+h1{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.1;letter-spacing:-.015em;margin:0}
+.lede2{margin:8px 0 0;color:var(--ink2);font-size:14px;max-width:80ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:0;background:var(--panel);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.stats div{display:flex;flex-direction:column;gap:2px;padding:14px 18px;border-left:1px solid var(--rule)}
+.stats div:first-child{border-left:0}
+.stats b{font-size:24px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.15;letter-spacing:-.01em}
+.stats span{font-size:12.5px;color:var(--mute);line-height:1.35}
+.formula{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:13px;color:var(--ink2)}
+.formula>span:first-child{color:var(--mute)}
+.formula .t{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.formula i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.formula .t.off{opacity:.45;text-decoration:line-through}
+.formula #scale{font-weight:400;color:var(--mute);font-size:13px;margin-left:6px}
+.bar-f{background:var(--v)}.bar-i{background:var(--v2)}.bar-p{background:var(--v3)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:28px 0 12px;font-size:13px}
+.seg{display:inline-flex;background:var(--soft);border:1px solid var(--rule);border-radius:7px;padding:2px;height:32px}
+.seg button{border:0;background:none;padding:0 11px;border-radius:5px;color:var(--ink2);cursor:pointer;font-size:13px;font-weight:500}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 0 0 1px var(--rule),0 1px 2px rgba(40,0,22,.06)}
+.ctl select{appearance:none;-webkit-appearance:none;height:32px;border:1px solid var(--rule);background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23706666' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 10px center;border-radius:7px;padding:0 28px 0 10px;font-size:13px;color:var(--ink);cursor:pointer}
+.ctl select:hover,.seg:hover{border-color:#C9C2C2}
+.ctl label{color:var(--ink2);font-size:13px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.ctl input[type=checkbox]{accent-color:var(--v);width:14px;height:14px;margin:0}
+.ctl .btn{margin-left:auto;height:32px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:0 16px;font-size:13px;font-weight:500;cursor:pointer}
+.ctl .btn:hover{background:#451234}
+.ctl .brk{flex-basis:100%;height:0}
+.ctl label{margin-left:6px}
+.tbl{background:var(--panel);border:1px solid var(--rule);border-radius:8px;overflow:clip}
+.r{display:grid;grid-template-columns:28px minmax(170px,1.2fr) 140px 40px 46px 52px minmax(220px,2fr) minmax(140px,1fr) 96px;gap:14px;align-items:start;padding:12px 18px;border-top:1px solid var(--rule);cursor:pointer;transition:background .1s}
+.r:hover{background:#FCFAF9}
+.r.h{cursor:default;font-size:12px;font-weight:500;color:var(--mute);background:var(--soft);border-top:0;padding-top:8px;padding-bottom:8px;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--rule)}
+.r.h+.r{border-top:0}
+.r.h:hover{background:var(--soft)}
+.r[aria-expanded=true]{background:var(--vs)}
+.rk{color:var(--mute);font-variant-numeric:tabular-nums;font-size:13px;padding-top:1px}
+.ld b{font-weight:600;font-size:14.5px}
+.ld .s{font-size:12px;color:var(--mute)}
+.sc{display:flex;align-items:center;gap:8px}
+.sc b{font-size:16px;font-weight:600;width:26px;font-variant-numeric:tabular-nums}
+.stk{flex:1;height:6px;background:var(--soft);border-radius:3px;display:flex;gap:1px;overflow:hidden}
+.stk i{display:block;height:100%}
+.n3{text-align:right;color:var(--ink2);font-variant-numeric:tabular-nums}
+.why{font-size:13px;color:var(--ink2);line-height:1.45}
+.why .wl{font-size:13px;font-weight:600;color:var(--ink)}
+.why .wl span{font-weight:400;color:var(--mute)}
+.why .wt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mnote{font-size:14px;color:var(--ink2);margin:0 0 10px}
+.r:focus-visible{outline:none;box-shadow:inset 3px 0 0 var(--v)}
+.ct{font-size:14px}.ct .t{font-size:12px;color:var(--mute)}
+.ct .none{color:var(--warn);font-size:13px}
+.ln{font-size:13px;color:var(--ink2)}
+.more{display:block;margin:14px auto 0;border:1px solid var(--rule);background:var(--panel);border-radius:999px;height:32px;padding:0 18px;font-size:13px;color:var(--ink);cursor:pointer}
+.more:hover{border-color:#C9C2C2}
+.bd{padding:6px 16px 20px 62px;background:var(--vs);display:grid;grid-template-columns:1.1fr 1.2fr .9fr;gap:22px;cursor:default}
+.bd h4{margin:6px 0 8px;font-size:14px}
+.bd h4 span{font-weight:400;color:var(--ink2)}
+.bd table{width:100%;border-collapse:collapse;font-size:13px}
+.bd td{padding:5px 8px 5px 0;border-top:1px solid var(--v3);vertical-align:top}
+.bd td.p{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.st{font-size:11px;font-weight:600;border-radius:4px;padding:0 5px;margin-right:4px}
+.st.yes{background:var(--ink);color:#fff}.st.no{background:var(--rule);color:var(--ink2)}.st.unknown{border:1px dashed var(--warn);color:var(--warn)}
+.bd .note{font-size:13px;color:var(--ink2);margin-top:8px}
+.bd .math{font-size:12px;color:var(--mute)}
+h2{font-family:var(--serif);font-weight:400;font-size:26px;letter-spacing:-.01em;margin:64px 0 6px}
+.sub{color:var(--ink2);max-width:76ch;margin:0 0 16px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px 18px}
+.card h3{margin:0 0 4px;font-size:16px}
+.card p{margin:0 0 10px;color:var(--ink2);font-size:14px}
+.card table{width:100%;border-collapse:collapse;font-size:13px}
+.card th{text-align:left;font-weight:500;color:var(--mute);padding:5px 8px 5px 0;border-bottom:1px solid var(--rule)}
+.card td{padding:6px 8px 6px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.card td.p{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.steps{margin:0;padding-left:20px}
+.steps li{margin:6px 0;font-size:14px;color:var(--ink2)}
+.steps b{color:var(--ink);font-weight:600}
+.prop{border-top:1px solid var(--rule);padding:10px 0}
+.prop:first-of-type{border-top:0}
+.prop b{font-weight:600}
+.tag{font-size:11px;font-weight:600;background:var(--vs);color:var(--v);padding:1px 6px;border-radius:4px;margin-right:6px}
+
+/* side panel */
+.scrim{position:fixed;inset:0;background:rgba(40,0,22,.22);opacity:0;pointer-events:none;transition:opacity .15s}
+.scrim.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(600px,100vw);background:var(--panel);box-shadow:-12px 0 40px rgba(40,0,22,.12);border-left:1px solid var(--rule);transform:translateX(100%);transition:transform .2s ease;overflow-y:auto;z-index:5}
+.dr:not(.on){box-shadow:none;visibility:hidden;transition:transform .2s ease,visibility 0s .2s}
+.dr{overscroll-behavior:contain}
+.dr.on{transform:none}
+.dr:focus,.dr:focus-visible{outline:none}
+@media (prefers-reduced-motion:reduce){.dr,.scrim{transition:none}}
+.dr .x{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--panel);padding:16px 24px 12px;border-bottom:1px solid var(--rule);z-index:1}
+.dr .x b{font-family:var(--serif);font-weight:500;font-size:24px;letter-spacing:-.01em}
+.dr .x .s{font-size:13px;color:var(--mute)}
+.dr .x button{border:1px solid var(--rule);background:var(--panel);border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:18px;line-height:1;color:var(--ink2);flex:none}
+.dr .x .big{font-size:30px;font-weight:700;margin-left:auto}
+.dr .body{padding:6px 24px 40px}
+.sec{padding:18px 0 4px;border-bottom:1px solid var(--rule)}
+.sec:last-child{border-bottom:0}
+.sh{display:flex;align-items:baseline;gap:10px}
+.sh h3{margin:0;font-size:15px}
+.sh .q{color:var(--mute);font-size:13px}
+.sh .v{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.sh .v span{color:var(--mute);font-weight:400}
+.meter{height:6px;background:var(--rule);border-radius:3px;margin:8px 0 6px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:3px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-top:4px}
+.facts>div{background:var(--panel);padding:8px 10px;font-size:13.5px;min-width:0;overflow-wrap:anywhere}
+.facts>div.w{grid-column:1/-1}
+.facts{grid-auto-flow:row dense}
+.facts .m{color:var(--mute);font-size:12.5px}
+.facts .l{display:block;font-size:11.5px;color:var(--mute);margin-bottom:1px}
+.stkm{display:grid;grid-template-columns:104px 1fr;gap:4px 10px;align-items:baseline;font-size:13px;margin-top:4px}
+.stkm>.l{color:var(--mute);font-size:12px;padding-top:3px}
+.chip{display:inline-block;padding:1px 8px;border-radius:999px;background:var(--soft);border:1px solid var(--rule);margin:0 4px 4px 0;color:var(--ink);text-decoration:none;font-size:12.5px}
+a.chip:hover{border-color:var(--ink2)}
+.chip.comp{border:1px dashed #C2410C;color:var(--warn);background:var(--panel)}
+.chip.fw{background:var(--v);border-color:var(--v);color:#fff}
+.chip.open{border-color:#1baf7a;background:#E8F7F0}
+blockquote.said{margin:6px 0 8px;padding:8px 12px;border-left:3px solid var(--v);background:var(--soft);font-size:13.5px;line-height:1.45;color:var(--ink)}
+blockquote.said span{display:block;margin-top:4px;font-size:12px;color:var(--mute)}
+.mix{display:flex;height:10px;gap:2px;margin:4px 0 6px}.mix i{display:block;height:100%;border-radius:2px}
+.mixk{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:var(--ink2)}.mixk b{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.tl .band{position:absolute;top:0;bottom:16px;background:var(--vs);border-radius:3px}
+.lg{display:grid;grid-template-columns:76px 1fr 54px;gap:10px;padding:9px 0;border-top:1px solid var(--soft);font-size:14px;align-items:start}
+.lg:first-of-type{border-top:0}
+.lg .k{font-size:12px;font-weight:600;border-radius:4px;padding:1px 0;text-align:center}
+.k.pending{background:#fff3cd;color:#6b4e00;border:1px solid #e0b84a}.k.yes{background:var(--ink);color:#fff}.k.no{background:var(--rule);color:var(--ink2)}.k.unknown{border:1px dashed var(--warn);color:var(--warn)}
+.k.date{background:var(--vs);color:var(--v)}.k.ctx{background:var(--soft);color:var(--mute)}
+.lg .e{font-size:12.5px;color:var(--mute);margin-top:2px}
+.lg .p{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.lg .p span{color:var(--mute);font-weight:400}
+.foot{font-size:13px;color:var(--ink2);padding:6px 0 12px}
+.chart{position:relative;margin-top:10px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .ax{font-size:11px;fill:var(--mute)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12px;border-radius:6px;padding:7px 9px;min-width:150px;opacity:0;transform:translate(-50%,-100%);white-space:nowrap}
+.tip div{display:flex;justify-content:space-between;gap:12px}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink2);margin-top:8px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.tl{position:relative;height:34px;margin:12px 0 2px}
+.tl .base{position:absolute;left:0;right:0;top:12px;height:1px;background:var(--rule)}
+.tl .d{position:absolute;top:7px;width:11px;height:11px;border-radius:50%;margin-left:-5.5px;border:2px solid var(--v);background:var(--v)}
+.tl .d.ctx{background:var(--panel);border-color:var(--mute)}
+.tl .t{position:absolute;top:22px;font-size:11px;color:var(--mute);white-space:nowrap}
+.who{display:grid;gap:2px;padding:9px 0;border-top:1px solid var(--soft);font-size:14px}
+.who:first-of-type{border-top:0}
+.who .e{font-size:12.5px;color:var(--mute)}
+
+.mini{margin-top:12px}
+.mini .cap{font-size:13px;color:var(--ink2);margin-bottom:4px}
+.mini .cap b{color:var(--ink);font-weight:600}
+.mini .src{font-size:12px;color:var(--mute);margin-top:2px}
+.mini svg{display:block;width:100%;height:auto;overflow:visible}
+.mini .ax{font-size:11px;fill:var(--mute)}
+.mini .ro{font-size:12px;color:var(--ink);height:16px;font-variant-numeric:tabular-nums}
+.nb{font-size:11px;font-weight:600;color:var(--warn);border:1px solid #E9C9B8;border-radius:4px;padding:0 5px;margin-left:4px;white-space:nowrap}
+.sc .mo{font-size:12px;color:var(--mute);white-space:nowrap}
+.sc b{width:auto;min-width:26px}
+.ctl select{max-width:230px}
+.cg{display:grid;grid-template-columns:minmax(220px,1.4fr) 70px 70px minmax(200px,1.4fr) minmax(120px,.8fr) 80px;gap:14px;align-items:center;padding:11px 18px;border-top:1px solid var(--rule);font-size:13.5px}
+.cg.h{font-size:12px;font-weight:500;color:var(--mute);background:var(--soft);border-top:0}
+.cg .s{font-size:12px;color:var(--mute)}.cg .s2{font-size:13px;color:var(--ink2)}.cg .num{text-align:right}
+@media (max-width:980px){.cg{grid-template-columns:1fr 60px}.cg>:nth-child(n+3){display:none}}
+@media (max-width:980px){.live input{width:150px;font-size:16px}.ctl select,.ctl input{font-size:16px}.wrap{padding:24px 16px 64px}.top>div{padding:0 16px}.top .r8{display:none}h1{font-size:28px}.ctl .btn{margin-left:0}.lede{overflow-wrap:anywhere}.card{overflow-x:auto}.r{grid-template-columns:28px 1fr 110px}.r>:nth-child(n+4){display:none}.r.h{display:none}.bd{grid-template-columns:1fr;padding-left:16px}.cols{grid-template-columns:1fr}}
+@media (max-width:640px){.top>div>span:not(.r8),.top .sep{display:none}.top>div{gap:8px}.live{flex:1;min-width:0}.live input{width:100%;min-width:0}
+  .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}.seg button{white-space:nowrap;flex:none}.ctl .btn{width:100%}}
+</style>
+</head>
+<body>
+<a class="skip" href="#tbl">Skip to the ranked list</a>
+<header class="top"><div><b>SignalDesk</b><span class="sep"></span><span>Who runs open models in production, and how to target them</span><span class="r8" id="asof"></span>
+  <button class="ask" id="askbtn" type="button">Ask</button>
+  <form class="live" id="liveform" autocomplete="off"><label for="livedom" class="sr">Score a company by its domain</label><input id="livedom" name="domain" placeholder="Score any company: example.com" spellcheck="false" autocapitalize="off" inputmode="url"><button>Score</button></form></div></header>
+<main class="wrap">
+  <div class="stats" id="lede" hidden></div>
+  <div class="formula" aria-label="Score formula">
+    <span>Score =</span>
+    <span class="t"><i class="bar-f"></i>0.5 × Fit</span><span>+</span>
+    <span class="t"><i class="bar-i"></i>0.3 × Intent</span><span>+</span>
+    <span class="t"><i class="bar-p"></i>0.2 × Product</span>
+    <span id="scale"></span>
+  </div>
+
+  <div class="ctl">
+    <div class="seg" role="group" aria-label="Rank by" id="rank">
+      <button data-m="score" aria-pressed="true">Top score</button>
+      <button data-m="momentum" aria-pressed="false">Rising</button>
+      <button data-m="week" aria-pressed="false">This week</button>
+      <button data-m="product" aria-pressed="false" title="Public code calls Fireworks, but the company isn't on Fireworks' customer page">Uses Fireworks, unlisted</button>
+    </div>
+    <div class="seg" role="group" aria-label="Lead type" id="kinds">
+      <button data-k="all" aria-pressed="true">All</button>
+      <button data-k="account" aria-pressed="false">Accounts</button>
+      <button data-k="person" aria-pressed="false">Inbound people</button>
+    </div>
+    <button class="btn" id="csv">Download CSV for HubSpot</button>
+    <span class="brk"></span>
+    <select id="lane" aria-label="Lane"><option value="">All lanes</option></select>
+    <select id="wl" aria-label="Workload"><option value="">All workloads</option></select>
+    <select id="rg" aria-label="Region"><option value="">All regions</option><option>North America</option><option>EMEA</option><option>APAC</option><option>LATAM</option></select>
+    <select id="cl" aria-label="Cloud"><option value="">Any cloud</option><option>AWS</option><option>Azure</option><option>Google Cloud</option></select>
+    <label><input type="checkbox" id="hasc"> Only with a verified contact</label>
+    <label title="Listed on Fireworks' customer page, or its own legal page lists Fireworks. They go to the account team, not into the lead list."><input type="checkbox" id="cust"> Show current customers <span id="ncust"></span></label>
+  </div>
+  <p class="mnote" id="mnote" hidden></p>
+  <div class="tbl" id="tbl"><p class="foot" style="padding:14px 18px;margin:0">Loading leads…</p></div>
+  <button class="more" id="more" hidden></button>
+
+  <h2>Campaign audiences</h2>
+  <p class="sub">Every lead's marketing play, grouped into audiences. Each exports straight to a HubSpot list with its campaign, asset and opening line.</p>
+  <div class="tbl" id="camps" hidden></div>
+
+
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="dr" id="dr" role="dialog" aria-modal="true" aria-labelledby="drn" tabindex="-1"></aside>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LANE = {white_glove:"AE, before signup", sdr_ai_native:"SDR, AI-native", sdr_enterprise:"SDR, enterprise", partnerships:"Partnerships", am:"Account team", self_serve:"Self-serve nurture", lifecycle:"Lifecycle", devrel:"DevRel", marketing:"Marketing nurture", identity:"Identity review", activation:"AI Field Engineer, activation"};
+const LANE_WHY = {
+  white_glove: c => `Fit ≥ ${c} and Intent ≥ 40 before signup: an AE reaches out with a tailored offer.`,
+  sdr_ai_native: c => `Fit ≥ ${c}, a confirmed domain and no Fireworks usage yet: SDR outbound, AI-native team.`,
+  sdr_enterprise: c => `Fit ≥ ${c}, a confirmed domain and no Fireworks usage yet: SDR outbound, enterprise team.`,
+  partnerships: () => "Distributes model access to its own users (a gateway or bring-your-own-key app), so it's a partner conversation, not a direct sale.",
+  am: () => "Already a Fireworks customer, or its own legal page lists Fireworks: the account team owns it.",
+  marketing: c => `Fit below ${c}: marketing nurture (ads, content, lifecycle email) until Fit or Intent rises.`,
+  activation: c => `Fit ≥ ${c} and already building on Fireworks, below the activation threshold: an AI Field Engineer helps them reach a production workload (Tier 3, a dedicated deployment or a fine-tune job) before sales takes over.`,
+  identity: () => "No confirmed domain, so it can't match a CRM record. It waits for identity review before anyone works it.",
+  self_serve: () => "Product-led: self-serve onboarding until usage crosses the activation threshold.",
+  lifecycle: () => "Inbound person: lifecycle email first.", devrel: () => "Community post: DevRel follows up."};
+// short names for the table column; the full lane name stays in the panel, filter and CSV
+const LANE_S = {white_glove:"AE", sdr_ai_native:"SDR", sdr_enterprise:"SDR", partnerships:"Partners", am:"Account team", self_serve:"Self-serve", lifecycle:"Lifecycle", devrel:"DevRel", marketing:"Nurture", identity:"Review", activation:"Field Eng"};
+const SEG = {"Software co. adding AI": "SaaS + AI", "AI-native startup": "AI-native", "AI-native scaleup": "AI scaleup"};
+const ROLE = {buyer:"Buyer", champion:"Champion", partner:"Partner"};
+const fmt = d => d ? new Date(d + "T00:00:00Z").toLocaleDateString("en-US", {month:"short", day:"numeric", timeZone:"UTC"}) : "";
+let D, kind = "all", lane = "", wl = "", rg = "", cl = "", hasc = false, cust = false, limit = 40, open = null, mode = "score";
+
+// a current customer is an account-team expansion, not a lead: hidden unless asked for (or the Account team lane is picked)
+const isCust = r => r.lane === "am" || r.listed_customer;
+function rows(){
+  const R = D.rows.filter(r => (cust || lane === "am" || !isCust(r)) && (kind === "all" || r.kind === kind) && (!lane || r.lane === lane) && (!hasc || r.contact) && (!wl || (r.workload && r.workload.id === wl)) && (!rg || (r.firmo && r.firmo.region === rg)) && (!cl || (r.cloud && r.cloud.cloud === cl)));
+  if (mode === "product") return R.filter(r => !r.listed_customer && ((r.product_events || []).some(e => e.kind !== "fork") || r.product >= 40))
+    .sort((a, b) => b.score - a.score || b.product - a.product);
+  if (mode === "week") {  // a dated, scored event in the last 7 days, newest first
+    const cut = day(D.as_of) - 7;
+    return R.filter(r => r.last_event && day(r.last_event.date.slice(0, 10)) >= cut && !r.not_buyer)
+      .sort((a, b) => b.last_event.date.localeCompare(a.last_event.date) || b.score - a.score);
+  }
+  if (mode !== "momentum") return R;
+  // Rising: buyers that clear the nurture bar and are speeding up, whatever their size
+  return R.filter(r => r.momentum && r.momentum.value > 0 && !r.not_buyer && r.fit >= 50)
+    .sort((a, b) => b.momentum.value - a.momentum.value || b.score - a.score);
+}
+function syncURL(){
+  // Every filter lives in the URL, so a view can be shared, refreshed or bookmarked (Vercel's "URL as state").
+  const q = new URLSearchParams(), put = (k, v, def) => { if (v !== def && v !== "" && v !== false) q.set(k, v === true ? "1" : v); };
+  put("rank", mode, "score"); put("kind", kind, "all"); put("lane", lane, ""); put("wl", wl, ""); put("rg", rg, ""); put("cl", cl, "");
+  put("contact", hasc, false); put("customers", cust, false);
+  history.replaceState(null, "", (q.toString() ? "?" + q : location.pathname) + location.hash);
+}
+function restoreURL(){
+  const q = new URLSearchParams(location.search), v = q.get("view");
+  const m = q.get("rank") || (v === "rising" ? "momentum" : v === "building" ? "product" : null);
+  if (m) document.querySelector(`#rank button[data-m="${CSS.escape(m)}"]`)?.click();
+  if (q.get("kind")) document.querySelector(`#kinds button[data-k="${CSS.escape(q.get("kind"))}"]`)?.click();
+  for (const [k, id] of [["lane", "lane"], ["wl", "wl"], ["rg", "rg"], ["cl", "cl"]]) {
+    const el = $("#" + id);
+    if (q.get(k) && [...el.options].some(o => o.value === q.get(k))) { el.value = q.get(k); el.dispatchEvent(new Event("change")); }
+  }
+  if (q.get("contact")) { $("#hasc").checked = true; hasc = true; }
+  if (q.get("customers")) { $("#cust").checked = true; cust = true; }
+}
+function render(){
+  if (!D) return;  // a click before the list arrives does nothing instead of throwing
+  syncURL();
+  const R = rows(), shown = R.slice(0, limit);
+  $("#tbl").innerHTML = `<div class="r h"><span>#</span><span>Lead</span><span>${mode === "momentum" ? "Momentum" : mode === "week" ? "When" : "Score"}</span><span class="n3">Fit</span><span class="n3">Intent</span><span class="n3">Product</span><span>${mode === "product" ? "What they've built on Fireworks" : mode === "momentum" ? "What's accelerating" : mode === "week" ? "What happened" : "Why it scored"}</span><span>Contact</span><span>Goes to</span></div>`
+    + (shown.length ? shown.map((r, i) => rowHTML(r, i)).join("") : `<p class="foot" style="padding:14px 18px;margin:0">No leads match these filters.</p>`);
+  $("#mnote").hidden = mode !== "product";
+  $("#mnote").textContent = `${R.length} companies whose public code already calls Fireworks but who aren't on Fireworks' customer page. Each one is a case-study ask, an activation call, or both.`;
+  $("#more").hidden = R.length <= limit;
+  $("#more").textContent = `Show all ${R.length}`;
+  document.querySelectorAll(".r[data-id]").forEach(el => {
+    el.onclick = e => { if (e.target.closest("a")) return; show(el.dataset.id, el); };
+    el.onkeydown = e => { if (e.target !== el) return; if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } };
+  });
+}
+function whyCell(r){
+  if (!(r.reason || "").trim()) return `<div class="wt" style="color:var(--mute)">No scored evidence yet</div>`;
+  const t = r.reason_url ? `<a href="${esc(r.reason_url)}" target="_blank" rel="noopener" style="color:inherit">${esc(r.reason)}</a>` : esc(r.reason);
+  if (!r.reason_label) return `<div class="wt">${t}</div>`;
+  const pts = r.reason_points != null ? `${r.reason_points} of its ${r.score} points (${{fit: "Fit", intent: "Intent", product: "Product"}[r.reason_kind] || ""})` : "";
+  return `<div class="wl">${esc(r.reason_label)} <span>${[r.reason_date ? fmt(r.reason_date) : "", pts].filter(Boolean).join(", ")}</span></div><div class="wt" style="-webkit-line-clamp:1">${t}</div>`;
+}
+const shortTitle = t => (t || "").replace(/\s+(at|@)\s+[A-Z0-9][^,]*$/, "");  // the company is already in the row
+function rowHTML(r, i){
+  const w = D.weights, ex = open === r.id, k = w.product_measured === false ? 1 / (w.fit + w.intent) : 1;
+  const sub = r.kind === "person" ? [r.title, r.company].filter(Boolean).join(", ") : [r.domain, SEG[r.segment] || r.segment].filter(Boolean).join(", ");
+  const ct = r.contact ? `${r.contact.url ? `<a href="${esc(r.contact.url)}" target="_blank" rel="noopener">${esc(r.contact.name)}</a>` : esc(r.contact.name)}<div class="t">${esc(shortTitle(r.contact.title)) || "Title not verified"}</div>`
+    : `<span class="none">${r.lane === "identity" ? "Domain not confirmed" : "None verified yet"}</span>`;
+  return `<div class="r" tabindex="0" role="button" data-id="${esc(r.id)}" aria-haspopup="dialog" aria-expanded="${ex}">
+    <span class="rk num">${i + 1}</span>
+    <div class="ld"><b>${esc(r.name)}</b>${(r.fit_parts || []).some(p => p.state === "pending") ? ` <span class="nb" title="An agent-found fact that decides whether it clears the Fit cut is waiting for a person to approve it">awaiting approval</span>` : ""}${r.not_buyer ? ` <span class="nb" title="${esc(r.not_buyer.why)}">${esc(r.not_buyer.kind)}</span>` : ""}<div class="s">${esc(sub)}${r.role ? `, ${ROLE[r.role] || r.role}` : ""}</div></div>
+    ${mode === "week" ? `<div class="sc"><b class="num">${fmt(r.last_event.date.slice(0, 10))}</b><span class="mo">score ${r.score}</span></div>` : mode === "momentum" ? `<div class="sc"><b class="num">+${r.momentum.value}</b><span class="mo">momentum, score ${r.score}</span></div>` : `<div class="sc"><b class="num">${r.score}</b><span class="stk" title="Fit ${r.fit}, Intent ${r.intent}, Product ${r.product}">
+      <i class="bar-f" style="width:${w.fit * r.fit * k}%"></i><i class="bar-i" style="width:${w.intent * r.intent * k}%"></i><i class="bar-p" style="width:${w.product * r.product * k}%"></i></span></div>`}
+    <span class="n3 num">${r.fit}</span><span class="n3 num">${r.intent}</span><span class="n3 num" title="${r.product || r.product_parts.length ? "" : "No product data yet: first-party events aren't wired"}">${r.product || r.product_parts.length ? r.product : "–"}</span>
+    <div class="why">${mode === "product" ? ((r.product_events || [])[0] ? link(r.product_events[0].url, r.product_events[0].text) : esc((r.product_parts[0] || {}).name || "")) : mode === "week" ? `<span class="wl">${link(r.last_event.url, r.last_event.name)}</span> <span class="m">+${Math.round(r.last_event.points)} Intent</span>` : mode === "momentum" ? esc([...r.momentum.parts].sort((a, b) => b.points - a.points)[0].read) : whyCell(r)}</div>
+    <div class="ct">${ct}</div>
+    <div class="ln" title="${esc(LANE[r.lane] || r.lane)}">${esc(LANE_S[r.lane] || LANE[r.lane] || r.lane)}</div></div>`;
+}
+const SER = ["#A71E7E", "#eb6834", "#1baf7a", "#eda100", "#A69F9B"];
+const day = d => Date.parse(d + "T00:00:00Z") / 864e5;
+const link = (u, t) => u && /^https?:\/\//i.test(u) ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>` : esc(t);  // web links only
+const host = u => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
+const WFS = {receive: "Event received", suppress: "Staff and customer check", research: "Research agent (Sonnet + web)", verify: "Code verifies identity and sources",
+  score: "Scored by the same framework", route: "Routed by the same rules", draft: "Draft opener (only for lanes a person works)", approval: "Human approval", crm: "CRM write (preview)"};
+function sec(title, q, v, max, color, body, foot){
+  return `<section class="sec"><div class="sh"><h3>${title}</h3>${!max ? "" : v == null ? `<span class="v"><span>not measured</span></span>` : `<span class="v num">${v}<span> / ${max}</span></span>`}</div>
+    ${v == null || !max ? "" : `<div class="meter"><i style="width:${v / max * 100}%;background:${color}"></i></div>`}${body}${foot ? `<div class="foot">${foot}</div>` : ""}</section>`;
+}
+const lg = (k, kc, label, ev, pts) => `<div class="lg"><span class="k ${kc}">${k}</span><div>${label}${ev ? `<div class="e">${ev}</div>` : ""}</div><span class="p">${pts ?? ""}</span></div>`;
+function playSec(r, route){
+  // Summary: one line from every section below, so the panel reads top-down without scrolling
+  const P = r.play || {}, g = r.gtm || {};
+  const cell = (l, v, wide) => v ? `<div${wide ? ' class="w"' : ""}><span class="l">${l}</span>${v}</div>` : "";
+  const ev = e => e && e.url;
+  const U = {credits: "AI credits", usage: "usage", outcome: "outcomes"};
+  const laneWhy = r.not_buyer ? `${r.not_buyer.kind}. ${r.not_buyer.why}` : (LANE_WHY[r.lane] || (() => route ? route.rule : ""))(D.fit_cut);
+  const why = r.reason_label ? `${r.reason_url ? link(r.reason_url, r.reason_label) : esc(r.reason_label)}${r.reason_date ? ` <span class="m">${fmt(r.reason_date)}</span>` : ""}` : esc(r.reason || "");
+  const KO = ["Model provider", "Competitor customer", "Model on OpenRouter", "Open model", "Offered to users (open)", "Serving engine", "Training"];  // cloud and GPUs are context, not the stack line
+  const ko = k => { const i = KO.findIndex(x => k.startsWith(x)); return i < 0 ? 99 : i; };
+  const stackSrc = (r.stack || []).filter(x => ko(x.kind) < 99);
+  const stackW = [...new Set([...stackSrc].sort((a, b) => ko(a.kind) - ko(b.kind)).map(x => x.what))].slice(0, 5).join(", ");
+  const camp = P.campaign ? P.campaign.replace(/^.*?:\s*/, "") : "";
+  const cells = [
+    cell("Goes to", `<b>${esc(LANE[r.lane] || r.lane)}</b>` + (isCust(r) ? `<div class="m">${r.listed_customer ? `Current Fireworks customer, ${link("https://fireworks.ai/customers", "listed on fireworks.ai")}` : "Its own legal page lists Fireworks as a provider"}</div>`
+      : r.not_buyer ? `<div class="m">${esc(r.not_buyer.kind)}. ${esc(r.not_buyer.why)}</div>` : "")),
+    cell("Score", `${r.score} <span class="m">= Fit ${r.fit}, Intent ${r.intent}, Product ${r.product || "–"}</span>`),
+    cell("Top reason", why),
+    cell("Workload", r.workload ? `${esc(r.workload.name)} <span class="m">${esc(r.workload.tier)}</span>` : ""),
+    cell("Stack", stackW ? esc(stackW) : ""),
+    cell("Play", P.kind ? `<b>${esc(P.kind)}</b>${camp ? `: ${esc(camp)}` : ""}` : "", true),
+    cell("Talk to", P.talk && P.talk.name ? `${esc(P.talk.name)} <span class="m">${esc(P.talk.persona || "")}</span>` : r.contact ? esc(r.contact.name) : "", true),
+    cell("Meet at", r.stage && r.stage.speakers.length ? [...new Map(r.stage.orgs.map(o => [/ai\.engineer/.test(o.url) ? "AI Engineer" : o.name.replace(/ 20\d\d$/, ""), o.url])).entries()].slice(0, 3).map(([n, u]) => link(u, n)).join(", ") : ""),
+    cell("Buy through", P.buy ? link(P.buy.url, P.buy.route) : ""),
+    cell("How they sell", [
+        g.motion ? link(ev(g.motion.evidence[0]), g.motion.kind) : "",
+        g.pricing ? link(ev(g.pricing.evidence[0]), "prices " + g.pricing.kind.replace(/^./, c => c.toLowerCase()) + (g.pricing.units.length ? ` by ${g.pricing.units.map(u => U[u]).join(", ")}` : "")) : "",
+        g.compliance ? Object.entries(g.compliance).map(([k, e]) => link(e.url, k)).join(", ") : "",
+        g.community && Object.keys(g.community).some(k => k !== "LinkedIn") ? "community on " + Object.entries(g.community).filter(([k]) => k !== "LinkedIn").map(([k, u]) => link(u, k)).join(", ") : "",
+      ].filter(Boolean).join("; "), true),
+  ].filter(Boolean);
+  // keep the two-column grid even: widen the last half-width cell when the count leaves a gap
+  const half = cells.filter(c => !c.startsWith('<div class="w"'));
+  if (half.length % 2) { const last = half[half.length - 1]; cells[cells.lastIndexOf(last)] = last.replace("<div>", '<div class="w">'); }
+  return sec("Summary", "", null, 0, "", `<div class="facts">${cells.join("")}</div>`, "");
+}
+const CLOSED = /^(OpenAI|Anthropic|Google Gemini|Gemini|Vertex|Azure OpenAI|AWS Bedrock|xAI|Cohere|Mistral|Perplexity)/i;
+const HOSTS = /^(Fireworks|Together|Groq|Baseten|DeepInfra|Modal|Replicate|OpenRouter|Fal|Novita|Hyperbolic|Nebius|Lambda)/i;
+const MIXC = ["#A71E7E", "#eb6834", "#1baf7a", "#eda100", "#A69F9B"];
+function stackSec(r){
+  const S = r.stack || []; if (!S.length) return "";
+  const chip = x => { if (x.kind === "Offered to users (open)") return `<a class="chip open" href="${esc(x.url)}" target="_blank" rel="noopener" title="${esc(x.src)}">${esc(x.what)}</a>`;
+    const fw = /^fireworks/i.test(x.what), comp = x.kind === "Competitor customer" || (HOSTS.test(x.what) && !fw && !/^openrouter/i.test(x.what));
+    const t = x.what.replace(/ \(\d+%\)$/, "");
+    return x.url ? `<a class="chip${fw ? " fw" : comp ? " comp" : ""}" href="${esc(x.url)}" target="_blank" rel="noopener" title="${esc(x.src)}">${esc(t)}</a>` : `<span class="chip" title="${esc(x.src)}">${esc(t)}</span>`; };
+  const L = [
+    ["Closed APIs", S.filter(x => x.kind === "Model provider" && CLOSED.test(x.what))],
+    ["Open-model hosts", S.filter(x => (x.kind === "Model provider" && HOSTS.test(x.what)) || x.kind === "Competitor customer")],
+    ["Open models", S.filter(x => x.kind === "Open model")],
+    ["Serving", S.filter(x => x.kind === "Serving engine")],
+    ["Training", S.filter(x => x.kind === "Training")],
+    ["Compute", S.filter(x => x.kind === "gpus")],
+    ["Cloud", S.filter(x => x.kind === "Cloud")],
+    ["Its users pick", S.filter(x => x.kind.startsWith("Offered to users"))],
+  ].filter(([, xs]) => xs.length);
+  const seen = new Set(L.flatMap(([, xs]) => xs)), rest = S.filter(x => !seen.has(x) && x.kind !== "Model on OpenRouter");
+  if (rest.length) L.push(["Other", rest]);
+  const uniq = xs => { const m = new Map(); xs.forEach(x => { const k = x.what.toLowerCase(); if (!m.has(k) || x.kind === "Competitor customer") m.set(k, x); }); return [...m.values()]; };
+  let rows = L.map(([l, xs]) => `<span class="l">${l}</span><div>${uniq(xs).map(chip).join("")}</div>`).join("");
+  const mix = S.filter(x => x.kind === "Model on OpenRouter").map(x => ({name: x.what.replace(/ \(\d+%\)$/, ""), pct: +((x.what.match(/\((\d+)%\)$/) || [0, 0])[1]), url: x.url}));
+  if (mix.length) {
+    const other = Math.max(0, 100 - mix.reduce((a, m) => a + m.pct, 0)); if (other > 0) mix.push({name: "Other models", pct: other});
+    rows += `<span class="l">OpenRouter mix, this month</span><div><div class="mix" role="img" aria-label="${esc(mix.map(m => m.name + " " + m.pct + "%").join(", "))}">${mix.map((m, i) => `<i style="width:${m.pct}%;background:${MIXC[m.name === "Other models" ? 4 : i]}" title="${esc(m.name)}: ${m.pct}%"></i>`).join("")}</div>
+      <div class="mixk">${mix.map((m, i) => `<span><b style="background:${MIXC[m.name === "Other models" ? 4 : i]}"></b>${esc(m.name)} ${m.pct}%</span>`).join("")}</div></div>`;
+  }
+  return sec("Stack", "Hover a chip for its source. Dashed: a Fireworks competitor. Green: an open model its users can pick", null, 0, "", `<div class="stkm">${rows}</div>`, "");
+}
+const SAIDK = {fireworks: "fw", provider: "", open_model: "", practice: "", serving: "", pain: ""};
+function stageSec(r){
+  const S = r.stage; if (!S || !S.talks.length) return "";
+  const chips = t => (t.said || []).map(q => `<a class="chip${q.kind === "fireworks" ? " fw" : q.kind === "provider" && HOSTS.test(q.term) ? " comp" : ""}" href="${esc(q.url)}" target="_blank" rel="noopener" title="${esc((q.at ? q.at + ": " : "From the abstract: ") + q.quote)}">${esc(q.term)}</a>`).join("");
+  const rows = S.talks.slice(0, 3).map(t => lg(t.date ? new Date(t.date + "T00:00:00Z").toLocaleDateString("en-US", {month: "short", year: "numeric", timeZone: "UTC"}) : "–", "date", link(t.url, t.title),
+      `${esc(t.event || "AI Engineer talk")}, ${esc(t.speakers.slice(0, 2).join(" and "))}${(t.said || []).length ? `<div style="margin-top:5px">${chips(t)}</div>` : ""}`, "")).join("");
+  const rank = ["fireworks", "provider", "open_model", "practice", "serving", "pain"];
+  const best = S.talks.flatMap(t => (t.said || []).map(q => ({...q, t}))).sort((a, b) => rank.indexOf(a.kind) - rank.indexOf(b.kind))[0];
+  const quote = best && rank.indexOf(best.kind) <= 3 ? `<blockquote class="said">“${esc(best.quote.replace(/^…|…$/g, ""))}”<span>${esc(best.t.speakers[0])}, ${best.at ? link(best.url, "at " + best.at) : link(best.url, "talk abstract")}</span></blockquote>` : "";
+  const more = S.n_talks > 3 ? ` ${S.n_talks} talks in all.` : "";
+  return sec("On stage", "Its people at AI Engineer and PyTorch-family conferences. Chips link to where it was said", null, 0, "", quote + rows,
+      `Sources: ${S.orgs.map(o => link(o.url, /ai\.engineer/.test(o.url) ? "AI Engineer" : o.name)).filter((v, i, a) => a.indexOf(v) === i).join(", ")}. Not scored.`);
+}
+function usageChart(r){
+  const U = r.usage; if (!U) return "";
+  const n = U.days.length, W = 540, H = 150, L = 34, bw = (W - L) / n;
+  const tot = U.days.map((_, i) => U.series.reduce((a, s) => a + s.vals[i], 0));
+  const mx = Math.max(...tot) || 1, step = Math.pow(10, Math.floor(Math.log10(mx))), top = Math.ceil(mx / step) * step, y = v => H - v / top * H;
+  let bars = "";
+  U.days.forEach((d, i) => { let acc = 0; U.series.forEach((s, j) => { const v = s.vals[i]; if (!v) return;
+    const y0 = y(acc), y1 = y(acc + v); acc += v; const h = Math.max(0, y0 - y1 - (acc < tot[i] ? 0 : 0));
+    bars += `<rect x="${L + i * bw + 1}" y="${y1 + 1}" width="${Math.max(1, bw - 2)}" height="${Math.max(0, h - 1)}" rx="1.5" fill="${SER[j]}"/>`; });
+    bars += `<rect class="hit" data-i="${i}" x="${L + i * bw}" y="0" width="${bw}" height="${H}" fill="transparent"/>`; });
+  const grid = [0, top / 2, top].map(v => `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#E2DDD8"/><text class="ax" x="${L - 6}" y="${y(v) + 4}" text-anchor="end">${v >= 1 ? +v.toFixed(1) : +v.toFixed(2)}B</text>`).join("");
+  const first = day(U.days[0]);
+  const marks = r.intent_parts.filter(p => p.date && day(p.date) >= first).map(p => { const x = L + (day(p.date) - first + .5) * bw;
+    return `<line x1="${x}" x2="${x}" y1="-14" y2="${H}" stroke="var(--ink)" stroke-dasharray="3 3"/><text class="ax" x="${x - 4}" y="-4" text-anchor="end" style="fill:var(--ink)">${esc(p.name)}, ${fmt(p.date)}</text>`; }).join("");
+  const xl = [0, Math.floor(n / 2), n - 1].map(i => `<text class="ax" x="${L + (i + .5) * bw}" y="${H + 16}" text-anchor="middle">${fmt(U.days[i])}</text>`).join("");
+  const share = U.series.map(s => s.vals.reduce((a, b) => a + b, 0)), all = share.reduce((a, b) => a + b, 0) || 1;
+  return `<div class="chart" id="uc"><svg viewBox="0 -18 ${W} ${H + 40}" role="img" aria-label="Daily OpenRouter tokens by model, last ${n} days">${grid}${bars}${marks}${xl}</svg><div class="tip" id="tip"></div></div>
+    <div class="leg">${U.series.map((s, j) => `<span><i style="background:${SER[j]}"></i>${esc(s.name)} ${Math.round(share[j] / all * 100)}%</span>`).join("")}</div>`;
+}
+function wireChart(r){
+  const c = $("#uc"); if (!c) return; const tip = $("#tip"), U = r.usage;
+  c.querySelectorAll(".hit").forEach(h => { h.onmouseenter = () => { const i = +h.dataset.i, box = h.getBoundingClientRect(), cb = c.getBoundingClientRect();
+    tip.innerHTML = `<b>${fmt(U.days[i])}</b>` + U.series.map((s, j) => `<div><span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${SER[j]};margin-right:5px"></i>${esc(s.name)}</span><span class="num">${s.vals[i]}B</span></div>`).join("");
+    tip.style.left = Math.min(Math.max(box.left - cb.left + box.width / 2, 90), cb.width - 90) + "px"; tip.style.top = "0px"; tip.style.opacity = 1; h.setAttribute("fill", "rgba(20,22,27,.06)"); };
+    h.onmouseleave = () => { tip.style.opacity = 0; h.setAttribute("fill", "transparent"); }; });
+}
+function timeline(r){
+  const T = (r.timeline || []).filter(x => x.date); if (!T.length) return "";
+  const end = day(D.as_of), start = end - 365, pos = d => Math.max(0, Math.min(100, (day(d) - start) / 365 * 100));
+  const dots = T.map(x => `<span class="d ${x.counts ? "" : "ctx"}" style="left:${pos(x.date)}%" title="${esc(fmt(x.date) + ": " + x.text)}"></span>`).join("");
+  const ticks = [0, 91, 182, 273, 365].map(o => `<span class="t" style="left:${o / 3.65}%;transform:translateX(${o ? o === 365 ? "-100%" : "-50%" : "0"})">${(d => d.toLocaleDateString("en-US", {month: "short", timeZone: "UTC"}) + (o === 0 || o === 365 ? " ’" + String(d.getUTCFullYear()).slice(2) : ""))(new Date((start + o) * 864e5))}</span>`).join("");
+  const band = `<span class="band" style="left:${(275 / 365 * 100).toFixed(1)}%;right:0" title="Intent window: the last 90 days"></span>`;
+  const list = T.slice(0, 12).map(x => lg(fmt(x.date) || "–", x.counts ? "date" : "ctx", link(x.url, x.text), `${esc(x.src)}${x.counts ? ", scored" : ""}`, "")).join("");
+  return `<div class="tl">${band}<div class="base"></div>${dots}${ticks}</div>${list}`;
+}
+
+/* one small chart: bars or a line, a hover readout, and a takeaway written from the data */
+let MINI = [];
+function mini(o){
+  const id = MINI.length, W = 540, H = 70, n = o.pts.length;
+  const vals = o.pts.map(p => p[1]), v2 = o.pts.map(p => p[2] ?? 0);
+  let mx = Math.max(...vals), mn = o.line ? Math.min(...vals) : 0; if (mx === mn) { mx += 1; mn = Math.max(0, mn - 1); }
+  const y = v => o.invert ? (v - mn) / (mx - mn) * H : H - (v - mn) / (mx - mn) * H, bw = W / n;
+  let g = `<line x1="0" x2="${W}" y1="${H}" y2="${H}" stroke="#E2DDD8"/>`;
+  if (o.line) {
+    const xs = i => (i + .5) * bw;
+    g += `<polyline fill="none" stroke="var(--v)" stroke-width="2" stroke-linejoin="round" points="${vals.map((v, i) => `${xs(i)},${y(v)}`).join(" ")}"/>`;
+    g += `<circle cx="${xs(n - 1)}" cy="${y(vals[n - 1])}" r="4" fill="var(--v)" stroke="#fff" stroke-width="2"/>`;
+  } else {
+    vals.forEach((v, i) => { if (!v) return; const h = H - y(v), h2 = o.two ? h * v2[i] / v : 0;
+      g += `<rect x="${i * bw + 1}" y="${H - h}" width="${Math.max(1, bw - 2)}" height="${h - h2}" rx="1.5" fill="${o.two ? "#C9C2C2" : "var(--v)"}"/>`;
+      if (h2) g += `<rect x="${i * bw + 1}" y="${H - h2 + (h - h2 ? 1 : 0)}" width="${Math.max(1, bw - 2)}" height="${Math.max(0, h2 - (h - h2 ? 1 : 0))}" rx="1.5" fill="var(--v)"/>`; });
+  }
+  g += o.pts.map((p, i) => `<rect class="mh" data-m="${id}" data-i="${i}" x="${i * bw}" y="0" width="${bw}" height="${H}" fill="transparent"/>`).join("");
+  const ax = `<text class="ax" x="0" y="${H + 14}">${esc(o.lab(o.pts[0][0]))}</text><text class="ax" x="${W}" y="${H + 14}" text-anchor="end">${esc(o.lab(o.pts[n - 1][0]))}</text>`;
+  MINI.push(o);
+  return `<div class="mini"><div class="cap"><b>${esc(o.title)}</b>. ${o.take}</div><div class="ro" id="ro${id}">&nbsp;</div>
+    <svg viewBox="0 0 ${W} ${H + 18}" role="img" aria-label="${esc(o.title)}">${g}${ax}</svg>
+    ${o.legend || ""}<div class="src">${o.src}</div></div>`;
+}
+function wireMini(){
+  document.querySelectorAll(".mh").forEach(h => { const o = MINI[+h.dataset.m], p = o.pts[+h.dataset.i], ro = $("#ro" + h.dataset.m);
+    h.onmouseenter = () => { ro.textContent = o.read(p); h.setAttribute("fill", "rgba(20,22,27,.06)"); };
+    h.onmouseleave = () => { ro.innerHTML = "&nbsp;"; h.setAttribute("fill", "transparent"); }; });
+}
+const mon = m => new Date(m + "-01T00:00:00Z").toLocaleDateString("en-US", {month: "short", year: "numeric", timeZone: "UTC"});
+const n0 = v => v.toLocaleString("en-US");
+function activity(r){
+  const S = r.series || {}, out = []; MINI = [];
+  if (S.tranco) { const p = S.tranco, a = p[0][1], b = p[p.length - 1][1], d = a - b;
+    out.push(mini({title: "Web traffic rank", line: true, invert: true, pts: p, lab: fmt, read: q => `${fmt(q[0])}: #${n0(q[1])} worldwide`,
+      take: `#${n0(b)} worldwide, ${d > 0 ? `up ${n0(d)} places` : d < 0 ? `down ${n0(-d)} places` : "flat"} in ${p.length} days.`,
+      src: `Tranco`})); }
+  if (S.commits) { const p = S.commits.weeks, l12 = p.slice(-12).reduce((s, q) => s + q[1], 0), b12 = p.slice(-24, -12).reduce((s, q) => s + q[1], 0);
+    out.push(mini({title: "Engineering activity", pts: p, lab: fmt, read: q => `Week of ${fmt(q[0])}: ${q[1]} commits`,
+      take: `${n0(l12)} commits in the last 12 weeks${b12 ? `, ${l12 >= b12 ? "up" : "down"} from ${n0(b12)} the 12 before` : ""}.`,
+      src: link("https://github.com/" + S.commits.org, "github.com/" + S.commits.org)})); }
+  if (S.roles) { const p = S.roles, all = p.reduce((s, q) => s + q[1], 0), ai = p.reduce((s, q) => s + q[2], 0);
+    out.push(mini({title: "Hiring", two: true, pts: p, lab: fmt, read: q => `Week of ${fmt(q[0])}: ${q[1]} roles posted, ${q[2]} AI / ML`,
+      take: `${all} open roles posted in the last 26 weeks, ${ai} of them AI / ML.`,
+      legend: `<div class="leg"><span><i style="background:var(--v)"></i>AI / ML roles</span><span><i style="background:#C9C2C2"></i>Other roles</span></div>`,
+      src: `Job board`})); }
+  if (S.hn) { const p = S.hn, tot = p.reduce((s, q) => s + q[1], 0), l3 = p.slice(-3).reduce((s, q) => s + q[1], 0);
+    out.push(mini({title: "Hacker News attention", pts: p, lab: mon, read: q => `${mon(q[0])}: ${q[1]} ${q[1] === 1 ? "story" : "stories"}`,
+      take: `${tot} stories linking its site in 12 months, ${l3} in the last 3.`, src: `Hacker News`})); }
+  return out.join("");
+}
+async function show(id, from){
+  const r0 = D.rows.find(x => x.id === id); if (!r0) return;
+  if (!r0.people && !r0.gtm && !r0.timeline && !r0.intent_parts) {  // evidence still loading: open the panel now, fill it when ready
+    $("#dr").innerHTML = `<div class="x"><div><b id="drn">${esc(r0.name)}</b><div class="s">${esc(r0.domain || "")}</div></div><span class="big num">${r0.score}</span><button aria-label="Close" id="drx">×</button></div><div class="body"><p class="foot">Loading evidence…</p></div>`;
+    open = id; lastFocus = from || document.activeElement; $("#drx").onclick = hide; $("#dr").classList.add("on"); $("#scrim").classList.add("on");
+    bgInert(true); $("#dr").focus(); history.replaceState(null, "", location.pathname + location.search + "#" + encodeURIComponent(id));
+    const one = crypto.subtle ? crypto.subtle.digest("SHA-1", new TextEncoder().encode(id)).then(b => fetch("d/" + [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("").slice(0, 12) + ".json"))
+      .then(x => x.ok ? x.json() : Promise.reject()).then(v => { if (!r0.people && !r0.gtm) Object.assign(r0, v); }) : Promise.reject();
+    await Promise.any([one, DETAIL]).catch(() => DETAIL);  // this account's own small file, or the full detail file, whichever lands first
+    if (open !== id) return;  // closed or switched while it loaded
+  }
+  const r = r0;
+  open = id; lastFocus = from || document.activeElement;
+  const fm = r.firmo || {};
+  const sub = r.kind === "person" ? [r.title, r.company].filter(Boolean).join(", ") : [r.domain, SEG[r.segment] || r.segment, fm.region, fm.team_size ? `${fm.team_size} people` : null].filter(Boolean).join(", ");
+  const fit = r.fit_parts.map(p => lg(p.state === "yes" ? "Yes" : p.state === "no" ? "No" : p.state === "pending" ? "Review" : "Unknown", p.state, esc(p.name),
+      (p.url ? link(p.url, p.why || host(p.url)) : esc(p.why || (p.state === "unknown" ? "Not found yet" : "")))
+        + (p.state === "pending" ? `<div style="color:#6b4e00;font-size:12px">Awaiting approval, +${p.would_add} if approved</div>`
+          : p.by === "agent" ? `<div style="color:var(--mute);font-size:12px">Agent-found, quote checked${p.approved ? `, approved by ${esc(p.approved.by)}` : ""}</div>` : ""),
+      p.points == null ? "" : `${p.points}<span>/${p.max}</span>`)).join("");
+  const ceil = r.kind === "account" && r.ceiling > r.fit ? `Could reach <b>${r.ceiling}</b>${r.fit < D.fit_cut && r.ceiling >= D.fit_cut ? `, over the cut` : ""}.` : "";
+  const intent = r.intent_parts.length ? r.intent_parts.map(p => lg(fmt(p.date) || "–", "date", link(p.url, p.name),
+      p.weight != null ? `weight ${p.weight} × ${p.decay} decay × 2` : "", p.points ?? "")).join("") : lg("–", "ctx", "No dated change in 90 days", "", "0");
+  const KIND = {code: "Code", pr: "PR", issue: "Issue", fork: "Fork"};
+  const pev = (r.product_events || []).map(e => lg(e.date ? fmt(e.date) : KIND[e.kind], "date", link(e.url, e.text), `${KIND[e.kind]} on GitHub${e.date && e.kind === "code" ? ", repo last pushed" : ""}`, "")).join("");
+  const prod = r.product_parts.length ? r.product_parts.map(p => lg("Proxy", "ctx", p.url ? link(p.url, p.name) : esc(p.name), "", "")).join("") + pev
+      : isCust(r) ? lg("–", "ctx", "Current customer: its usage is in Fireworks' own data, not public", "", "")
+      : lg("–", "ctx", "No public sign of Fireworks use", "", "");
+  const moved = (r.fw_moved || []).map(m => lg(fmt(m.date), "unknown", link(m.url, `Later commit: “${m.msg}”`), `Their repo, by ${esc(m.by)}: work moved to ${esc(m.to)} after it ran on Fireworks`, "")).join("");
+  const route = D.routes.find(x => x.id === r.route);
+  const ppl = (r.people && r.people.length ? r.people : r.contact ? [r.contact] : []).map(p => `<div class="who"><span>${link(p.url, p.name)}${p.title ? `, <span style="color:var(--ink2)">${esc(p.title)}</span>` : ""}${p.path ? `<div class="foot" style="padding:1px 0 0">${esc(p.path)}${p.why ? `. ${esc(p.why.length > 160 ? p.why.slice(0, 157) + "…" : p.why)}` : ""}</div>` : ""}</span></div>`).join("")
+      || `<div class="foot" style="color:var(--warn)">No verified contact yet</div>`;
+  $("#dr").innerHTML = `<div class="x"><div><b id="drn">${esc(r.name)}</b><div class="s">${esc(sub)}</div></div><span class="big num">${r.score}</span><button aria-label="Close" id="drx">×</button></div>
+    <div class="body">
+      ${playSec(r, route)}
+      ${r.run ? sec("Workflow run", "This lead's own run: the agent proposes, code verifies and scores, a person approves", null, 0, "",
+          r.run.steps.map(x => lg(x.status === "done" ? "Done" : x.status === "waiting" ? "Waiting" : x.status === "failed" ? "Failed" : x.status === "skipped" ? "Skipped" : "–",
+            x.status === "done" ? "yes" : x.status === "waiting" ? "pending" : x.status === "failed" ? "unknown" : "no",
+            esc(WFS[x.name] || x.name), esc(x.note || ""), "")).join(""),
+          `Run ${esc(r.run.run)}, ${esc(r.run.status.replace("_", " "))}${r.run.decision ? `; ${esc(r.run.decision.status)} by ${esc(r.run.decision.by)}` : ""}`) : ""}
+      ${r.workload ? sec("Workload", "What it runs, and why Fireworks wins it", null, 0, "",
+          lg(r.workload.tier === "core" ? "Core" : r.workload.tier === "strong" ? "Strong" : "Supported", r.workload.tier === "core" ? "yes" : "date", `<b>${esc(r.workload.name)}</b>`, "", "")
+          + (r.workload.proof || []).filter(p => p.customer.toLowerCase() !== r.name.toLowerCase()).map(p => lg("Proof", "ctx", link(p.url, p.customer), esc(p.result || ""), "")).join("")
+          + (r.workload.also && r.workload.also.length ? `<div class="foot" style="padding-bottom:0">Also runs: ${esc(r.workload.also.join(", "))}.</div>` : ""),
+          "") : ""}
+      ${stackSec(r)}
+      ${stageSec(r)}
+      ${r.momentum ? sec("Momentum", "Is it speeding up? Each series, recent window vs the one before", null, 0, "", r.momentum.parts.map(p => lg(`${p.points > 0 ? "+" : ""}${p.points}`, p.points > 0 ? "date" : "ctx", p.url ? link(p.url, p.name) : esc(p.name), esc(p.read), "")).join(""),
+          `Momentum <b>${r.momentum.value > 0 ? "+" : ""}${r.momentum.value}</b>${r.momentum.parts.length === 1 ? ", discounted for resting on one series" : ", averaged across series"}; not in the score`) : ""}
+      ${r.fw_ready ? sec("Fireworks-ready", "Its OpenRouter tokens on models Fireworks serves today", Math.round(r.fw_ready.share * 100), 100, "var(--v)",
+          `<div class="foot" style="padding-top:2px">${r.fw_ready.models.length ? `On Fireworks: ${esc([...new Set(r.fw_ready.models)].join(", "))}.` : "None of its top models are on Fireworks today."}${r.fw_ready.missing.length ? ` Not on Fireworks: ${esc(r.fw_ready.missing.join(", "))}.` : ""}
+</div>`, "") : ""}
+      ${sec("Contacts", "Each checked against a current page", null, 0, "", ppl, "")}
+      ${r.usage ? sec("Usage", "Daily OpenRouter tokens by model", null, 0, "", usageChart(r), `Source: ${link(r.reason_url && r.reason_url.includes("openrouter") ? r.reason_url : "", "OpenRouter app page")}`) : ""}
+      ${r.series ? sec("Activity", "Public time series for this account", null, 0, "", activity(r), "") : ""}
+      ${sec("Fit", "Does it look like a company that buys inference?", r.fit, 100, "var(--v)", fit,
+          [ceil, r.recheck && r.recheck.quotes ? `Re-checked ${fmt(r.recheck.quotes.checked)}${r.recheck.quotes.stale.length ? `, ${r.recheck.quotes.stale.length} withheld` : ""}.` : "",
+           r.recheck && r.recheck.scale ? "" : ""].filter(Boolean).join(" "))}
+      ${sec("Intent", "Did something change lately?", r.intent, 100, "var(--v2)", intent, r.intent >= 100 ? "Capped at 100." : "")}
+      ${sec("Product", "What have they done in Fireworks?", r.product || r.product_parts.length ? r.product : null, 100, "var(--v3)", prod + moved, "")}
+      ${r.timeline && r.timeline.length ? sec("Evidence, last 12 months", "Shaded: the 90-day Intent window. Filled dots count toward Intent", null, 0, "", timeline(r), "") : ""}
+      ${r.next ? sec("Next step", "", null, 0, "", `<div class="foot">${esc(r.next)}</div>`, "") : ""}
+    </div>`;
+  $("#dr").classList.add("on"); $("#scrim").classList.add("on"); bgInert(true); $("#dr").focus();
+  $("#drx").onclick = hide; wireChart(r); wireMini();
+  if (CHAT.back) { $(".dr .body").insertAdjacentHTML("afterbegin", `<button class="backchat" id="backchat">← Back to the conversation</button>`); $("#backchat").onclick = openChat; } history.replaceState(null, "", "#" + encodeURIComponent(id));
+  document.querySelectorAll(".r[data-id]").forEach(el => el.setAttribute("aria-expanded", String(el.dataset.id === id)));
+}
+let lastFocus = null;
+// while the panel is open the page behind it is inert: Tab stays in the dialog and screen readers don't wander off
+const bgInert = on => [...(document.body.children || [])].forEach(el => { if (el.id !== "dr" && el.id !== "scrim" && el.tagName !== "SCRIPT") el.inert = on; });
+document.addEventListener("keydown", e => {  // fallback containment for browsers without inert
+  if (e.key !== "Tab" || !open) return;
+  const f = [...$("#dr").querySelectorAll('a[href],button,input,select,[tabindex]:not([tabindex="-1"])')].filter(x => x.offsetParent !== null);
+  if (!f.length) { e.preventDefault(); return; }
+  const first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && (document.activeElement === first || document.activeElement === $("#dr"))) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+function hide(){
+  if (LIVE && LIVE.timer) clearInterval(LIVE.timer);
+  CHAT.back = false;
+  open = null; bgInert(false); $("#dr").classList.remove("on"); $("#scrim").classList.remove("on");
+  document.querySelectorAll(".r[data-id]").forEach(el => el.setAttribute("aria-expanded", "false"));
+  if (lastFocus) lastFocus.focus();
+  history.replaceState(null, "", location.pathname + location.search);  // keep the filters, drop the open row
+}
+$("#scrim").onclick = hide;
+document.addEventListener("keydown", e => { if (e.key === "Escape" && open) hide(); });
+function campaigns(){
+  const G = {};
+  D.rows.filter(r => r.kind === "account" && r.play && r.play.kind !== "Hold" && !r.not_buyer && !isCust(r)).forEach(r => {
+    const g = G[r.play.campaign] = G[r.play.campaign] || {kind: r.play.kind, channel: r.play.channel, rows: [], assets: {}};
+    g.rows.push(r); if (r.play.asset && r.play.asset.url) g.assets[r.play.asset.label] = r.play.asset.url;
+    if (r.play.buy) { const k = `Buy on ${r.play.buy.route}`, b = G[k] = G[k] || {kind: "Procurement", channel: "Cloud co-sell + marketplace private offer", rows: [], assets: {}};
+      b.rows.push(r); b.assets[r.play.buy.route + " listing"] = r.play.buy.url; }
+    (r.play.hooks || []).filter(h => h.name === "Margin" || (h.name === "Compliance" && /HIPAA/.test(h.text))).forEach(h => {
+      const k = h.name === "Margin" ? "Prices per unit of AI: cost-per-token story" : "Sells under HIPAA: BAA and zero-retention story";
+      const c = G[k] = G[k] || {kind: "Message", channel: "Email + LinkedIn ads with the matching proof", rows: [], assets: {}};
+      c.rows.push(r); });
+    if (r.stage && r.stage.speakers.length) { const k = "Speaks at AI Engineer / PyTorch: meet them at the next one", f = G[k] = G[k] || {kind: "Field event", channel: "Booth invite + speaker dinner, the speaker as the contact", rows: [], assets: {}};
+      f.rows.push(r); f.assets["AI Engineer events"] = "https://www.ai.engineer/"; f.assets["PyTorch Conference"] = "https://events.linuxfoundation.org/pytorch-conference/"; }
+  });
+  const L = Object.entries(G).sort((a, b) => b[1].rows.length - a[1].rows.length);
+  $("#camps").innerHTML = `<div class="cg h"><span>Audience</span><span class="num">Accounts</span><span class="num">Contact</span><span>Top accounts</span><span>Proof</span><span></span></div>` +
+    L.map(([name, g], i) => { const top = [...g.rows].sort((a, b) => b.score - a.score).slice(0, 3); const [al, au] = Object.entries(g.assets)[0] || [];
+      return `<div class="cg"><div><b>${esc(name)}</b><div class="s">${esc(g.kind)}, ${esc(g.channel)}</div></div><span class="num">${g.rows.length}</span><span class="num">${g.rows.filter(r => r.contact).length}</span>
+        <div class="s2">${top.map(r => `<a href="#${esc(r.id)}" data-open="${esc(r.id)}">${esc(r.name)}</a>`).join(", ")}</div><div class="s2">${al ? link(au, al) : ""}</div>
+        <button class="more" style="margin:0" data-camp="${i}">Export</button></div>`; }).join("");
+  document.querySelectorAll("[data-camp]").forEach(b => b.onclick = () => csv(L[+b.dataset.camp][1].rows, L[+b.dataset.camp][0]));
+  document.querySelectorAll("[data-open]").forEach(a => a.onclick = e => { e.preventDefault(); show(a.dataset.open, a); });
+}
+async function csv(list, label){
+  if (!D) return;
+  await DETAIL;
+  const head = ["Company name","Company domain","Contact name","Contact title","Contact source","fw_score","fw_fit","fw_intent","fw_product","fw_fit_ceiling","fw_lane","fw_reason","fw_reason_source","fw_workload","fw_workload_tier","fw_campaign","fw_channel","fw_asset","fw_why_now","fw_persona","fw_region","fw_cloud","fw_buy_route","fw_motion","fw_pricing","fw_compliance","fw_conference_speakers","fw_score_version"];
+  const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const lines = (list || rows()).map(r => [r.kind === "person" ? r.company : r.name, r.domain, r.contact?.name, r.contact?.title, r.contact?.url, r.score, r.fit, r.intent, r.product, r.ceiling ?? "", LANE[r.lane] || r.lane, r.reason, r.reason_url, r.workload?.name, r.workload?.tier, r.play?.campaign, r.play?.channel, r.play?.asset?.url, r.play?.why_now, r.play?.talk?.persona, r.firmo?.region, r.cloud?.cloud, r.play?.buy?.route, r.gtm?.motion?.kind, r.gtm?.pricing?.kind, Object.keys(r.gtm?.compliance || {}).join("; "), (r.stage?.speakers || []).map(p => p.name).join("; "), D.version].map(q).join(","));
+  const blob = new Blob([[head.join(","), ...lines].join("\n")], {type:"text/csv"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `fireworks_${label ? label.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 80) : "lead_scores"}_${D.as_of}.csv`; a.click();
+}
+document.querySelectorAll("#kinds button").forEach(b => b.onclick = () => { kind = b.dataset.k; document.querySelectorAll("#kinds button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); limit = 40; render(); });
+document.querySelectorAll("#rank button").forEach(b => b.onclick = () => { mode = b.dataset.m; document.querySelectorAll("#rank button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); limit = 40; render(); });
+$("#lane").onchange = e => { lane = e.target.value; limit = 40; render(); };
+$("#wl").onchange = e => { wl = e.target.value; limit = 40; render(); };
+$("#rg").onchange = e => { rg = e.target.value; limit = 40; render(); };
+$("#cl").onchange = e => { cl = e.target.value; limit = 40; render(); };
+$("#hasc").onchange = e => { hasc = e.target.checked; limit = 40; render(); };
+$("#cust").onchange = e => { cust = e.target.checked; limit = 40; render(); };
+$("#more").onclick = () => { limit = 1e4; render(); };
+$("#csv").onclick = () => csv();
+/* ---------- Ask: a chat agent over the list (the tools a Slack agent would get). Sonnet plans and writes; code runs the
+   tools and checks every number and lead in the reply before it's shown. ---------- */
+const CHAT = {msgs: [], busy: false};
+const SUGG = ["Why now for Mira?", "Why isn't Instacart over the sales cut?", "What's waiting for approval?", "Compare Cline and Letta", "Is the #1 spot robust, or an artifact of the weights?", "Who should SDRs call this week?", "Score granola.ai"];
+function mdLite(t){
+  // the reply's only markup: [Name](#id) links, **bold**, and "- " bullets
+  const inl = x => esc(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\[([^\]]+)\]\(#([^)\s]+)\)/g, (m, n, id) => `<a href="#${id}" data-go="${id}">${n}</a>`);
+  const lines = t.split("\n").map(x => x.trim()).filter(Boolean);
+  let out = "", ul = false;
+  for (const l of lines) {
+    const vm = l.match(/^\[\[v:([^\]]+)\]\]$/);
+    if (vm) { if (ul) { out += "</ul>"; ul = false; } out += `<div data-v="${esc(vm[1])}"></div>`; continue; }
+    if (/^[-•*] /.test(l)) { if (!ul) { out += "<ul>"; ul = true; } out += `<li>${inl(l.slice(2))}</li>`; }
+    else { if (ul) { out += "</ul>"; ul = false; } out += `<p style="margin:0 0 4px">${inl(l)}</p>`; }
+  }
+  return out + (ul ? "</ul>" : "");
+}
+function chatHTML(){
+  const m = CHAT.msgs.map(x => `<div class="msg ${x.role}"><span class="who">${x.role === "user" ? "You" : "SignalDesk"}</span>${x.role === "user" ? esc(x.text) : x.html}</div>`).join("");
+  return `<div class="chat"><div class="msgs" id="msgs">${m || `<p class="foot" style="margin:0 0 8px">Ask about the list. Answers come only from the scores on this page, and every number is checked before it's shown.</p>`}
+    ${CHAT.msgs.length ? "" : `<div class="sugg">${SUGG.map(q => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>`}</div>
+    <form class="cin" id="cform" autocomplete="off"><input id="cq" placeholder="Ask about leads, scores or a company…" aria-label="Question" ${CHAT.busy ? "disabled" : ""}><button ${CHAT.busy ? "disabled" : ""}>Send</button></form></div>`;
+}
+function wireChat(){
+  $("#livebody").innerHTML = chatHTML();
+  $("#cform").onsubmit = e => { e.preventDefault(); const q = $("#cq").value.trim(); if (q) ask(q); };
+  document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => ask(b.dataset.q));
+  document.querySelectorAll("#msgs .msg").forEach((el, mi) => { const m = CHAT.msgs[mi]; if (!m || !m.acts) return;
+    el.querySelectorAll("[data-act]").forEach(b => b.onclick = () => { const a = m.acts[+b.dataset.act];
+      if (a.type === "open") { CHAT.back = true; show(a.arg, b); }
+      else if (a.type === "show") { applyView(a.view); hide(); document.getElementById("tbl").scrollIntoView({behavior: "smooth"}); }
+      else if (a.type === "score") liveScore(a.arg);
+      else if (a.type === "ask") ask(a.arg); }); });
+  document.querySelectorAll("#msgs [data-go]").forEach(a => a.onclick = e => { e.preventDefault(); const id = a.dataset.go;
+    if (id.startsWith("run:")) { liveOpen("Live run", ""); watchRun(id.slice(4)); } else { CHAT.back = true; show(id, a); } });
+  const box = $("#msgs"); if (box) box.lastElementChild?.scrollIntoView({block: "end"});
+  if (!CHAT.busy) $("#cq")?.focus();
+}
+function openChat(){
+  liveOpen("Ask SignalDesk", "Chat over the lead list");
+  open = "chat"; CHAT.back = false;
+  wireChat();
+}
+const STEPL = {plan: "Plan", tools: "Tools", plan2: "Dig deeper", tools2: "Tools", answer: "Reply + visuals", check: "Check"};
+function chartHTML(c){
+  // drawn by code from the tool results the reply was checked against
+  const bar = (it, max, cls) => `<div class="cb${it.hl ? " hl" : ""}" title="${esc(it.label)}: ${it.value}${it.max ? " of " + it.max : ""}"><span class="lb">${it.id ? `<a href="#${esc(it.id)}" data-go="${esc(it.id)}" style="color:inherit">${esc(it.label)}</a>` : esc(it.label)}</span>
+    <span class="tr${it.state === "unknown" ? " unknown" : ""}"><i class="${cls || ""}" style="width:${Math.max(0, Math.min(100, it.value / (it.max || max) * 100))}%"></i></span><span class="vl">${it.value}${it.max ? `<span style="color:var(--mute)">/${it.max}</span>` : ""}</span></div>`;
+  if (c.type === "breakdown") {
+    const tot = c.segments.reduce((a, x) => a + x.value, 0) || 1, col = ["var(--v)", "var(--v2)", "var(--v3)"];
+    return `<div class="cc"><h5>${esc(c.title)}</h5><div class="stk2" role="img" aria-label="${esc(c.segments.map(x => x.label + " " + x.value).join(", "))}">${c.segments.map((x, i) => x.value ? `<i style="width:${x.value / tot * 100}%;background:${col[i]}" title="${esc(x.label)}: ${x.value}"></i>` : "").join("")}</div>
+      <div class="lg2">${c.segments.map((x, i) => `<span><b style="background:${col[i]}"></b>${esc(x.label)} ${x.value}</span>`).join("")}</div></div>`;
+  }
+  if (c.type === "cut") {
+    const w = v => Math.min(100, v) + "%";
+    return `<div class="cc"><h5>${esc(c.title)}</h5><div class="cutb" role="img" aria-label="Fit ${c.fit}, cut ${c.cut}${c.pending ? `, ${c.pending} awaiting approval` : ""}${c.unknown ? `, ${c.unknown} unknown` : ""}">
+      ${c.unknown ? `<i style="left:${w(c.fit + c.pending)};width:${Math.min(c.unknown, 100 - c.fit - c.pending)}%;background:repeating-linear-gradient(135deg,var(--v3) 0 4px,#fff 4px 8px)" title="Unknown: up to ${c.unknown}"></i>` : ""}
+      ${c.pending ? `<i style="left:${w(c.fit)};width:${Math.min(c.pending, 100 - c.fit)}%;background:#e0b84a" title="Awaiting approval: +${c.pending}"></i>` : ""}
+      <i style="left:0;width:${w(c.fit)};background:var(--v)" title="Fit ${c.fit}"></i>
+      <span class="ln" style="left:${c.cut}%"><span>Sales cut ${c.cut}</span></span></div>
+      <div class="lg2"><span><b style="background:var(--v)"></b>Fit ${c.fit}</span>${c.pending ? `<span><b style="background:#e0b84a"></b>Awaiting approval +${c.pending}</span>` : ""}${c.unknown ? `<span><b style="background:var(--v3)"></b>Unknown, up to +${c.unknown}</span>` : ""}<span>${c.fit >= c.cut ? `${c.fit - c.cut} over the cut` : `${c.cut - c.fit} short`}</span></div></div>`;
+  }
+  if (c.type === "events") return `<div class="cc"><h5>${esc(c.title)}</h5>${c.items.map(e => `<div class="ev"><span class="d">${fmt(e.date.slice(0, 10))}</span><span>${esc(e.event)}</span><span class="p">${e.points != null ? "+" + e.points : ""}</span></div>`).join("")}</div>`;
+  if (c.type === "card") { const L = c.lead; return `<div class="cc lcard"><span class="nm"><a href="#${esc(L.id)}" data-go="${esc(L.id)}">${esc(L.name)}</a></span><span class="sc">${L.score}</span>
+      <span class="mt">#${L.rank} of ${L.of}, Fit ${L.fit}, Intent ${L.intent}, ${esc(L.lane)}</span><span class="mt" style="grid-column:1/-1">${L.contact ? "Contact: " + esc(L.contact) : "No named contact yet"}${L.top_reason ? ". Top reason: " + esc(L.top_reason) : ""}</span></div>`; }
+  if (c.type === "table") return `<div class="cc"><h5>${esc(c.title)}</h5><table class="ctab"><tr>${c.cols.map((h, i) => `<th${i && i < 4 ? ' style="text-align:right"' : ""}>${esc(h)}</th>`).join("")}</tr>
+      ${c.rows.map(r => `<tr>${r.cells.map((v, i) => i === 0 ? `<td><a href="#${esc(r.id)}" data-go="${esc(r.id)}">${esc(v)}</a></td>` : `<td${i < 4 ? ' class="n"' : ""}>${esc(String(v))}</td>`).join("")}</tr>`).join("")}</table></div>`;
+  if (c.type === "compare") {
+    const labels = c.leads[0].inputs.map(x => x.label);
+    return `<div class="cc"><h5>${esc(c.title)}</h5>${["Score", "Fit", "Intent"].map(k => `<div style="font-size:12px;color:var(--mute);margin-top:6px">${k}</div>` + c.leads.map((L, j) => bar({label: L.name, id: L.id, value: L[k.toLowerCase()], hl: j === 0}, 100)).join("")).join("")}
+      ${labels.map((lb, i) => `<div style="font-size:12px;color:var(--mute);margin-top:6px">${esc(lb)}</div>` + c.leads.map((L, j) => bar({label: L.name, value: L.inputs[i].value, max: L.inputs[i].max, state: L.inputs[i].state, hl: j === 0}, L.inputs[i].max, L.inputs[i].state)).join("")).join("")}</div>`;
+  }
+  if (c.type === "scatter") {
+    const W = 300, H = 160, P = 24, X = v => P + v / 100 * (W - P - 8), Y = v => H - 18 - v / 100 * (H - 30);
+    return `<div class="cc"><h5>${esc(c.title)}</h5><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="${esc(c.points.map(p => `${p.label}: Fit ${p.x}, Intent ${p.y}`).join("; "))}">
+      <line x1="${P}" y1="${H - 18}" x2="${W - 8}" y2="${H - 18}" stroke="#E2DDD8"/><line x1="${P}" y1="8" x2="${P}" y2="${H - 18}" stroke="#E2DDD8"/>
+      <line x1="${X(c.cut)}" y1="8" x2="${X(c.cut)}" y2="${H - 18}" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="${X(c.cut) + 3}" y="16" font-size="9" fill="var(--ink)">cut ${c.cut}</text>
+      <text x="${W - 8}" y="${H - 4}" font-size="9" fill="var(--mute)" text-anchor="end">Fit →</text><text x="2" y="12" font-size="9" fill="var(--mute)">Intent</text>
+      ${c.points.map(p => `<g><title>${esc(p.label)}: Fit ${p.x}, Intent ${p.y}</title><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="${p.hl ? 5 : 4}" fill="${p.hl ? "var(--v)" : "#C9C2C2"}" stroke="#fff" stroke-width="1.5"/>
+        <text x="${X(p.x) + 7}" y="${Y(p.y) + 3}" font-size="9" fill="${p.hl ? "var(--ink)" : "var(--mute)"}">${esc(p.label.length > 16 ? p.label.slice(0, 15) + "…" : p.label)}</text></g>`).join("")}</svg></div>`;
+  }
+  const SV = (w, h, inner, label) => `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;overflow:visible" role="img" aria-label="${esc(label)}">${inner}</svg>`;
+  const PAL = ["#A71E7E", "#eb6834", "#1baf7a", "#eda100", "#A69F9B"];
+  if (c.type === "field") {
+    const W = 330, H = 190, L = 26, B = 20, X = v => L + v / 100 * (W - L - 6), Y = v => H - B - v / 100 * (H - B - 8);
+    let g = `<rect x="${X(c.cut)}" y="8" width="${X(100) - X(c.cut)}" height="${H - B - 8}" fill="var(--vs)"/><text x="${X(100) - 3}" y="18" font-size="9" fill="var(--v)" text-anchor="end">over the cut</text>`;
+    g += [0, 50, 100].map(v => `<text x="${X(v)}" y="${H - 6}" font-size="9" fill="var(--mute)" text-anchor="middle">${v}</text><text x="${L - 4}" y="${Y(v) + 3}" font-size="9" fill="var(--mute)" text-anchor="end">${v}</text>`).join("");
+    const jit = i => ((i * 37) % 11) / 11 - .5;  // fixed jitter: overlapping dots separate, and redraws don't move them
+    g += c.pts.map((p, i) => `<circle cx="${X(p[0]) + jit(i) * 3}" cy="${Y(p[1]) + jit(i + 5) * 3}" r="1.8" fill="#C9C2C2" opacity=".7"/>`).join("");
+    g += c.hl.map((p, i) => `<g><title>${esc(p.label)}: Fit ${p.x}, Intent ${p.y}</title><circle cx="${X(p.x)}" cy="${Y(p.y)}" r="5" fill="${PAL[i]}" stroke="#fff" stroke-width="1.5"/><text x="${X(p.x) - 7}" y="${Y(p.y) - 8 - i * 10}" font-size="10" font-weight="600" fill="var(--ink)" text-anchor="end">${esc(p.label)}</text></g>`).join("");
+    g += `<text x="${W - 6}" y="${H - 6}" font-size="9" fill="var(--mute)" text-anchor="end" dy="-10">Fit →</text><text x="${L}" y="6" font-size="9" fill="var(--mute)">Intent</text>`;
+    return `<div class="cc"><h5>${esc(c.title)}</h5>${SV(W, H, g, c.title)}</div>`;
+  }
+  if (c.type === "hist") {
+    const W = 330, H = 110, mx = Math.max(...c.bins), bw = (W - 10) / c.bins.length;
+    let g = c.bins.map((n, i) => `<rect x="${5 + i * bw + 1}" y="${H - 18 - n / mx * (H - 30)}" width="${bw - 2}" height="${n / mx * (H - 30)}" rx="1.5" fill="#C9C2C2"><title>score ${i * 5}–${i * 5 + 4}: ${n} leads</title></rect>`).join("");
+    g += [0, 50, 100].map(v => `<text x="${5 + v / 100 * (W - 10)}" y="${H - 4}" font-size="9" fill="var(--mute)" text-anchor="middle">${v}</text>`).join("");
+    g += c.marks.map((m, i) => `<line x1="${5 + m.value / 100 * (W - 10)}" x2="${5 + m.value / 100 * (W - 10)}" y1="${10 + i * 11}" y2="${H - 18}" stroke="${PAL[i]}" stroke-width="2"/><text x="${5 + m.value / 100 * (W - 10) - 4}" y="${18 + i * 11}" font-size="10" font-weight="600" fill="var(--ink)" text-anchor="end">${esc(m.label)} ${m.value}</text>`).join("");
+    return `<div class="cc"><h5>${esc(c.title)}</h5>${SV(W, H, g, c.title)}</div>`;
+  }
+  if (c.type === "area" || c.type === "lines") {
+    const W = 330, H = 150, L = 30, B = 18, n = c.days.length;
+    const tot = c.type === "area" ? c.days.map((_, i) => c.series.reduce((a, s) => a + (s.vals[i] || 0), 0)) : c.series.flatMap(s => s.vals);
+    const mx = Math.max(...tot) || 1, X = i => L + i / (n - 1) * (W - L - 6), Y = v => H - B - v / mx * (H - B - 10);
+    let g = [0, mx / 2, mx].map(v => `<line x1="${L}" x2="${W - 6}" y1="${Y(v)}" y2="${Y(v)}" stroke="#E2DDD8"/><text x="${L - 4}" y="${Y(v) + 3}" font-size="9" fill="var(--mute)" text-anchor="end">${v >= 10 ? Math.round(v) : v.toFixed(1)}</text>`).join("");
+    if (c.type === "area") {
+      let base = c.days.map(() => 0);
+      c.series.forEach((s, j) => { const top = base.map((b, i) => b + (s.vals[i] || 0));
+        g += `<path d="M${top.map((v, i) => `${X(i)},${Y(v)}`).join("L")}L${base.map((v, i) => `${X(i)},${Y(v)}`).reverse().join("L")}Z" fill="${PAL[j]}" opacity=".85"><title>${esc(s.name)}</title></path>`; base = top; });
+    } else c.series.forEach((s, j) => { g += `<polyline fill="none" stroke="${PAL[j]}" stroke-width="2" stroke-linejoin="round" points="${s.vals.map((v, i) => `${X(i)},${Y(v)}`).join(" ")}"><title>${esc(s.name)}</title></polyline>`; });
+    (c.events || []).forEach(e => { const i = c.days.indexOf(e.date); if (i >= 0) g += `<line x1="${X(i)}" x2="${X(i)}" y1="6" y2="${H - B}" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="${X(i) - 3}" y="12" font-size="9" fill="var(--ink)" text-anchor="end">${esc(e.label)}, ${fmt(e.date)}</text>`; });
+    g += `<text x="${L}" y="${H - 4}" font-size="9" fill="var(--mute)">${fmt(c.days[0])}</text><text x="${W - 6}" y="${H - 4}" font-size="9" fill="var(--mute)" text-anchor="end">${fmt(c.days[n - 1])}</text>`;
+    return `<div class="cc"><h5>${esc(c.title)}</h5>${SV(W, H, g, c.title)}<div class="lg2" style="flex-wrap:wrap">${c.series.map((s, j) => `<span><b style="background:${PAL[j]}"></b>${esc(s.name)}</span>`).join("")}</div></div>`;
+  }
+  if (c.type === "mix") return `<div class="cc"><h5>${esc(c.title)}</h5><div class="stk2" style="height:14px">${c.items.map((x, j) => `<i style="width:${x.value}%;background:${x.label === "Other models" ? "#A69F9B" : PAL[j]}" title="${esc(x.label)}: ${x.value}%"></i>`).join("")}</div>
+      <div class="lg2" style="flex-wrap:wrap">${c.items.map((x, j) => `<span><b style="background:${x.label === "Other models" ? "#A69F9B" : PAL[j]}"></b>${esc(x.label)} ${x.value}%</span>`).join("")}</div></div>`;
+  if (c.type === "strip") {
+    const W = 330, H = 64, X = v => 8 + v / 100 * (W - 16);
+    let g = `<rect x="${X(c.cut)}" y="8" width="${X(100) - X(c.cut)}" height="30" fill="var(--vs)"/><line x1="8" x2="${W - 8}" y1="23" y2="23" stroke="#E2DDD8"/>`;
+    g += c.pts.map((v, i) => `<circle cx="${X(v) + (((i * 37) % 11) / 11 - .5) * 4}" cy="${23 + (((i * 53) % 13) / 13 - .5) * 18}" r="2.4" fill="#C9C2C2"/>`).join("");
+    g += `<circle cx="${X(c.hl.value)}" cy="23" r="6" fill="var(--v)" stroke="#fff" stroke-width="2"/><text x="${X(c.hl.value)}" y="52" font-size="10" font-weight="600" fill="var(--ink)" text-anchor="middle">${esc(c.hl.label)} ${c.hl.value}</text>`;
+    g += `<text x="8" y="62" font-size="9" fill="var(--mute)">Fit 0</text><text x="${W - 8}" y="62" font-size="9" fill="var(--mute)" text-anchor="end">100</text><text x="${X(c.cut) + 3}" y="16" font-size="9" fill="var(--v)">cut ${c.cut}</text>`;
+    return `<div class="cc"><h5>${esc(c.title)}</h5>${SV(W, H, g, c.title)}</div>`;
+  }
+  if (c.type === "slope") {
+    const W = 330, H = 120, cols = c.cols.length, mxr = Math.max(...c.lines.flatMap(l => l.ranks), 5), X = i => 70 + i * (W - 140) / (cols - 1), Y = r => 14 + (r - 1) / (mxr - 1 || 1) * (H - 40);
+    let g = c.cols.map((h, i) => `<text x="${X(i)}" y="${H - 4}" font-size="9" fill="var(--mute)" text-anchor="middle">${esc(h.replace(/ \(.*\)/, ""))}</text>`).join("");
+    g += c.lines.map((l, j) => `<polyline fill="none" stroke="${PAL[j]}" stroke-width="${l.hl ? 2.5 : 1.5}" points="${l.ranks.map((r, i) => `${X(i)},${Y(r)}`).join(" ")}"/>` + l.ranks.map((r, i) => `<circle cx="${X(i)}" cy="${Y(r)}" r="3.5" fill="${PAL[j]}"/><text x="${X(i) + (i === cols - 1 ? 7 : i === 0 ? -7 : 0)}" y="${Y(r) + (i % (cols - 1) ? -6 : 3)}" font-size="9.5" fill="var(--ink)" text-anchor="${i === cols - 1 ? "start" : i === 0 ? "end" : "middle"}">#${r}</text>`).join("")).join("");
+    return `<div class="cc"><h5>${esc(c.title)}</h5>${SV(W, H, g, c.title)}<div class="lg2">${c.lines.map((l, j) => `<span><b style="background:${PAL[j]}"></b>${esc(l.label)}</span>`).join("")}</div></div>`;
+  }
+  if (c.type === "ledger") return `<div class="cc"><h5>${esc(c.title)}</h5>${c.items.map(it => bar(it, it.max, it.state)).join("")}</div>`;
+  return `<div class="cc"><h5>${esc(c.title)}</h5>${c.items.map(it => bar(it, c.max)).join("")}</div>`;
+}
+function applyView(v){
+  // the agent switched the table behind the chat: same state the URL and the controls hold
+  mode = v.rank; kind = v.kind; lane = v.lane; wl = v.wl; rg = v.rg; hasc = v.contact; limit = 40;
+  document.querySelectorAll("#rank button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.m === mode)));
+  document.querySelectorAll("#kinds button").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.k === kind)));
+  $("#lane").value = lane; $("#wl").value = wl; $("#rg").value = rg; $("#hasc").checked = hasc;
+  render();
+}
+function traceHTML(c){ return `<details class="trace"><summary>How this was answered: ${c.steps.filter(s => !/^tools/.test(s.name)).map(s => STEPL[s.name] || s.name).join(" → ")} (${c.steps.filter(s => /^tools/.test(s.name)).length} tool round${c.steps.filter(s => /^tools/.test(s.name)).length === 1 ? "" : "s"})</summary>${c.steps.map(s => `<div><b>${STEPL[s.name] || s.name}</b> ${esc(s.note || "")}</div>`).join("")}</details>`; }
+async function ask(q){
+  if (CHAT.busy) return;
+  CHAT.msgs.push({role: "user", text: q}); CHAT.busy = true;
+  const pend = {role: "assistant", text: "", html: `<p class="foot" style="margin:0">Reading the question…</p>`}; CHAT.msgs.push(pend); wireChat();
+  const done = (html, text) => { pend.html = html; pend.text = text || ""; CHAT.busy = false; if (open === "chat") wireChat(); };
+  const r = await fetch("api/chat", {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({messages: CHAT.msgs.filter(m => m !== pend).map(m => ({role: m.role, text: m.text}))})}).catch(() => null);
+  const j = r ? await r.json().catch(() => ({})) : {};
+  if (!r || !r.ok) return done(`<p class="foot" style="margin:0;color:var(--warn)">${esc(j.error || "The agent isn't reachable right now.")}</p>`);
+  let misses = 0; const t0 = Date.now();
+  const poll = async () => {
+    const c = await fetch(`api/chat/${j.id}`).then(x => x.ok ? x.json() : null).catch(() => null);
+    if (!c) { if (++misses > 60) { clearInterval(t); done(`<p class="foot" style="margin:0;color:var(--warn)">Lost contact with the agent.</p>`); } return; }
+    misses = 0;
+    if (c.status === "running") { const s = c.steps[c.steps.length - 1]; const el2 = Math.round((Date.now() - t0) / 1000);
+      pend.html = `<p class="foot" style="margin:0">${esc(s ? s.note : "Reading the question")}… <span style="color:var(--mute)">${el2}s</span></p>` + (c.early ? Object.values(c.early).map(chartHTML).join("") : ""); if (open === "chat") { const el = document.querySelectorAll("#msgs .msg"); if (el.length) el[el.length - 1].innerHTML = `<span class="who">SignalDesk</span>${pend.html}`; } return; }
+    clearInterval(t);
+    if (c.status === "failed") return done(`<p class="foot" style="margin:0;color:var(--warn)">${esc(c.error || "Something went wrong.")}</p>`);
+    if (!c.checked) return done(`<p class="foot" style="margin:0;color:var(--warn)">I couldn't verify a reply against the data, so I'm not showing one. Try asking more specifically.</p>${traceHTML(c)}`);
+    if (c.view) applyView(c.view);
+    let body = mdLite(c.reply), V = c.visuals || {};
+    body = body.replace(/<div data-v="([^"]+)"><\/div>/g, (m, id) => V[id] ? chartHTML(V[id]) : "");
+    if (!/class="cc/.test(body)) body += Object.values(V).map(chartHTML).join("");  // fallback replies: visuals after the facts
+    const acts = (c.actions || []).map((a, i) => `<button type="button" data-act="${i}">${esc(a.label)}</button>`).join("");
+    pend.acts = c.actions || [];
+    done(body + (acts ? `<div class="acts">${acts}</div>` : "") + (c.followups && c.followups.length ? `<div class="fu">${c.followups.map(q => `<button type="button" data-q="${esc(q)}">${esc(q)}</button>`).join("")}</div>` : "") + traceHTML(c) + (c.secs ? `<div class="trace" style="margin-top:2px">${c.secs}s</div>` : ""), c.reply);
+  };
+  const t = setInterval(poll, 1000); poll();
+}
+$("#askbtn").onclick = openChat;
+
+/* ---------- live scoring: POST a domain, poll its run, replay finished runs with their recorded timings ---------- */
+const LIVE_LBL = {pending: ["–", "ctx"], running: ["Running", "run"], done: ["Done", "yes"], stopped: ["Stopped", "no"], failed: ["Failed", "unknown"]};
+let LIVE = null;  // {id, timer}
+const secs = (a, b) => a && b ? ((Date.parse(b) - Date.parse(a)) / 1000) : null;
+function liveHTML(run, clock){
+  // clock: for a replay, the moment in the run being shown (ms from start); steps not reached yet show as pending
+  const t0 = Date.parse(run.created), at = clock == null ? null : t0 + clock;
+  const st = s => at == null ? s.status : !s.started || Date.parse(s.started) > at ? "pending" : !s.finished || Date.parse(s.finished) > at ? "running" : s.status;
+  const rows = run.steps.map(s => { const k = st(s), [lab, cls] = LIVE_LBL[k] || ["–", "ctx"];
+    const d = k === "done" || k === "stopped" || k === "failed" ? secs(s.started, s.finished) : null;
+    const note = k === "pending" || k === "running" ? (s.by === "agent" || /agent/i.test(s.label) ? (k === "running" ? "Sonnet + web search, then code checks its quote" : "") : "") : esc(s.note || "");
+    return lg(lab, cls, esc(s.label) + (k !== "pending" && k !== "running" && s.url ? ` ${link(s.url, "source")}` : ""), note ? `<span class="${s.rejected && k !== "running" ? "rej" : ""}">${note}</span>` : "", d == null ? "" : d < 1 ? "<1s" : `${Math.round(d)}s`); }).join("");
+  const done = at == null ? run.status !== "running" : run.finished && Date.parse(run.finished) <= at;
+  const R = run.result, total = secs(run.created, run.finished);
+  let res = "";
+  if (done && R) {
+    res = sec("Fit", "", R.fit, 100, "var(--v)", R.parts.map(p => lg(p.state === "yes" ? "Yes" : p.state === "pending" ? "Review" : "Unknown", p.state, esc(p.name),
+        (p.url && p.state !== "unknown" ? link(p.url, host(p.url)) : p.state === "unknown" ? "Not found" : "") + (p.state === "pending" ? `<div style="color:#6b4e00;font-size:12px">Awaiting approval, +${p.would_add} if approved</div>` : p.by === "agent" && p.state === "yes" ? `<div style="color:var(--mute);font-size:12px">Agent-found, quote checked</div>` : ""),
+        `${p.points}<span>/${p.max}</span>`)).join(""), `${R.fit >= R.cut ? "Clears" : "Below"} the sales cut of ${R.cut}. Goes to <b>${esc(R.lane || "")}</b>. Fit only: Intent comes from the nightly sources.`);
+  }
+  const head = run.status === "running" && at == null ? `Running for ${Math.round((Date.now() - t0) / 1000)}s` : at != null ? `Replay at 4× speed, ${Math.round(clock / 1000)}s of ${Math.round(total || 0)}s` : `${run.status === "done" ? "Finished" : run.status === "stopped" ? "Stopped" : "Failed"} in ${Math.round(total || 0)}s, ${fmt(run.created.slice(0, 10))}`;
+  return sec(at != null ? "Replay" : "Live run", "", null, 0, "", rows, head + (run.error ? `. ${esc(run.error)}` : "")) + res;
+}
+function liveOpen(title, sub){
+  if (LIVE && LIVE.timer) clearInterval(LIVE.timer);
+  open = "live"; lastFocus = document.activeElement;
+  $("#dr").innerHTML = `<div class="x"><div><b id="drn">${esc(title)}</b><div class="s">${esc(sub)}</div></div><button aria-label="Close" id="drx">×</button></div><div class="body" id="livebody"></div>`;
+  $("#drx").onclick = hide; $("#dr").classList.add("on"); $("#scrim").classList.add("on"); bgInert(true); $("#dr").focus();
+}
+async function recentHTML(skip){
+  const j = await fetch("api/runs").then(r => r.ok ? r.json() : {runs: []}).catch(() => ({runs: []}));
+  const R = j.runs.filter(r => r.id !== skip && r.status === "done").slice(0, 8);
+  return R.length ? sec("Earlier live runs", "", null, 0, "", R.map(r => `<div class="lrun"><span>${esc(r.name || r.domain)}</span><span class="m">${r.fit != null ? `Fit ${r.fit}` : esc(r.status)}, ${Math.round(secs(r.created, r.finished) || 0)}s</span><button data-replay="${esc(r.id)}">Replay</button></div>`).join(""), "") : "";
+}
+async function wireRecent(skip){
+  const box = document.createElement("div"); box.innerHTML = await recentHTML(skip);
+  if (open !== "live") return;
+  $("#livebody").appendChild(box);
+  box.querySelectorAll("[data-replay]").forEach(b => b.onclick = () => replay(b.dataset.replay));
+}
+async function replay(id){
+  const run = await fetch(`api/run/${id}`).then(r => r.json());
+  liveOpen(run.name || run.domain, `${run.domain}, recorded run`);
+  const total = Date.parse(run.finished) - Date.parse(run.created), t = Date.now();
+  const tick = () => { const c = Math.min(total, (Date.now() - t) * 4); $("#livebody").innerHTML = liveHTML(run, c); if (c >= total) { clearInterval(LIVE.timer); $("#livebody").innerHTML = liveHTML(run, total) + `<p style="margin:12px 0 0"><button class="more" style="margin:0" id="rp">Replay again</button></p>`; $("#rp").onclick = () => replay(id); wireRecent(id); } };
+  LIVE = {id, timer: setInterval(tick, 250)}; tick();
+}
+async function liveScore(domain){
+  liveOpen(domain, "Live run");
+  $("#livebody").innerHTML = `<p class="foot">Starting…</p>`;
+  const r = await fetch("api/score", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({domain})}).catch(() => null);
+  const j = r ? await r.json().catch(() => ({})) : {error: "The live scorer isn't reachable right now."};
+  if (!r || !r.ok) { $("#livebody").innerHTML = `<p class="foot" style="color:var(--warn)">${esc(j.error || "The live scorer isn't reachable right now.")}</p>`; wireRecent(); return; }
+  watchRun(j.id);
+}
+function watchRun(id){
+  // poll a run until it ends; the URL carries it, so a run can be shared while it's going or after
+  history.replaceState(null, "", location.pathname + location.search + "#run:" + id);
+  let misses = 0;
+  const poll = async () => {
+    const res = await fetch(`api/run/${id}`).catch(() => null);
+    if (open !== "live") return;
+    if (res && res.status === 404) { clearInterval(LIVE.timer); $("#livebody").innerHTML = `<p class="foot" style="color:var(--warn)">That run isn't available.</p>`; return; }
+    const run = res && res.ok ? await res.json().catch(() => null) : null;
+    if (!run) {  // a network blip or a restart: keep watching, say so after a few misses, give up after two minutes
+      if (++misses >= 120) { clearInterval(LIVE.timer); $("#livebody").insertAdjacentHTML("afterbegin", `<p class="foot" style="color:var(--warn)">Lost contact with the live scorer. Reload to check on this run.</p>`); }
+      else if (misses === 3 && $("#livebody")) $("#livebody").insertAdjacentHTML("afterbegin", `<p class="foot" id="reco">Reconnecting…</p>`);
+      return;
+    }
+    misses = 0;
+    if (run.existing && D && D.rows.some(x => x.id === run.existing)) { clearInterval(LIVE.timer); show(run.existing); return; }
+    $("#drn").textContent = run.name || run.domain; $("#drn").nextElementSibling.textContent = `${run.domain}, live run`;
+    $("#livebody").innerHTML = liveHTML(run) + (run.status !== "running" ? `<p style="margin:12px 0 0"><button class="more" style="margin:0" id="rp">Replay this run</button></p>` : "");
+    if (run.status !== "running") { clearInterval(LIVE.timer); $("#rp").onclick = () => replay(id); wireRecent(id); }
+  };
+  LIVE = {id, timer: setInterval(poll, 1000)}; poll();
+}
+$("#liveform").onsubmit = e => { e.preventDefault(); const v = $("#livedom").value.trim(); if (v) liveScore(v); };
+
+let DETAIL = Promise.resolve();
+fetch("scores_list.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
+  D = d;
+  // the evidence behind every row loads after the table is on screen
+  DETAIL = fetch("scores_detail.json").then(r => r.ok ? r.json() : {}).then(det => { D.rows.forEach(r => { if (det && det[r.id]) Object.assign(r, det[r.id]); }); }).catch(() => {});
+  const A = d.rows.filter(r => r.kind === "account" && !isCust(r)), nc = d.rows.filter(r => r.kind === "account" && isCust(r)).length;
+  const ppl = d.rows.filter(r => r.kind === "person").length;
+  const sales = A.filter(r => r.fit >= d.fit_cut).length;
+  const enr = A.filter(r => r.fit_parts.some(p => p.state === "pending")).length;  // decisive agent-found facts waiting for a person
+  const wc = A.filter(r => r.contact).length;
+  const st = (n, l) => `<div><b>${n}</b><span>${l}</span></div>`;
+  $("#ncust").textContent = `(${nc})`;
+  $("#lede").hidden = false; $("#camps").hidden = false;
+  $("#lede").innerHTML = st(A.length, "prospect accounts scored") + (ppl ? st(ppl, "inbound people") : "") + st(sales, `clear the sales cut (Fit ≥ ${d.fit_cut})`)
+    + st(enr, "awaiting a person's approval") + st(wc, "have a named contact")
+;
+  $("#asof").textContent = `Public data as of ${fmt(d.as_of)}`;
+  const lanes = [...new Set(d.rows.map(r => r.lane))];
+  const wls = {}; d.rows.forEach(r => { if (r.workload) wls[r.workload.id] = (wls[r.workload.id] || {name: r.workload.name, n: 0}), wls[r.workload.id].n++; });
+  $("#wl").innerHTML = `<option value="">All workloads</option>` + Object.entries(wls).sort((a, b) => b[1].n - a[1].n).map(([k, v]) => `<option value="${esc(k)}">${esc(v.name)} (${v.n})</option>`).join("");
+  $("#lane").innerHTML = `<option value="">All lanes</option>` + lanes.map(l => `<option value="${esc(l)}">${esc(LANE[l] || l)}</option>`).join("");
+  if (d.weights && d.weights.product_measured === false) {
+    $("#scale").textContent = "÷ 0.8 while Product is unmeasured";
+  }
+  restoreURL();
+  render(); campaigns();
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (/^run:[a-f0-9]{10}$/.test(h)) { liveOpen("Live run", ""); watchRun(h.slice(4)); }
+  else if (h) show(h);
+}).catch(e => { $("#tbl").innerHTML = `<p class="foot" style="padding:14px 18px;margin:0;color:var(--warn)">The lead list didn't load (${esc(e.message)}). Refresh to try again.</p>`; });
+</script>
+</body>
+</html>

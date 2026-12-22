@@ -1,0 +1,260 @@
+{
+  "_doc": "Accounts that score well but aren't direct inference buyers. Reviewed by hand on 2026-11-09 from public product pages. They stay scored and visible, route to the team that owns the relationship, and sink below the pipeline in the ranking.",
+  "accounts": {
+    "snowflake.com": {
+      "kind": "Sells inference",
+      "lane": "partnerships",
+      "why": "Sells LLM inference and serverless fine-tuning of open-weight models in Cortex AI. A co-sell or marketplace conversation, not a direct buyer."
+    },
+    "near.ai": {
+      "kind": "Sells inference",
+      "lane": "partnerships",
+      "why": "Runs NEAR AI Cloud, its own private-inference service that resells models. Partner or competitor."
+    },
+    "daocloud.io": {
+      "kind": "Sells inference",
+      "lane": "partnerships",
+      "why": "GPU and AI cloud provider: builds KV-cache and serving infrastructure to sell."
+    },
+    "scaleway.com": {
+      "kind": "Sells inference",
+      "lane": "partnerships",
+      "why": "Cloud provider selling Generative APIs (hosted open models)."
+    },
+    "livekit.io": {
+      "kind": "Resells models",
+      "lane": "partnerships",
+      "why": "LiveKit Inference resells model access to voice-agent builders. A provider-integration partner."
+    },
+    "portkey.ai": {
+      "kind": "Gateway",
+      "lane": "partnerships",
+      "why": "AI gateway: routes its customers' traffic to providers. Integration partner."
+    },
+    "langfuse.com": {
+      "kind": "Tooling vendor",
+      "lane": "partnerships",
+      "why": "LLM observability vendor. Integration partner, small own inference bill."
+    },
+    "deloitte.com": {
+      "kind": "Systems integrator",
+      "lane": "partnerships",
+      "why": "Consultancy: brings Fireworks into client builds. A channel, not a direct buyer."
+    },
+    "ardanlabs.com": {
+      "kind": "Consultancy",
+      "lane": "partnerships",
+      "why": "Engineering consultancy and training firm. A channel at most."
+    },
+    "allenai.org": {
+      "kind": "Nonprofit lab",
+      "lane": "devrel",
+      "why": "Nonprofit research lab that builds open models (Olmo). A launch and research partner, not pipeline."
+    },
+    "mlcommons.org": {
+      "kind": "Nonprofit",
+      "lane": "devrel",
+      "why": "Benchmark consortium (MLPerf). Relevant for credibility, not a buyer."
+    },
+    "omicverse.org": {
+      "kind": "Open-source project",
+      "lane": "devrel",
+      "why": "Academic open-source omics toolkit. Community, not pipeline."
+    },
+    "cumuluslabs.io": {
+      "kind": "Sells inference",
+      "lane": "partnerships",
+      "why": "Publishes per-token prices for GPT-OSS and Qwen: an inference provider."
+    },
+    "nodus-compute.ai": {
+      "kind": "Sells inference",
+      "lane": "partnerships",
+      "why": "Nodus Inference serves open models through an OpenAI-compatible API."
+    },
+    "asterlab.ai": {
+      "kind": "Sells inference",
+      "lane": "partnerships",
+      "why": "Builds and sells fast gpt-oss deployments: an inference optimization vendor."
+    },
+    "thundercompute.com": {
+      "kind": "Sells compute",
+      "lane": "partnerships",
+      "why": "GPU cloud provider."
+    },
+    "withhopper.com": {
+      "kind": "Sells inference",
+      "lane": "partnerships",
+      "why": "Serves DeepSeek and other open models through its own API."
+    },
+    "inference.sh": {
+      "kind": "Sells inference",
+      "lane": "partnerships",
+      "why": "Runs and resells model apps, including DeepSeek V4.1 Flash."
+    },
+    "z.ai": {
+      "kind": "Model lab",
+      "lane": "partnerships",
+      "why": "Zhipu's Z.ai makes the GLM models. A model partner, not a buyer."
+    },
+    "unsloth.ai": {
+      "kind": "Tooling vendor",
+      "lane": "partnerships",
+      "why": "Open-source fine-tuning tool. Integration partner."
+    },
+    "runrl.com": {
+      "kind": "Sells training",
+      "lane": "partnerships",
+      "why": "RL fine-tuning service on open models: adjacent competitor."
+    },
+    "trymonte.ai": {
+      "kind": "Sells training",
+      "lane": "partnerships",
+      "why": "Platform to train and serve open-weight models: adjacent competitor."
+    },
+    "safe.ai": {
+      "kind": "Nonprofit",
+      "lane": "devrel",
+      "why": "Center for AI Safety: research nonprofit."
+    },
+    "orchestra.ai": {
+      "kind": "Sells inference",
+      "lane": "partnerships",
+      "why": "An LLM gateway and 'neocloud' that routes customers' requests on their own provider keys; its privacy page lists Fireworks for its own workflows. A partner and integration conversation."
+    },
+    "fal.ai": {
+      "kind": "Sells inference",
+      "lane": "partnerships",
+      "why": "fal sells hosted generative-model inference. A competitor, not a buyer."
+    },
+    "name:simplismart": {
+      "kind": "Sells inference",
+      "lane": "partnerships",
+      "why": "Simplismart sells an inference and fine-tuning platform. A competitor, not a buyer."
+    },
+    "name:greennode": {
+      "kind": "Sells inference",
+      "lane": "partnerships",
+      "why": "GreenNode is a GPU cloud selling AI infrastructure and model serving."
+    },
+    "name:fastinfer": {
+      "kind": "Sells inference",
+      "lane": "partnerships",
+      "why": "Builds inference serving technology to sell."
+    },
+    "name:luminal": {
+      "kind": "Sells inference",
+      "lane": "partnerships",
+      "why": "Luminal builds an ML compiler and inference stack to sell."
+    },
+    "zhipuai.cn": {
+      "kind": "Model lab",
+      "lane": "partnerships",
+      "why": "Zhipu (Z.ai) trains the GLM models and sells its own API. A model partner for Fireworks' catalog, not a buyer."
+    },
+    "xiaomi.com": {
+      "kind": "Model lab",
+      "lane": "partnerships",
+      "why": "Xiaomi's MiMo team trains and serves its own models. A model partner, not a buyer."
+    },
+    "name:metaplatforms": {
+      "kind": "Model lab",
+      "lane": "partnerships",
+      "why": "Meta trains Llama and runs its own inference. A model partner, not a buyer."
+    },
+    "opensource.google": {
+      "kind": "Model lab",
+      "lane": "partnerships",
+      "why": "Google trains Gemma and runs its own inference. A model partner, not a buyer."
+    },
+    "requesty.ai": {
+      "kind": "Gateway",
+      "lane": "partnerships",
+      "why": "LLM gateway: routes its customers' traffic to providers. Integration partner."
+    },
+    "name:semianalysis": {
+      "kind": "Analyst",
+      "lane": "marketing",
+      "why": "Industry research firm. An analyst-relations conversation, not a buyer."
+    },
+    "android.com": {
+      "kind": "Model lab",
+      "lane": "partnerships",
+      "why": "Google's Android site. Google trains and serves its own models (Gemma), so it's a model partner, not a buyer."
+    },
+    "openai.com": {
+      "kind": "Model lab",
+      "lane": "partnerships",
+      "why": "Trains and serves its own frontier models; its open-weight gpt-oss models are something Fireworks hosts. A model partner, not a buyer."
+    },
+    "ovhcloud.com": {
+      "kind": "Cloud",
+      "lane": "partnerships",
+      "why": "A cloud provider that resells SambaNova inference: a channel, not a buyer."
+    },
+    "parasail.io": {
+      "kind": "Inference provider",
+      "lane": "partnerships",
+      "why": "Sells inference itself: a competitor or channel, not a buyer."
+    },
+    "name:infercom": {
+      "kind": "Inference provider",
+      "lane": "partnerships",
+      "why": "Sells inference on SambaNova hardware: a channel, not a buyer."
+    },
+    "name:generalcompute": {
+      "kind": "Inference provider",
+      "lane": "partnerships",
+      "why": "Sells inference on SambaNova hardware: a channel, not a buyer."
+    },
+    "scx.ai": {
+      "kind": "Inference provider",
+      "lane": "partnerships",
+      "why": "Sovereign AI cloud reselling SambaNova inference: a channel, not a buyer."
+    },
+    "tacc.utexas.edu": {
+      "kind": "Academic",
+      "lane": "marketing",
+      "why": "University supercomputing centre: research, not a commercial buyer."
+    },
+    "mistral.ai": {
+      "kind": "Model lab",
+      "lane": "partnerships",
+      "why": "Trains and serves its own open and closed models: a model partner, not a buyer."
+    },
+    "cohere.com": {
+      "kind": "Model lab",
+      "lane": "partnerships",
+      "why": "Trains and serves its own models: a model lab, not a buyer."
+    },
+    "aleph-alpha.com": {
+      "kind": "Model lab",
+      "lane": "partnerships",
+      "why": "Trains its own models and sells them to enterprises: a model lab, not a buyer."
+    },
+    "lgresearch.ai": {
+      "kind": "Model lab",
+      "lane": "partnerships",
+      "why": "LG's AI research lab; trains the EXAONE open models: a model partner, not a buyer."
+    },
+    "arcee.ai": {
+      "kind": "Model lab",
+      "lane": "partnerships",
+      "why": "Trains and releases its own open small models: a model partner, not a buyer."
+    },
+    "utexas.edu": {
+      "kind": "Academic",
+      "lane": "marketing",
+      "why": "University (TACC supercomputing): research, not a commercial buyer."
+    },
+    "meta.com": {
+      "kind": "Model lab",
+      "lane": "partnerships",
+      "why": "Model lab (Llama): builds open models, not a buyer of inference."
+    },
+    "nvidia.com": {
+      "kind": "Vendor / partner",
+      "lane": "partnerships",
+      "why": "GPU and inference vendor (NIM, Dynamo): supplier and competitor, not a buyer."
+    }
+  }
+}

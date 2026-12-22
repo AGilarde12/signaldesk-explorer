@@ -1,0 +1,250 @@
+{
+ "_source": "https://fireworks.ai/customers (logo wall + case-study URLs), scraped 2026-11-06; 2026-11-10 added the logos on /product/inference the wall missed (QA review P0). NVIDIA there is a partner, not a customer.",
+ "customers": [
+  {
+   "name": "Cresta",
+   "domain": "cresta.com",
+   "story": "multi-LoRA knowledge assist"
+  },
+  {
+   "name": "Cursor",
+   "domain": "cursor.com",
+   "story": "Composer RL post-training"
+  },
+  {
+   "name": "Factory AI",
+   "domain": "factory.ai",
+   "story": "open models for coding agents"
+  },
+  {
+   "name": "Genspark",
+   "domain": "genspark.ai",
+   "story": "deep research agent RFT, slides RL post-training"
+  },
+  {
+   "name": "Gumloop",
+   "domain": "gumloop.com",
+   "story": "open-weight models"
+  },
+  {
+   "name": "Harvey",
+   "domain": "harvey.ai",
+   "story": "Kimi post-training, legal benchmark"
+  },
+  {
+   "name": "Heidi Health",
+   "domain": "heidihealth.com",
+   "story": "ambient scribe fine-tuning, Nemotron training"
+  },
+  {
+   "name": "Innovative Solutions",
+   "domain": "innovativesol.com",
+   "story": "multi-agent"
+  },
+  {
+   "name": "Juicebox",
+   "domain": "juicebox.ai",
+   "story": ""
+  },
+  {
+   "name": "Notion",
+   "domain": "notion.so",
+   "story": "AI latency"
+  },
+  {
+   "name": "Paper Instruments",
+   "domain": "paperinstruments.com",
+   "story": "frontier-level model at 98% lower cost"
+  },
+  {
+   "name": "Phylo",
+   "domain": "phylo.bio",
+   "story": "Biomni lab open models"
+  },
+  {
+   "name": "RADPAIR",
+   "domain": "radpair.com",
+   "story": "radiology transcription"
+  },
+  {
+   "name": "Sentient",
+   "domain": "sentient.xyz",
+   "story": "GPU throughput"
+  },
+  {
+   "name": "Sourcegraph",
+   "domain": "sourcegraph.com",
+   "story": "code completion"
+  },
+  {
+   "name": "Trilogy",
+   "domain": "trilogy.com",
+   "story": "open-weight models"
+  },
+  {
+   "name": "Upwork",
+   "domain": "upwork.com",
+   "story": ""
+  },
+  {
+   "name": "Vercel",
+   "domain": "vercel.com",
+   "story": "v0 code fixing"
+  },
+  {
+   "name": "Zeta",
+   "domain": "zetaglobal.com",
+   "story": "fine-tuned Nemotron"
+  },
+  {
+   "name": "DoorDash",
+   "domain": "doordash.com",
+   "story": "logo on fireworks.ai homepage (checked 2026-11-08)"
+  },
+  {
+   "name": "Lovable",
+   "domain": "lovable.dev",
+   "story": "logo on fireworks.ai homepage (checked 2026-11-08)"
+  },
+  {
+   "name": "Microsoft",
+   "domain": "microsoft.com",
+   "story": "logo on fireworks.ai homepage (checked 2026-11-08)"
+  },
+  {
+   "name": "Shopify",
+   "domain": "shopify.com",
+   "story": "logo on fireworks.ai homepage (checked 2026-11-08)"
+  },
+  {
+   "name": "Uber",
+   "domain": "uber.com",
+   "story": "logo on fireworks.ai homepage (checked 2026-11-08)"
+  },
+  {
+   "name": "Samsung",
+   "domain": "samsung.com",
+   "story": "logo on fireworks.ai homepage (checked 2026-11-08)"
+  },
+  {
+   "name": "HubSpot",
+   "domain": "hubspot.com",
+   "story": "logo on fireworks.ai homepage (checked 2026-11-08)"
+  },
+  {
+   "name": "MongoDB",
+   "domain": "mongodb.com",
+   "story": "logo on fireworks.ai homepage (checked 2026-11-08)"
+  },
+  {
+   "name": "Mercado Libre",
+   "domain": "mercadolibre.com",
+   "story": "logo on fireworks.ai homepage (checked 2026-11-08)"
+  },
+  {
+   "name": "Unity",
+   "domain": "unity.com",
+   "story": "logo on fireworks.ai homepage (checked 2026-11-08)"
+  },
+  {
+   "name": "Zillow",
+   "domain": "zillow.com",
+   "story": "logo on fireworks.ai homepage (checked 2026-11-08)"
+  },
+  {
+   "name": "StackBlitz (Bolt)",
+   "domain": "stackblitz.com",
+   "story": "named on fireworks.ai/solutions/for-enterprise"
+  },
+  {
+   "name": "UiPath",
+   "domain": "uipath.com",
+   "story": "computer use on open models, fireworks.ai/solutions/for-enterprise"
+  },
+  {
+   "name": "Figma",
+   "domain": "figma.com",
+   "story": "named on fireworks.ai/solutions/for-enterprise"
+  },
+  {
+   "name": "Doximity",
+   "domain": "doximity.com",
+   "story": "clinical benchmark partnership, fireworks.ai/solutions/for-enterprise"
+  },
+  {
+   "name": "AlliumAI",
+   "domain": "allium.ai",
+   "story": "dozens of LoRA models, fireworks.ai/solutions/multimodal"
+  },
+  {
+   "name": "Floot",
+   "domain": "floot.com",
+   "story": "its own page: inference 'operated for us by ... (currently Fireworks AI and Baseten)'"
+  },
+  {
+   "name": "Riften",
+   "domain": "riften.ai",
+   "story": "its own terms list Fireworks AI among its inference providers"
+  },
+  {
+   "name": "Quora",
+   "domain": "quora.com",
+   "story": "",
+   "source": "logo on fireworks.ai/product/inference, checked 2026-11-10"
+  },
+  {
+   "name": "Poe (Quora)",
+   "domain": "poe.com",
+   "story": "Quora's chat product; parent is a listed customer",
+   "source": "logo on fireworks.ai/product/inference, checked 2026-11-10"
+  },
+  {
+   "name": "Cognition",
+   "domain": "cognition.ai",
+   "story": "",
+   "source": "logo on fireworks.ai/product/inference, checked 2026-11-10"
+  },
+  {
+   "name": "GitLab",
+   "domain": "gitlab.com",
+   "story": "",
+   "source": "logo on fireworks.ai/product/inference, checked 2026-11-10"
+  },
+  {
+   "name": "Lightfern",
+   "domain": "lightfern.com",
+   "story": "",
+   "source": "logo on fireworks.ai/product/inference, checked 2026-11-10"
+  },
+  {
+   "name": "Mercor",
+   "domain": "mercor.com",
+   "story": "",
+   "source": "logo on fireworks.ai/product/inference, checked 2026-11-10"
+  },
+  {
+   "name": "micro1",
+   "domain": "micro1.ai",
+   "story": "",
+   "source": "logo on fireworks.ai/product/inference, checked 2026-11-10"
+  },
+  {
+   "name": "NinjaTech AI",
+   "domain": "ninjatech.ai",
+   "story": "",
+   "source": "logo on fireworks.ai/product/inference, checked 2026-11-10"
+  }
+ ],
+ "owned_by_customer": [
+  {
+   "domain": "deliveroo.co.uk",
+   "parent": "DoorDash",
+   "source": "https://www.thegrocer.co.uk/news/new-deliveroo-ceo-named-after-doordash-acquisition/710159.article"
+  },
+  {
+   "domain": "fintool.com",
+   "parent": "Microsoft",
+   "source": "https://fintool.com/ (redirects to microsoft.com/en-us/microsoft-365)"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "_doc": "Human review of enrichment yes-claims that passed the quote check. Rejected claims never score. Reviewed 2026-11-09. 2026-11-10: rejections now apply to every Fit fact, code-found or agent-found.",
+ "rejected": {
+  "mlcommons.org|open_models": "Nonprofit benchmark consortium; the quote is about a benchmark, not a product. Not a buyer.",
+  "overmindlab.ai|open_models": "Quote doesn't name an open model.",
+  "olympuscloud.ai|open_models": "Quote doesn't name an open model.",
+  "cognition.ai|open_models": "Third-party blog's claim about the base model, not Cognition's own statement.",
+  "mesosphere.com|pays_inference": "2023 article; D2iQ has since wound down. Stale.",
+  "meta.com|open_models": "Frontier lab, not a prospect.",
+  "opensource.google|open_models": "Frontier lab, not a prospect.",
+  "tryastraea.com|pays_inference": "Quote describes a benchmark run, not production use.",
+  "ctgt.ai|open_models": "Quote is a benchmark baseline, not a model they run.",
+  "dexto.ai|open_models": "Lists Ollama as a local option: an integration, not usage.",
+  "reific.co|pays_inference": "Quote names no provider.",
+  "runlatent.ai|pays_inference": "Quote names no provider.",
+  "nervosys.ai|open_models": "Product lists supported models; not evidence of its own production use.",
+  "timelyai.io|open_models": "Model aggregator listing; not its own open-model use.",
+  "ask-chat.ai|open_models": "Model aggregator listing; not its own open-model use.",
+  "presenton.ai|open_models": "Optional Ollama setting for self-hosters, not its own usage.",
+  "heyditto.ai|open_models": "Local embedding option in an open-source kit, not production inference.",
+  "epicenter.so|open_models": "Offline whisper.cpp option for end users, not its own inference.",
+  "answer.ai|open_models": "QA 2026-11-10: a fragment of a 2024 blog index. Historical, not current production use.",
+  "presidio.com|open_models": "A benchmark blog post, not production use.",
+  "openlakehq.com|open_models": "Blog example, not production use.",
+  "safe.ai|open_models": "Nonprofit research model.",
+  "abacus.ai|open_models": "QA 2026-11-10: quote (a model picker) not on the rendered page, and a picker of mostly closed models is not running open models.",
+  "kernel.sh|ai_product": "QA 2026-11-10: quote no longer on kernel.sh after rendering. Workload unknown until re-found.",
+  "paddle.com|ai_product": "QA 2026-11-10: the quote is a billing MCP for Paddle's customers' agents, not an AI workload Paddle runs and pays for.",
+  "kendralabs.com|open_models": "QA 2026-11-10: marketing copy about being able to swap models (GPT-4, Claude, Llama), not evidence it runs one.",
+  "opencode.ai|scale": "Rejected in approval queue by Alec: 600T tokens/month is the upstream provider's volume, not OpenCode's"
+ }
+}

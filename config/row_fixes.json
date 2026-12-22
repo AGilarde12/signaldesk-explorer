@@ -1,0 +1,12 @@
+{
+ "_what": "Reviewed 2026-11-11 from the data QA. hide: the row's company or domain doesn't hold up, so it isn't shown. contact: a wrong or unsupported contact is dropped (the next person with a page takes its place).",
+ "hide": {
+  "name:mesosphere": "D2iQ (Mesosphere) shut down in 2023; the signal is a person filing an issue from another employer.",
+  "us.com": "Mapped to a generic domain (us.com), not the company's own.",
+  "manus.space": "Hosted on Manus's site domain, not the company's own; contact title missing."
+ },
+ "drop_contact": {
+  "cognition.ai": "Ido Pesok is Vercel's engineer (sourced from Fireworks' Vercel story), not Cognition's.",
+  "cursor.com": "Title 'ML, Model Behavior' isn't supported by the source."
+ }
+}

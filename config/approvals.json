@@ -1,0 +1,57 @@
+{
+ "_doc": "Human decisions on agent-found Fit facts that decide whether an account clears the Fit cut. Key: domain|input. status approved | rejected. Written by `python3 pipeline/approve.py` (Slack approval in production). Unapproved decisive facts score 0 and show as awaiting approval.",
+ "perplexity.ai|ai_product": {
+  "status": "approved",
+  "by": "Alec",
+  "at": "2026-11-10",
+  "note": ""
+ },
+ "extra.email|ai_product": {
+  "status": "approved",
+  "by": "Alec",
+  "at": "2026-11-10",
+  "note": ""
+ },
+ "hud.ai|ai_product": {
+  "status": "approved",
+  "by": "Alec",
+  "at": "2026-11-10",
+  "note": ""
+ },
+ "hammerai.com|ai_product": {
+  "status": "approved",
+  "by": "Alec",
+  "at": "2026-11-10",
+  "note": ""
+ },
+ "freebuff.com|ai_product": {
+  "status": "approved",
+  "by": "Alec",
+  "at": "2026-11-10",
+  "note": ""
+ },
+ "overskill.com|ai_product": {
+  "status": "approved",
+  "by": "Alec",
+  "at": "2026-11-11",
+  "note": ""
+ },
+ "opencode.ai|ai_product": {
+  "status": "approved",
+  "by": "Alec",
+  "at": "2026-11-11",
+  "note": ""
+ },
+ "pogl.com|open_models": {
+  "status": "approved",
+  "by": "Alec",
+  "at": "2026-11-11",
+  "note": ""
+ },
+ "opencode.ai|scale": {
+  "status": "rejected",
+  "by": "Alec",
+  "at": "2026-11-11",
+  "note": "600T tokens/month is the upstream provider's volume, not OpenCode's"
+ }
+}
